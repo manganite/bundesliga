@@ -1247,7 +1247,9 @@
       "awayClubId": "Frankfurt",
       "homeName": "VfB Stuttgart",
       "awayName": "Eintracht Frankfurt",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 2
     },
     {
       "id": "83249",
