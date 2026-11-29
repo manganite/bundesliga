@@ -1485,7 +1485,9 @@
       "awayClubId": "Wolfsburg",
       "homeName": "Eintracht Braunschweig",
       "awayName": "VfL Wolfsburg",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 1
     },
     {
       "id": "83719",
@@ -1495,7 +1497,9 @@
       "awayClubId": "Bielefeld",
       "homeName": "SpVgg Greuther Fürth",
       "awayName": "DSC Arminia Bielefeld",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 0
     },
     {
       "id": "83741",
