@@ -1283,7 +1283,9 @@
       "awayClubId": "Leverkusen",
       "homeName": "Borussia Dortmund",
       "awayName": "Bayer 04 Leverkusen",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 2
     },
     {
       "id": "83255",
