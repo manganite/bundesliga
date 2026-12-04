@@ -1295,7 +1295,9 @@
       "awayClubId": "Paderborn",
       "homeName": "FC Bayern München",
       "awayName": "SC Paderborn 07",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 0
     },
     {
       "id": "83256",
