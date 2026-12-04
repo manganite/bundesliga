@@ -1511,7 +1511,9 @@
       "awayClubId": "Dresden",
       "homeName": "DSC Arminia Bielefeld",
       "awayName": "Dynamo Dresden",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 0
     },
     {
       "id": "83742",
@@ -1521,7 +1523,9 @@
       "awayClubId": "Osnabrück",
       "homeName": "Energie Cottbus",
       "awayName": "VfL Osnabrück",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 1
     },
     {
       "id": "83733",
