@@ -1337,7 +1337,9 @@
       "awayClubId": "Köln",
       "homeName": "FC Augsburg",
       "awayName": "1. FC Köln",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 0
     },
     {
       "id": "83261",
