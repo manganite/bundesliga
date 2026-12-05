@@ -1571,7 +1571,9 @@
       "awayClubId": "Hertha",
       "homeName": "Hannover 96",
       "awayName": "Hertha BSC",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 3
     },
     {
       "id": "83726",
