@@ -1535,7 +1535,9 @@
       "awayClubId": "Fürth",
       "homeName": "1. FC Kaiserslautern",
       "awayName": "SpVgg Greuther Fürth",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 2
     },
     {
       "id": "83735",
@@ -1545,7 +1547,9 @@
       "awayClubId": "Bochum",
       "homeName": "1. FC Nürnberg",
       "awayName": "VfL Bochum",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 3
     },
     {
       "id": "83738",
@@ -1555,7 +1559,9 @@
       "awayClubId": "Kiel",
       "homeName": "Karlsruher SC",
       "awayName": "Holstein Kiel",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 1
     },
     {
       "id": "83731",
