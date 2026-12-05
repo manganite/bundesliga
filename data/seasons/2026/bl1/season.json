@@ -1307,7 +1307,9 @@
       "awayClubId": "Mainz",
       "homeName": "RB Leipzig",
       "awayName": "1. FSV Mainz 05",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 3
     },
     {
       "id": "83257",
@@ -1317,7 +1319,9 @@
       "awayClubId": "Gladbach",
       "homeName": "Bayer 04 Leverkusen",
       "awayName": "Borussia Mönchengladbach",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 1
     },
     {
       "id": "83258",
@@ -1327,7 +1331,9 @@
       "awayClubId": "Hoffenheim",
       "homeName": "SC Freiburg",
       "awayName": "TSG Hoffenheim",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 1
     },
     {
       "id": "83260",
@@ -1349,7 +1355,9 @@
       "awayClubId": "HSV",
       "homeName": "1. FC Union Berlin",
       "awayName": "Hamburger SV",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 2
     },
     {
       "id": "83259",
