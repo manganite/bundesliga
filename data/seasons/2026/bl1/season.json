@@ -1367,7 +1367,9 @@
       "awayClubId": "Bremen",
       "homeName": "Eintracht Frankfurt",
       "awayName": "SV Werder Bremen",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 1
     },
     {
       "id": "83262",
