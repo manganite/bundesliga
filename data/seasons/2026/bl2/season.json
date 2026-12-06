@@ -1583,7 +1583,9 @@
       "awayClubId": "Magdeburg",
       "homeName": "VfL Wolfsburg",
       "awayName": "1. FC Magdeburg",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 3
     },
     {
       "id": "83729",
@@ -1593,7 +1595,9 @@
       "awayClubId": "Heidenheim",
       "homeName": "FC St. Pauli",
       "awayName": "1. FC Heidenheim 1846",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 1
     },
     {
       "id": "83732",
@@ -1603,7 +1607,9 @@
       "awayClubId": "Braunschweig",
       "homeName": "SV Darmstadt 98",
       "awayName": "Eintracht Braunschweig",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 0
     },
     {
       "id": "83747",
