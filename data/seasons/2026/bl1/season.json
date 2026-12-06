@@ -1391,7 +1391,9 @@
       "awayClubId": "Stuttgart",
       "homeName": "SV 07 Elversberg",
       "awayName": "VfB Stuttgart",
-      "finished": false
+      "finished": true,
+      "gh": 5,
+      "ga": 2
     },
     {
       "id": "83269",

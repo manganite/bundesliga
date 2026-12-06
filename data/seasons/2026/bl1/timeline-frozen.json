@@ -3172,6 +3172,270 @@
         },
         "sharedProbability": 0.0002
       }
+    },
+    {
+      "matchday": 12,
+      "runs": 5000,
+      "engineVersion": 2,
+      "simulationProtocolVersion": 2,
+      "playedCount": 108,
+      "probabilities": {
+        "meister": {
+          "Augsburg": 0.001,
+          "Bayern": 0.699,
+          "Bremen": 0.0008,
+          "Dortmund": 0.1624,
+          "Elversberg": 0,
+          "Frankfurt": 0.0016,
+          "Freiburg": 0.0168,
+          "Gladbach": 0,
+          "Hoffenheim": 0.0004,
+          "HSV": 0,
+          "Köln": 0,
+          "Leipzig": 0.0258,
+          "Leverkusen": 0.088,
+          "Mainz": 0.0006,
+          "Paderborn": 0.0002,
+          "Schalke": 0,
+          "Stuttgart": 0.0034,
+          "Union Berlin": 0
+        },
+        "platz1bis4": {
+          "Augsburg": 0.068,
+          "Bayern": 0.9808,
+          "Bremen": 0.0566,
+          "Dortmund": 0.8374,
+          "Elversberg": 0.0082,
+          "Frankfurt": 0.103,
+          "Freiburg": 0.4118,
+          "Gladbach": 0.002,
+          "Hoffenheim": 0.0522,
+          "HSV": 0.0314,
+          "Köln": 0.0076,
+          "Leipzig": 0.467,
+          "Leverkusen": 0.7228,
+          "Mainz": 0.0686,
+          "Paderborn": 0.0026,
+          "Schalke": 0.0004,
+          "Stuttgart": 0.176,
+          "Union Berlin": 0.0036
+        },
+        "platz5bis6": {
+          "Augsburg": 0.1418,
+          "Bayern": 0.0162,
+          "Bremen": 0.1242,
+          "Dortmund": 0.1158,
+          "Elversberg": 0.0352,
+          "Frankfurt": 0.1812,
+          "Freiburg": 0.2822,
+          "Gladbach": 0.0136,
+          "Hoffenheim": 0.1234,
+          "HSV": 0.0822,
+          "Köln": 0.0238,
+          "Leipzig": 0.266,
+          "Leverkusen": 0.17,
+          "Mainz": 0.1512,
+          "Paderborn": 0.0186,
+          "Schalke": 0.0026,
+          "Stuttgart": 0.239,
+          "Union Berlin": 0.013
+        },
+        "klassenerhalt": {
+          "Augsburg": 0.949,
+          "Bayern": 1,
+          "Bremen": 0.934,
+          "Dortmund": 0.9998,
+          "Elversberg": 0.7352,
+          "Frankfurt": 0.9668,
+          "Freiburg": 0.9978,
+          "Gladbach": 0.5612,
+          "Hoffenheim": 0.9236,
+          "HSV": 0.8918,
+          "Köln": 0.676,
+          "Leipzig": 0.9976,
+          "Leverkusen": 0.9996,
+          "Mainz": 0.9474,
+          "Paderborn": 0.605,
+          "Schalke": 0.285,
+          "Stuttgart": 0.9802,
+          "Union Berlin": 0.55
+        },
+        "relegationsplatz": {
+          "Augsburg": 0.0296,
+          "Bayern": 0,
+          "Bremen": 0.037,
+          "Dortmund": 0.0002,
+          "Elversberg": 0.1118,
+          "Frankfurt": 0.0202,
+          "Freiburg": 0.0016,
+          "Gladbach": 0.131,
+          "Hoffenheim": 0.0382,
+          "HSV": 0.0558,
+          "Köln": 0.1386,
+          "Leipzig": 0.001,
+          "Leverkusen": 0.0002,
+          "Mainz": 0.028,
+          "Paderborn": 0.141,
+          "Schalke": 0.1244,
+          "Stuttgart": 0.0106,
+          "Union Berlin": 0.1308
+        },
+        "abstieg": {
+          "Augsburg": 0.0214,
+          "Bayern": 0,
+          "Bremen": 0.029,
+          "Dortmund": 0,
+          "Elversberg": 0.153,
+          "Frankfurt": 0.013,
+          "Freiburg": 0.0006,
+          "Gladbach": 0.3078,
+          "Hoffenheim": 0.0382,
+          "HSV": 0.0524,
+          "Köln": 0.1854,
+          "Leipzig": 0.0014,
+          "Leverkusen": 0.0002,
+          "Mainz": 0.0246,
+          "Paderborn": 0.254,
+          "Schalke": 0.5906,
+          "Stuttgart": 0.0092,
+          "Union Berlin": 0.3192
+        }
+      },
+      "points": {
+        "Augsburg": {
+          "expected": 45.64,
+          "median": 45,
+          "p10": 35,
+          "p90": 57
+        },
+        "Bayern": {
+          "expected": 76.2596,
+          "median": 77,
+          "p10": 67,
+          "p90": 85
+        },
+        "Bremen": {
+          "expected": 45.022,
+          "median": 45,
+          "p10": 34,
+          "p90": 56
+        },
+        "Dortmund": {
+          "expected": 67.6278,
+          "median": 68,
+          "p10": 56,
+          "p90": 78
+        },
+        "Elversberg": {
+          "expected": 37.65,
+          "median": 37,
+          "p10": 28,
+          "p90": 48
+        },
+        "Frankfurt": {
+          "expected": 48.3588,
+          "median": 48,
+          "p10": 38,
+          "p90": 59
+        },
+        "Freiburg": {
+          "expected": 56.9786,
+          "median": 57,
+          "p10": 46,
+          "p90": 68
+        },
+        "Gladbach": {
+          "expected": 33.5636,
+          "median": 34,
+          "p10": 23,
+          "p90": 44
+        },
+        "Hoffenheim": {
+          "expected": 44.5322,
+          "median": 44,
+          "p10": 34,
+          "p90": 56
+        },
+        "HSV": {
+          "expected": 42.7322,
+          "median": 43,
+          "p10": 32,
+          "p90": 54
+        },
+        "Köln": {
+          "expected": 36.0568,
+          "median": 36,
+          "p10": 26,
+          "p90": 47
+        },
+        "Leipzig": {
+          "expected": 57.8078,
+          "median": 58,
+          "p10": 47,
+          "p90": 69
+        },
+        "Leverkusen": {
+          "expected": 63.7866,
+          "median": 64,
+          "p10": 53,
+          "p90": 75
+        },
+        "Mainz": {
+          "expected": 45.8762,
+          "median": 46,
+          "p10": 35,
+          "p90": 57
+        },
+        "Paderborn": {
+          "expected": 34.692,
+          "median": 34,
+          "p10": 25,
+          "p90": 45
+        },
+        "Schalke": {
+          "expected": 28.0232,
+          "median": 28,
+          "p10": 18,
+          "p90": 38
+        },
+        "Stuttgart": {
+          "expected": 50.4032,
+          "median": 50,
+          "p10": 39,
+          "p90": 61
+        },
+        "Union Berlin": {
+          "expected": 33.8068,
+          "median": 34,
+          "p10": 23,
+          "p90": 45
+        }
+      },
+      "herbstmeister": {
+        "untilMatchday": 17,
+        "decided": false,
+        "probabilities": {
+          "Augsburg": 0,
+          "Bayern": 0.5432,
+          "Bremen": 0.0002,
+          "Dortmund": 0.3266,
+          "Elversberg": 0,
+          "Frankfurt": 0,
+          "Freiburg": 0.0266,
+          "Gladbach": 0,
+          "Hoffenheim": 0,
+          "HSV": 0,
+          "Köln": 0,
+          "Leipzig": 0.011,
+          "Leverkusen": 0.0924,
+          "Mainz": 0,
+          "Paderborn": 0,
+          "Schalke": 0,
+          "Stuttgart": 0,
+          "Union Berlin": 0
+        },
+        "sharedProbability": 0
+      }
     }
   ],
   "frozenSnapshotId": "clubelo-2026-08-27-70469cbfef058681",
