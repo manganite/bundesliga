@@ -1403,7 +1403,9 @@
       "awayClubId": "Schalke",
       "homeName": "Hamburger SV",
       "awayName": "FC Schalke 04",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 3
     },
     {
       "id": "83264",
