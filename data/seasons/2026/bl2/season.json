@@ -1619,7 +1619,9 @@
       "awayClubId": "Kaiserslautern",
       "homeName": "DSC Arminia Bielefeld",
       "awayName": "1. FC Kaiserslautern",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 2
     },
     {
       "id": "83748",
