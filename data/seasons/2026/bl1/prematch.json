@@ -2151,7 +2151,7 @@
     },
     {
       "fixtureId": "83298",
-      "kickoff": "2027-01-13T19:30:00Z",
+      "kickoff": "2027-01-14T19:30:00Z",
       "homeClubId": "Schalke",
       "awayClubId": "Bremen",
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
@@ -2159,7 +2159,7 @@
       "snapshotProvenance": "contemporaneous",
       "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
       "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T12:38:31.198Z",
+      "createdAt": "2026-12-12T07:51:15.111Z",
       "modelVersion": "track-c-part0-v1",
       "eloHome": 1519.74230957,
       "eloAway": 1606.01928711
