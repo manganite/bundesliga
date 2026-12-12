@@ -1679,7 +1679,9 @@
       "awayClubId": "Cottbus",
       "homeName": "Dynamo Dresden",
       "awayName": "Energie Cottbus",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 0
     },
     {
       "id": "83744",
