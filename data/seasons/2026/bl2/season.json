@@ -1643,7 +1643,9 @@
       "awayClubId": "Darmstadt",
       "homeName": "Hertha BSC",
       "awayName": "SV Darmstadt 98",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 1
     },
     {
       "id": "83746",
@@ -1653,7 +1655,9 @@
       "awayClubId": "Hannover",
       "homeName": "Holstein Kiel",
       "awayName": "Hannover 96",
-      "finished": false
+      "finished": true,
+      "gh": 4,
+      "ga": 0
     },
     {
       "id": "83749",
@@ -1663,7 +1667,9 @@
       "awayClubId": "Karlsruhe",
       "homeName": "Eintracht Braunschweig",
       "awayName": "Karlsruher SC",
-      "finished": false
+      "finished": true,
+      "gh": 4,
+      "ga": 2
     },
     {
       "id": "83745",
