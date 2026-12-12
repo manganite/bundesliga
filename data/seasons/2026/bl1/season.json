@@ -1463,7 +1463,9 @@
       "awayClubId": "Frankfurt",
       "homeName": "Borussia Mönchengladbach",
       "awayName": "Eintracht Frankfurt",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 2
     },
     {
       "id": "83267",
