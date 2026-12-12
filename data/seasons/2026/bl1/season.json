@@ -1415,7 +1415,9 @@
       "awayClubId": "Augsburg",
       "homeName": "Borussia Dortmund",
       "awayName": "FC Augsburg",
-      "finished": false
+      "finished": true,
+      "gh": 4,
+      "ga": 2
     },
     {
       "id": "83265",
@@ -1425,7 +1427,9 @@
       "awayClubId": "Union Berlin",
       "homeName": "VfB Stuttgart",
       "awayName": "1. FC Union Berlin",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 1
     },
     {
       "id": "83270",
@@ -1435,7 +1439,9 @@
       "awayClubId": "Leipzig",
       "homeName": "1. FC Köln",
       "awayName": "RB Leipzig",
-      "finished": false
+      "finished": true,
+      "gh": 4,
+      "ga": 1
     },
     {
       "id": "83272",
@@ -1445,7 +1451,9 @@
       "awayClubId": "Elversberg",
       "homeName": "SC Paderborn 07",
       "awayName": "SV 07 Elversberg",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 4
     },
     {
       "id": "83268",
