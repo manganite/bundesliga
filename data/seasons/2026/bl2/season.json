@@ -1701,7 +1701,9 @@
       "awayClubId": "Wolfsburg",
       "homeName": "SpVgg Greuther Fürth",
       "awayName": "VfL Wolfsburg",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 2
     },
     {
       "id": "83751",
@@ -1711,7 +1713,9 @@
       "awayClubId": "St. Pauli",
       "homeName": "VfL Osnabrück",
       "awayName": "FC St. Pauli",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 0
     },
     {
       "id": "83760",

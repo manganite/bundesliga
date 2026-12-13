@@ -45,24 +45,24 @@
       "Union Berlin": 0.13315
     },
     "bl2": {
-      "Bielefeld": 0.0166,
-      "Bochum": 0.06375,
-      "Braunschweig": 0.00745,
-      "Cottbus": 0.00155,
-      "Darmstadt": 0.016,
-      "Dresden": 0.0165,
-      "Fürth": 0.00425,
-      "Hannover": 0.0677,
-      "Heidenheim": 0.10525,
-      "Hertha": 0.1134,
-      "Kaiserslautern": 0.0995,
-      "Karlsruhe": 0.003,
-      "Kiel": 0.02265,
-      "Magdeburg": 0.13235,
-      "Nürnberg": 0.08825,
-      "Osnabrück": 0.0008,
-      "St. Pauli": 0.08225,
-      "Wolfsburg": 0.15875
+      "Bielefeld": 0.01665,
+      "Bochum": 0.06465,
+      "Braunschweig": 0.00805,
+      "Cottbus": 0.00135,
+      "Darmstadt": 0.0159,
+      "Dresden": 0.01565,
+      "Fürth": 0.002,
+      "Hannover": 0.06795,
+      "Heidenheim": 0.1041,
+      "Hertha": 0.1175,
+      "Kaiserslautern": 0.10075,
+      "Karlsruhe": 0.0031,
+      "Kiel": 0.0223,
+      "Magdeburg": 0.13555,
+      "Nürnberg": 0.08895,
+      "Osnabrück": 0.0005,
+      "St. Pauli": 0.0755,
+      "Wolfsburg": 0.15955
     }
   },
   "pairings": [
@@ -3311,219 +3311,219 @@
     "Augsburg": {
       "pSafe": 0.9372,
       "pRelegationPlayoff": 0.0342,
-      "pKlassenerhalt": 0.9605703518040001,
-      "pWinsPlayoff": 0.68334362
+      "pKlassenerhalt": 0.960586244202,
+      "pWinsPlayoff": 0.6838083100000001
     },
     "Bayern": {
       "pSafe": 1.0000000000000002,
       "pRelegationPlayoff": 0,
       "pKlassenerhalt": 1.0000000000000002,
-      "pWinsPlayoff": 0.9630674275
+      "pWinsPlayoff": 0.963167065
     },
     "Bremen": {
       "pSafe": 0.9328500000000001,
       "pRelegationPlayoff": 0.034,
-      "pKlassenerhalt": 0.95481157767,
-      "pWinsPlayoff": 0.6459287550000001
+      "pKlassenerhalt": 0.954827151115,
+      "pWinsPlayoff": 0.6463867974999998
     },
     "Dortmund": {
       "pSafe": 1,
       "pRelegationPlayoff": 0,
       "pKlassenerhalt": 1,
-      "pWinsPlayoff": 0.8787153224999998
+      "pWinsPlayoff": 0.8789702675
     },
     "Elversberg": {
       "pSafe": 0.8109999999999999,
       "pRelegationPlayoff": 0.0916,
-      "pKlassenerhalt": 0.8599645521449999,
-      "pWinsPlayoff": 0.5345475125
+      "pKlassenerhalt": 0.860003424666,
+      "pWinsPlayoff": 0.534971885
     },
     "Frankfurt": {
       "pSafe": 0.9711,
       "pRelegationPlayoff": 0.0173,
-      "pKlassenerhalt": 0.98347349175875,
-      "pWinsPlayoff": 0.7152307375
+      "pKlassenerhalt": 0.9834814974635,
+      "pWinsPlayoff": 0.7156934950000001
     },
     "Freiburg": {
       "pSafe": 0.9983000000000001,
       "pRelegationPlayoff": 0.00115,
-      "pKlassenerhalt": 0.9992020918636251,
-      "pWinsPlayoff": 0.7844277074999999
+      "pKlassenerhalt": 0.999202568693875,
+      "pWinsPlayoff": 0.7848423425
     },
     "Gladbach": {
       "pSafe": 0.5242000000000001,
       "pRelegationPlayoff": 0.13965,
-      "pKlassenerhalt": 0.62022075438025,
-      "pWinsPlayoff": 0.6875814849999999
+      "pKlassenerhalt": 0.6202858309311251,
+      "pWinsPlayoff": 0.6880474825
     },
     "Hoffenheim": {
       "pSafe": 0.9194500000000001,
       "pRelegationPlayoff": 0.03995,
-      "pKlassenerhalt": 0.9496193653946251,
-      "pWinsPlayoff": 0.7551781075
+      "pKlassenerhalt": 0.949633433986875,
+      "pWinsPlayoff": 0.7555302625
     },
     "HSV": {
       "pSafe": 0.8339500000000002,
       "pRelegationPlayoff": 0.07675,
-      "pKlassenerhalt": 0.8829665277606252,
-      "pWinsPlayoff": 0.6386518275000002
+      "pKlassenerhalt": 0.8829976567931251,
+      "pWinsPlayoff": 0.6390574175
     },
     "Köln": {
       "pSafe": 0.7680000000000001,
       "pRelegationPlayoff": 0.10245,
-      "pKlassenerhalt": 0.8288712232912502,
-      "pWinsPlayoff": 0.5941554250000001
+      "pKlassenerhalt": 0.8289137182706251,
+      "pWinsPlayoff": 0.5945702125000001
     },
     "Leipzig": {
       "pSafe": 0.9976,
       "pRelegationPlayoff": 0.00135,
-      "pKlassenerhalt": 0.9987050191585001,
-      "pWinsPlayoff": 0.81853271
+      "pKlassenerhalt": 0.9987054335815,
+      "pWinsPlayoff": 0.81883969
     },
     "Leverkusen": {
       "pSafe": 0.9997499999999999,
       "pRelegationPlayoff": 0.00015,
-      "pKlassenerhalt": 0.999878587720125,
-      "pWinsPlayoff": 0.8572514674999999
+      "pKlassenerhalt": 0.9998786329076249,
+      "pWinsPlayoff": 0.8575527175000001
     },
     "Mainz": {
       "pSafe": 0.9411,
       "pRelegationPlayoff": 0.02995,
-      "pKlassenerhalt": 0.9628185518835001,
-      "pWinsPlayoff": 0.72516033
+      "pKlassenerhalt": 0.962829980504,
+      "pWinsPlayoff": 0.72554192
     },
     "Paderborn": {
       "pSafe": 0.5111,
       "pRelegationPlayoff": 0.1494,
-      "pKlassenerhalt": 0.5912305081055,
-      "pWinsPlayoff": 0.5363487825000001
+      "pKlassenerhalt": 0.5912996444495,
+      "pWinsPlayoff": 0.5368115425
     },
     "Schalke": {
       "pSafe": 0.35924999999999996,
       "pRelegationPlayoff": 0.14105,
-      "pKlassenerhalt": 0.43385459620249994,
-      "pWinsPlayoff": 0.52892305
+      "pKlassenerhalt": 0.43390874776587496,
+      "pWinsPlayoff": 0.5293069675
     },
     "Stuttgart": {
       "pSafe": 0.9870000000000001,
       "pRelegationPlayoff": 0.0079,
-      "pKlassenerhalt": 0.9934966142960001,
-      "pWinsPlayoff": 0.8223562400000001
+      "pKlassenerhalt": 0.9934994439772501,
+      "pWinsPlayoff": 0.8227144275
     },
     "Union Berlin": {
       "pSafe": 0.50815,
       "pRelegationPlayoff": 0.13315,
-      "pKlassenerhalt": 0.5961480427575,
-      "pWinsPlayoff": 0.66089405
+      "pKlassenerhalt": 0.5962106605395,
+      "pWinsPlayoff": 0.6613643300000002
     }
   },
   "bl2": {
     "Bielefeld": {
-      "pDirect": 0.0107,
-      "pPlayoffPlace": 0.0166,
-      "pAufstieg": 0.015143826598499999,
+      "pDirect": 0.010400000000000001,
+      "pPlayoffPlace": 0.01665,
+      "pAufstieg": 0.014857211618375003,
       "pWinsPlayoff": 0.2677003975
     },
     "Bochum": {
-      "pDirect": 0.07025,
-      "pPlayoffPlace": 0.06375,
-      "pAufstieg": 0.093654974984375,
+      "pDirect": 0.06765,
+      "pPlayoffPlace": 0.06465,
+      "pAufstieg": 0.09138539816062499,
       "pWinsPlayoff": 0.36713686249999994
     },
     "Braunschweig": {
-      "pDirect": 0.0038,
-      "pPlayoffPlace": 0.00745,
-      "pAufstieg": 0.005585526879375,
+      "pDirect": 0.0034,
+      "pPlayoffPlace": 0.00805,
+      "pAufstieg": 0.005329327701875,
       "pWinsPlayoff": 0.23966803750000004
     },
     "Cottbus": {
       "pDirect": 0.0003,
-      "pPlayoffPlace": 0.00155,
-      "pAufstieg": 0.00060922536425,
+      "pPlayoffPlace": 0.00135,
+      "pAufstieg": 0.00056932531725,
       "pWinsPlayoff": 0.19950023500000003
     },
     "Darmstadt": {
-      "pDirect": 0.00945,
-      "pPlayoffPlace": 0.016,
-      "pAufstieg": 0.014815929200000001,
+      "pDirect": 0.0086,
+      "pPlayoffPlace": 0.0159,
+      "pAufstieg": 0.013932392142500001,
       "pWinsPlayoff": 0.33537057500000006
     },
     "Dresden": {
-      "pDirect": 0.01105,
-      "pPlayoffPlace": 0.0165,
-      "pAufstieg": 0.015590114383750003,
+      "pDirect": 0.01065,
+      "pPlayoffPlace": 0.01565,
+      "pAufstieg": 0.014956229703375002,
       "pWinsPlayoff": 0.27515844750000007
     },
     "Fürth": {
-      "pDirect": 0.0021000000000000003,
-      "pPlayoffPlace": 0.00425,
-      "pAufstieg": 0.0031828352406250006,
+      "pDirect": 0.0009,
+      "pPlayoffPlace": 0.002,
+      "pAufstieg": 0.001409569525,
       "pWinsPlayoff": 0.25478476250000004
     },
     "Hannover": {
-      "pDirect": 0.06225,
-      "pPlayoffPlace": 0.0677,
-      "pAufstieg": 0.0908354222205,
+      "pDirect": 0.05975,
+      "pPlayoffPlace": 0.06795,
+      "pAufstieg": 0.08844098138675,
       "pWinsPlayoff": 0.422236665
     },
     "Heidenheim": {
-      "pDirect": 0.1343,
-      "pPlayoffPlace": 0.10525,
-      "pAufstieg": 0.182236052244375,
+      "pDirect": 0.1301,
+      "pPlayoffPlace": 0.1041,
+      "pAufstieg": 0.17751228540275,
       "pWinsPlayoff": 0.45544942749999995
     },
     "Hertha": {
-      "pDirect": 0.7127,
-      "pPlayoffPlace": 0.1134,
-      "pAufstieg": 0.750738700952,
+      "pDirect": 0.70805,
+      "pPlayoffPlace": 0.1175,
+      "pAufstieg": 0.7474639979,
       "pWinsPlayoff": 0.33543828000000003
     },
     "Kaiserslautern": {
-      "pDirect": 0.1174,
-      "pPlayoffPlace": 0.0995,
-      "pAufstieg": 0.15002774000750002,
+      "pDirect": 0.11295,
+      "pPlayoffPlace": 0.10075,
+      "pAufstieg": 0.14598763623875,
       "pWinsPlayoff": 0.327916985
     },
     "Karlsruhe": {
-      "pDirect": 0.0015,
-      "pPlayoffPlace": 0.003,
-      "pAufstieg": 0.002409544335,
+      "pDirect": 0.0014500000000000001,
+      "pPlayoffPlace": 0.0031,
+      "pAufstieg": 0.0023898624795,
       "pWinsPlayoff": 0.303181445
     },
     "Kiel": {
-      "pDirect": 0.01535,
-      "pPlayoffPlace": 0.02265,
-      "pAufstieg": 0.022967960343500002,
+      "pDirect": 0.0143,
+      "pPlayoffPlace": 0.0223,
+      "pAufstieg": 0.021800243517000002,
       "pWinsPlayoff": 0.3363337900000001
     },
     "Magdeburg": {
-      "pDirect": 0.2031,
-      "pPlayoffPlace": 0.13235,
-      "pAufstieg": 0.24368464508425,
+      "pDirect": 0.1966,
+      "pPlayoffPlace": 0.13555,
+      "pAufstieg": 0.23816591342025,
       "pWinsPlayoff": 0.30664635500000004
     },
     "Nürnberg": {
-      "pDirect": 0.10930000000000001,
-      "pPlayoffPlace": 0.08825,
-      "pAufstieg": 0.138490180469375,
+      "pDirect": 0.1056,
+      "pPlayoffPlace": 0.08895,
+      "pAufstieg": 0.135021717311625,
       "pWinsPlayoff": 0.33076691750000004
     },
     "Osnabrück": {
-      "pDirect": 0.0003,
-      "pPlayoffPlace": 0.0008,
-      "pAufstieg": 0.000460425704,
+      "pDirect": 0.00025,
+      "pPlayoffPlace": 0.0005,
+      "pAufstieg": 0.000350266065,
       "pWinsPlayoff": 0.20053213000000003
     },
     "St. Pauli": {
-      "pDirect": 0.0965,
-      "pPlayoffPlace": 0.08225,
-      "pAufstieg": 0.131675689915625,
+      "pDirect": 0.0721,
+      "pPlayoffPlace": 0.0755,
+      "pAufstieg": 0.10438893116875,
       "pWinsPlayoff": 0.4276679625000001
     },
     "Wolfsburg": {
-      "pDirect": 0.43965,
-      "pPlayoffPlace": 0.15875,
-      "pAufstieg": 0.52205934988125,
+      "pDirect": 0.49695,
+      "pPlayoffPlace": 0.15955,
+      "pAufstieg": 0.57977464109325,
       "pWinsPlayoff": 0.519114015
     }
   }
