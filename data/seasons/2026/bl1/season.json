@@ -1499,7 +1499,9 @@
       "awayClubId": "Leverkusen",
       "homeName": "SV Werder Bremen",
       "awayName": "Bayer 04 Leverkusen",
-      "finished": false
+      "finished": true,
+      "gh": 0,
+      "ga": 3
     },
     {
       "id": "83273",
