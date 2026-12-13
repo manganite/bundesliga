@@ -1487,7 +1487,9 @@
       "awayClubId": "Bayern",
       "homeName": "TSG Hoffenheim",
       "awayName": "FC Bayern München",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 1
     },
     {
       "id": "83271",
