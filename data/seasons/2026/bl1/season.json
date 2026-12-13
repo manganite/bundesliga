@@ -1475,7 +1475,9 @@
       "awayClubId": "Freiburg",
       "homeName": "1. FSV Mainz 05",
       "awayName": "SC Freiburg",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 4
     },
     {
       "id": "83266",
