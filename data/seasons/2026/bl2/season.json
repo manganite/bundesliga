@@ -1691,7 +1691,9 @@
       "awayClubId": "Heidenheim",
       "homeName": "VfL Bochum",
       "awayName": "1. FC Heidenheim 1846",
-      "finished": false
+      "finished": true,
+      "gh": 4,
+      "ga": 2
     },
     {
       "id": "83750",

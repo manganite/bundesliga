@@ -3448,6 +3448,252 @@
         },
         "sharedProbability": 0.0002
       }
+    },
+    {
+      "matchday": 15,
+      "asOf": "2026-12-14",
+      "snapshotId": "clubelo-2026-08-31-70469cbfef058681",
+      "runs": 5000,
+      "engineVersion": 2,
+      "simulationProtocolVersion": 2,
+      "playedCount": 135,
+      "probabilities": {
+        "aufstieg": {
+          "Bielefeld": 0.012,
+          "Bochum": 0.092,
+          "Braunschweig": 0.0028,
+          "Cottbus": 0,
+          "Darmstadt": 0.0088,
+          "Dresden": 0.012,
+          "Fürth": 0.0008,
+          "Hannover": 0.0654,
+          "Heidenheim": 0.0946,
+          "Hertha": 0.7134,
+          "Kaiserslautern": 0.1198,
+          "Karlsruhe": 0.0014,
+          "Kiel": 0.0164,
+          "Magdeburg": 0.1988,
+          "Nürnberg": 0.1022,
+          "Osnabrück": 0,
+          "St. Pauli": 0.0684,
+          "Wolfsburg": 0.4912
+        },
+        "relegationsplatzAufstieg": {
+          "Bielefeld": 0.0132,
+          "Bochum": 0.083,
+          "Braunschweig": 0.0076,
+          "Cottbus": 0.001,
+          "Darmstadt": 0.0178,
+          "Dresden": 0.0168,
+          "Fürth": 0.0036,
+          "Hannover": 0.0598,
+          "Heidenheim": 0.0894,
+          "Hertha": 0.1152,
+          "Kaiserslautern": 0.1,
+          "Karlsruhe": 0.0008,
+          "Kiel": 0.0266,
+          "Magdeburg": 0.1312,
+          "Nürnberg": 0.0938,
+          "Osnabrück": 0.0006,
+          "St. Pauli": 0.0772,
+          "Wolfsburg": 0.1624
+        },
+        "klassenerhalt": {
+          "Bielefeld": 0.8528,
+          "Bochum": 0.98,
+          "Braunschweig": 0.7376,
+          "Cottbus": 0.4338,
+          "Darmstadt": 0.8402,
+          "Dresden": 0.8502,
+          "Fürth": 0.5596,
+          "Hannover": 0.976,
+          "Heidenheim": 0.979,
+          "Hertha": 1,
+          "Kaiserslautern": 0.9872,
+          "Karlsruhe": 0.5934,
+          "Kiel": 0.8766,
+          "Magdeburg": 0.9978,
+          "Nürnberg": 0.9864,
+          "Osnabrück": 0.3784,
+          "St. Pauli": 0.9718,
+          "Wolfsburg": 0.9992
+        },
+        "relegationsplatzAbstieg": {
+          "Bielefeld": 0.0732,
+          "Bochum": 0.0118,
+          "Braunschweig": 0.1056,
+          "Cottbus": 0.1426,
+          "Darmstadt": 0.069,
+          "Dresden": 0.0696,
+          "Fürth": 0.1378,
+          "Hannover": 0.0126,
+          "Heidenheim": 0.0138,
+          "Hertha": 0,
+          "Kaiserslautern": 0.0084,
+          "Karlsruhe": 0.1326,
+          "Kiel": 0.0576,
+          "Magdeburg": 0.002,
+          "Nürnberg": 0.0088,
+          "Osnabrück": 0.1398,
+          "St. Pauli": 0.0142,
+          "Wolfsburg": 0.0006
+        },
+        "abstieg": {
+          "Bielefeld": 0.074,
+          "Bochum": 0.0082,
+          "Braunschweig": 0.1568,
+          "Cottbus": 0.4236,
+          "Darmstadt": 0.0908,
+          "Dresden": 0.0802,
+          "Fürth": 0.3026,
+          "Hannover": 0.0114,
+          "Heidenheim": 0.0072,
+          "Hertha": 0,
+          "Kaiserslautern": 0.0044,
+          "Karlsruhe": 0.274,
+          "Kiel": 0.0658,
+          "Magdeburg": 0.0002,
+          "Nürnberg": 0.0048,
+          "Osnabrück": 0.4818,
+          "St. Pauli": 0.014,
+          "Wolfsburg": 0.0002
+        }
+      },
+      "points": {
+        "Bielefeld": {
+          "expected": 42.5532,
+          "median": 42,
+          "p10": 33,
+          "p90": 52
+        },
+        "Bochum": {
+          "expected": 50.72,
+          "median": 51,
+          "p10": 40,
+          "p90": 61
+        },
+        "Braunschweig": {
+          "expected": 39.4558,
+          "median": 39,
+          "p10": 30,
+          "p90": 49
+        },
+        "Cottbus": {
+          "expected": 33.9486,
+          "median": 34,
+          "p10": 25,
+          "p90": 44
+        },
+        "Darmstadt": {
+          "expected": 42.9194,
+          "median": 43,
+          "p10": 33,
+          "p90": 53
+        },
+        "Dresden": {
+          "expected": 42.9294,
+          "median": 43,
+          "p10": 33,
+          "p90": 53
+        },
+        "Fürth": {
+          "expected": 36.1662,
+          "median": 36,
+          "p10": 27,
+          "p90": 46
+        },
+        "Hannover": {
+          "expected": 49.7222,
+          "median": 50,
+          "p10": 40,
+          "p90": 59
+        },
+        "Heidenheim": {
+          "expected": 51.096,
+          "median": 51,
+          "p10": 41,
+          "p90": 61
+        },
+        "Hertha": {
+          "expected": 65.5444,
+          "median": 66,
+          "p10": 56,
+          "p90": 75
+        },
+        "Kaiserslautern": {
+          "expected": 52.678,
+          "median": 53,
+          "p10": 43,
+          "p90": 63
+        },
+        "Karlsruhe": {
+          "expected": 37.0072,
+          "median": 37,
+          "p10": 27,
+          "p90": 47
+        },
+        "Kiel": {
+          "expected": 43.5874,
+          "median": 43,
+          "p10": 34,
+          "p90": 54
+        },
+        "Magdeburg": {
+          "expected": 54.8334,
+          "median": 55,
+          "p10": 45,
+          "p90": 65
+        },
+        "Nürnberg": {
+          "expected": 51.4884,
+          "median": 51,
+          "p10": 41,
+          "p90": 61
+        },
+        "Osnabrück": {
+          "expected": 32.686,
+          "median": 32,
+          "p10": 24,
+          "p90": 42
+        },
+        "St. Pauli": {
+          "expected": 49.9854,
+          "median": 50,
+          "p10": 40,
+          "p90": 60
+        },
+        "Wolfsburg": {
+          "expected": 60.537,
+          "median": 61,
+          "p10": 50,
+          "p90": 70
+        }
+      },
+      "herbstmeister": {
+        "untilMatchday": 17,
+        "decided": false,
+        "probabilities": {
+          "Bielefeld": 0,
+          "Bochum": 0,
+          "Braunschweig": 0,
+          "Cottbus": 0,
+          "Darmstadt": 0,
+          "Dresden": 0,
+          "Fürth": 0,
+          "Hannover": 0,
+          "Heidenheim": 0,
+          "Hertha": 1,
+          "Kaiserslautern": 0,
+          "Karlsruhe": 0,
+          "Kiel": 0,
+          "Magdeburg": 0,
+          "Nürnberg": 0,
+          "Osnabrück": 0,
+          "St. Pauli": 0,
+          "Wolfsburg": 0
+        },
+        "sharedProbability": 0
+      }
     }
   ],
   "gaps": []
