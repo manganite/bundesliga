@@ -1727,7 +1727,9 @@
       "awayClubId": "Osnabrück",
       "homeName": "1. FC Nürnberg",
       "awayName": "VfL Osnabrück",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 2
     },
     {
       "id": "83766",
@@ -1737,7 +1739,9 @@
       "awayClubId": "Kiel",
       "homeName": "Energie Cottbus",
       "awayName": "Holstein Kiel",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 0
     },
     {
       "id": "83752",
