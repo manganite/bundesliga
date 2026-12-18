@@ -1511,7 +1511,9 @@
       "awayClubId": "Bremen",
       "homeName": "FC Bayern München",
       "awayName": "SV Werder Bremen",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 0
     },
     {
       "id": "83275",
