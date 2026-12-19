@@ -1751,7 +1751,9 @@
       "awayClubId": "Bielefeld",
       "homeName": "VfL Wolfsburg",
       "awayName": "DSC Arminia Bielefeld",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 1
     },
     {
       "id": "83753",
@@ -1761,7 +1763,9 @@
       "awayClubId": "Hertha",
       "homeName": "FC St. Pauli",
       "awayName": "Hertha BSC",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 4
     },
     {
       "id": "83765",
@@ -1771,7 +1775,9 @@
       "awayClubId": "Dresden",
       "homeName": "Karlsruher SC",
       "awayName": "Dynamo Dresden",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 4
     },
     {
       "id": "83762",
