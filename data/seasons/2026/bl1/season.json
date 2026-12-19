@@ -2184,16 +2184,6 @@
       "finished": false
     },
     {
-      "id": "83339",
-      "matchday": 21,
-      "kickoff": "2027-02-13T14:30:00Z",
-      "homeClubId": "Freiburg",
-      "awayClubId": "Frankfurt",
-      "homeName": "SC Freiburg",
-      "awayName": "Eintracht Frankfurt",
-      "finished": false
-    },
-    {
       "id": "83341",
       "matchday": 21,
       "kickoff": "2027-02-13T14:30:00Z",
@@ -2234,6 +2224,26 @@
       "finished": false
     },
     {
+      "id": "83339",
+      "matchday": 21,
+      "kickoff": "2027-02-14T16:30:00Z",
+      "homeClubId": "Freiburg",
+      "awayClubId": "Frankfurt",
+      "homeName": "SC Freiburg",
+      "awayName": "Eintracht Frankfurt",
+      "finished": false
+    },
+    {
+      "id": "83352",
+      "matchday": 22,
+      "kickoff": "2027-02-19T19:30:00Z",
+      "homeClubId": "Schalke",
+      "awayClubId": "Freiburg",
+      "homeName": "FC Schalke 04",
+      "awayName": "SC Freiburg",
+      "finished": false
+    },
+    {
       "id": "83345",
       "matchday": 22,
       "kickoff": "2027-02-20T14:30:00Z",
@@ -2254,46 +2264,6 @@
       "finished": false
     },
     {
-      "id": "83347",
-      "matchday": 22,
-      "kickoff": "2027-02-20T14:30:00Z",
-      "homeClubId": "Leverkusen",
-      "awayClubId": "Mainz",
-      "homeName": "Bayer 04 Leverkusen",
-      "awayName": "1. FSV Mainz 05",
-      "finished": false
-    },
-    {
-      "id": "83348",
-      "matchday": 22,
-      "kickoff": "2027-02-20T14:30:00Z",
-      "homeClubId": "Frankfurt",
-      "awayClubId": "Leipzig",
-      "homeName": "Eintracht Frankfurt",
-      "awayName": "RB Leipzig",
-      "finished": false
-    },
-    {
-      "id": "83349",
-      "matchday": 22,
-      "kickoff": "2027-02-20T14:30:00Z",
-      "homeClubId": "Gladbach",
-      "awayClubId": "Köln",
-      "homeName": "Borussia Mönchengladbach",
-      "awayName": "1. FC Köln",
-      "finished": false
-    },
-    {
-      "id": "83350",
-      "matchday": 22,
-      "kickoff": "2027-02-20T14:30:00Z",
-      "homeClubId": "HSV",
-      "awayClubId": "Hoffenheim",
-      "homeName": "Hamburger SV",
-      "awayName": "TSG Hoffenheim",
-      "finished": false
-    },
-    {
       "id": "83351",
       "matchday": 22,
       "kickoff": "2027-02-20T14:30:00Z",
@@ -2304,16 +2274,6 @@
       "finished": false
     },
     {
-      "id": "83352",
-      "matchday": 22,
-      "kickoff": "2027-02-20T14:30:00Z",
-      "homeClubId": "Schalke",
-      "awayClubId": "Freiburg",
-      "homeName": "FC Schalke 04",
-      "awayName": "SC Freiburg",
-      "finished": false
-    },
-    {
       "id": "83353",
       "matchday": 22,
       "kickoff": "2027-02-20T14:30:00Z",
@@ -2321,6 +2281,46 @@
       "awayClubId": "Union Berlin",
       "homeName": "SV 07 Elversberg",
       "awayName": "1. FC Union Berlin",
+      "finished": false
+    },
+    {
+      "id": "83348",
+      "matchday": 22,
+      "kickoff": "2027-02-20T17:30:00Z",
+      "homeClubId": "Frankfurt",
+      "awayClubId": "Leipzig",
+      "homeName": "Eintracht Frankfurt",
+      "awayName": "RB Leipzig",
+      "finished": false
+    },
+    {
+      "id": "83349",
+      "matchday": 22,
+      "kickoff": "2027-02-21T14:30:00Z",
+      "homeClubId": "Gladbach",
+      "awayClubId": "Köln",
+      "homeName": "Borussia Mönchengladbach",
+      "awayName": "1. FC Köln",
+      "finished": false
+    },
+    {
+      "id": "83350",
+      "matchday": 22,
+      "kickoff": "2027-02-21T16:30:00Z",
+      "homeClubId": "HSV",
+      "awayClubId": "Hoffenheim",
+      "homeName": "Hamburger SV",
+      "awayName": "TSG Hoffenheim",
+      "finished": false
+    },
+    {
+      "id": "83347",
+      "matchday": 22,
+      "kickoff": "2027-02-21T18:30:00Z",
+      "homeClubId": "Leverkusen",
+      "awayClubId": "Mainz",
+      "homeName": "Bayer 04 Leverkusen",
+      "awayName": "1. FSV Mainz 05",
       "finished": false
     },
     {

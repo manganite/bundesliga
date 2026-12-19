@@ -2000,6 +2000,66 @@
       "finished": false
     },
     {
+      "id": "83872",
+      "matchday": 19,
+      "kickoff": "2027-01-29T17:30:00Z",
+      "homeClubId": "Darmstadt",
+      "awayClubId": "Dresden",
+      "homeName": "SV Darmstadt 98",
+      "awayName": "Dynamo Dresden",
+      "finished": false
+    },
+    {
+      "id": "83881",
+      "matchday": 19,
+      "kickoff": "2027-01-29T17:30:00Z",
+      "homeClubId": "Magdeburg",
+      "awayClubId": "Osnabrück",
+      "homeName": "1. FC Magdeburg",
+      "awayName": "VfL Osnabrück",
+      "finished": false
+    },
+    {
+      "id": "83874",
+      "matchday": 19,
+      "kickoff": "2027-01-30T12:00:00Z",
+      "homeClubId": "Nürnberg",
+      "awayClubId": "Fürth",
+      "homeName": "1. FC Nürnberg",
+      "awayName": "SpVgg Greuther Fürth",
+      "finished": false
+    },
+    {
+      "id": "83877",
+      "matchday": 19,
+      "kickoff": "2027-01-30T12:00:00Z",
+      "homeClubId": "Bochum",
+      "awayClubId": "Braunschweig",
+      "homeName": "VfL Bochum",
+      "awayName": "Eintracht Braunschweig",
+      "finished": false
+    },
+    {
+      "id": "83882",
+      "matchday": 19,
+      "kickoff": "2027-01-30T12:00:00Z",
+      "homeClubId": "Cottbus",
+      "awayClubId": "Bielefeld",
+      "homeName": "Energie Cottbus",
+      "awayName": "DSC Arminia Bielefeld",
+      "finished": false
+    },
+    {
+      "id": "83870",
+      "matchday": 19,
+      "kickoff": "2027-01-30T19:30:00Z",
+      "homeClubId": "St. Pauli",
+      "awayClubId": "Kiel",
+      "homeName": "FC St. Pauli",
+      "awayName": "Holstein Kiel",
+      "finished": false
+    },
+    {
       "id": "83869",
       "matchday": 19,
       "kickoff": "2027-01-31T12:30:00Z",
@@ -2007,16 +2067,6 @@
       "awayClubId": "Hannover",
       "homeName": "VfL Wolfsburg",
       "awayName": "Hannover 96",
-      "finished": false
-    },
-    {
-      "id": "83870",
-      "matchday": 19,
-      "kickoff": "2027-01-31T12:30:00Z",
-      "homeClubId": "St. Pauli",
-      "awayClubId": "Kiel",
-      "homeName": "FC St. Pauli",
-      "awayName": "Holstein Kiel",
       "finished": false
     },
     {
@@ -2030,36 +2080,6 @@
       "finished": false
     },
     {
-      "id": "83872",
-      "matchday": 19,
-      "kickoff": "2027-01-31T12:30:00Z",
-      "homeClubId": "Darmstadt",
-      "awayClubId": "Dresden",
-      "homeName": "SV Darmstadt 98",
-      "awayName": "Dynamo Dresden",
-      "finished": false
-    },
-    {
-      "id": "83874",
-      "matchday": 19,
-      "kickoff": "2027-01-31T12:30:00Z",
-      "homeClubId": "Nürnberg",
-      "awayClubId": "Fürth",
-      "homeName": "1. FC Nürnberg",
-      "awayName": "SpVgg Greuther Fürth",
-      "finished": false
-    },
-    {
-      "id": "83877",
-      "matchday": 19,
-      "kickoff": "2027-01-31T12:30:00Z",
-      "homeClubId": "Bochum",
-      "awayClubId": "Braunschweig",
-      "homeName": "VfL Bochum",
-      "awayName": "Eintracht Braunschweig",
-      "finished": false
-    },
-    {
       "id": "83879",
       "matchday": 19,
       "kickoff": "2027-01-31T12:30:00Z",
@@ -2070,39 +2090,9 @@
       "finished": false
     },
     {
-      "id": "83881",
-      "matchday": 19,
-      "kickoff": "2027-01-31T12:30:00Z",
-      "homeClubId": "Magdeburg",
-      "awayClubId": "Osnabrück",
-      "homeName": "1. FC Magdeburg",
-      "awayName": "VfL Osnabrück",
-      "finished": false
-    },
-    {
-      "id": "83882",
-      "matchday": 19,
-      "kickoff": "2027-01-31T12:30:00Z",
-      "homeClubId": "Cottbus",
-      "awayClubId": "Bielefeld",
-      "homeName": "Energie Cottbus",
-      "awayName": "DSC Arminia Bielefeld",
-      "finished": false
-    },
-    {
-      "id": "83887",
-      "matchday": 20,
-      "kickoff": "2027-02-07T12:30:00Z",
-      "homeClubId": "Wolfsburg",
-      "awayClubId": "Karlsruhe",
-      "homeName": "VfL Wolfsburg",
-      "awayName": "Karlsruher SC",
-      "finished": false
-    },
-    {
       "id": "83888",
       "matchday": 20,
-      "kickoff": "2027-02-07T12:30:00Z",
+      "kickoff": "2027-02-05T17:30:00Z",
       "homeClubId": "Hannover",
       "awayClubId": "Darmstadt",
       "homeName": "Hannover 96",
@@ -2110,9 +2100,29 @@
       "finished": false
     },
     {
+      "id": "83892",
+      "matchday": 20,
+      "kickoff": "2027-02-05T17:30:00Z",
+      "homeClubId": "Kiel",
+      "awayClubId": "Magdeburg",
+      "homeName": "Holstein Kiel",
+      "awayName": "1. FC Magdeburg",
+      "finished": false
+    },
+    {
+      "id": "83887",
+      "matchday": 20,
+      "kickoff": "2027-02-06T12:00:00Z",
+      "homeClubId": "Wolfsburg",
+      "awayClubId": "Karlsruhe",
+      "homeName": "VfL Wolfsburg",
+      "awayName": "Karlsruher SC",
+      "finished": false
+    },
+    {
       "id": "83889",
       "matchday": 20,
-      "kickoff": "2027-02-07T12:30:00Z",
+      "kickoff": "2027-02-06T12:00:00Z",
       "homeClubId": "Kaiserslautern",
       "awayClubId": "St. Pauli",
       "homeName": "1. FC Kaiserslautern",
@@ -2122,11 +2132,21 @@
     {
       "id": "83890",
       "matchday": 20,
-      "kickoff": "2027-02-07T12:30:00Z",
+      "kickoff": "2027-02-06T12:00:00Z",
       "homeClubId": "Hertha",
       "awayClubId": "Braunschweig",
       "homeName": "Hertha BSC",
       "awayName": "Eintracht Braunschweig",
+      "finished": false
+    },
+    {
+      "id": "83893",
+      "matchday": 20,
+      "kickoff": "2027-02-06T19:30:00Z",
+      "homeClubId": "Bielefeld",
+      "awayClubId": "Nürnberg",
+      "homeName": "DSC Arminia Bielefeld",
+      "awayName": "1. FC Nürnberg",
       "finished": false
     },
     {
@@ -2137,26 +2157,6 @@
       "awayClubId": "Heidenheim",
       "homeName": "Dynamo Dresden",
       "awayName": "1. FC Heidenheim 1846",
-      "finished": false
-    },
-    {
-      "id": "83892",
-      "matchday": 20,
-      "kickoff": "2027-02-07T12:30:00Z",
-      "homeClubId": "Kiel",
-      "awayClubId": "Magdeburg",
-      "homeName": "Holstein Kiel",
-      "awayName": "1. FC Magdeburg",
-      "finished": false
-    },
-    {
-      "id": "83893",
-      "matchday": 20,
-      "kickoff": "2027-02-07T12:30:00Z",
-      "homeClubId": "Bielefeld",
-      "awayClubId": "Nürnberg",
-      "homeName": "DSC Arminia Bielefeld",
-      "awayName": "1. FC Nürnberg",
       "finished": false
     },
     {
@@ -2180,23 +2180,63 @@
       "finished": false
     },
     {
-      "id": "83896",
-      "matchday": 21,
-      "kickoff": "2027-02-14T12:30:00Z",
-      "homeClubId": "St. Pauli",
-      "awayClubId": "Bielefeld",
-      "homeName": "FC St. Pauli",
-      "awayName": "DSC Arminia Bielefeld",
-      "finished": false
-    },
-    {
       "id": "83897",
       "matchday": 21,
-      "kickoff": "2027-02-14T12:30:00Z",
+      "kickoff": "2027-02-12T17:30:00Z",
       "homeClubId": "Heidenheim",
       "awayClubId": "Fürth",
       "homeName": "1. FC Heidenheim 1846",
       "awayName": "SpVgg Greuther Fürth",
+      "finished": false
+    },
+    {
+      "id": "83901",
+      "matchday": 21,
+      "kickoff": "2027-02-12T17:30:00Z",
+      "homeClubId": "Karlsruhe",
+      "awayClubId": "Hannover",
+      "homeName": "Karlsruher SC",
+      "awayName": "Hannover 96",
+      "finished": false
+    },
+    {
+      "id": "83899",
+      "matchday": 21,
+      "kickoff": "2027-02-13T12:00:00Z",
+      "homeClubId": "Nürnberg",
+      "awayClubId": "Kiel",
+      "homeName": "1. FC Nürnberg",
+      "awayName": "Holstein Kiel",
+      "finished": false
+    },
+    {
+      "id": "83902",
+      "matchday": 21,
+      "kickoff": "2027-02-13T12:00:00Z",
+      "homeClubId": "Magdeburg",
+      "awayClubId": "Hertha",
+      "homeName": "1. FC Magdeburg",
+      "awayName": "Hertha BSC",
+      "finished": false
+    },
+    {
+      "id": "83904",
+      "matchday": 21,
+      "kickoff": "2027-02-13T12:00:00Z",
+      "homeClubId": "Cottbus",
+      "awayClubId": "Wolfsburg",
+      "homeName": "Energie Cottbus",
+      "awayName": "VfL Wolfsburg",
+      "finished": false
+    },
+    {
+      "id": "83896",
+      "matchday": 21,
+      "kickoff": "2027-02-13T19:30:00Z",
+      "homeClubId": "St. Pauli",
+      "awayClubId": "Bielefeld",
+      "homeName": "FC St. Pauli",
+      "awayName": "DSC Arminia Bielefeld",
       "finished": false
     },
     {
@@ -2210,16 +2250,6 @@
       "finished": false
     },
     {
-      "id": "83899",
-      "matchday": 21,
-      "kickoff": "2027-02-14T12:30:00Z",
-      "homeClubId": "Nürnberg",
-      "awayClubId": "Kiel",
-      "homeName": "1. FC Nürnberg",
-      "awayName": "Holstein Kiel",
-      "finished": false
-    },
-    {
       "id": "83900",
       "matchday": 21,
       "kickoff": "2027-02-14T12:30:00Z",
@@ -2227,26 +2257,6 @@
       "awayClubId": "Dresden",
       "homeName": "VfL Bochum",
       "awayName": "Dynamo Dresden",
-      "finished": false
-    },
-    {
-      "id": "83901",
-      "matchday": 21,
-      "kickoff": "2027-02-14T12:30:00Z",
-      "homeClubId": "Karlsruhe",
-      "awayClubId": "Hannover",
-      "homeName": "Karlsruher SC",
-      "awayName": "Hannover 96",
-      "finished": false
-    },
-    {
-      "id": "83902",
-      "matchday": 21,
-      "kickoff": "2027-02-14T12:30:00Z",
-      "homeClubId": "Magdeburg",
-      "awayClubId": "Hertha",
-      "homeName": "1. FC Magdeburg",
-      "awayName": "Hertha BSC",
       "finished": false
     },
     {
@@ -2260,19 +2270,9 @@
       "finished": false
     },
     {
-      "id": "83904",
-      "matchday": 21,
-      "kickoff": "2027-02-14T12:30:00Z",
-      "homeClubId": "Cottbus",
-      "awayClubId": "Wolfsburg",
-      "homeName": "Energie Cottbus",
-      "awayName": "VfL Wolfsburg",
-      "finished": false
-    },
-    {
       "id": "83905",
       "matchday": 22,
-      "kickoff": "2027-02-21T12:30:00Z",
+      "kickoff": "2027-02-19T17:30:00Z",
       "homeClubId": "Wolfsburg",
       "awayClubId": "St. Pauli",
       "homeName": "VfL Wolfsburg",
@@ -2280,9 +2280,49 @@
       "finished": false
     },
     {
+      "id": "83908",
+      "matchday": 22,
+      "kickoff": "2027-02-19T17:30:00Z",
+      "homeClubId": "Hertha",
+      "awayClubId": "Osnabrück",
+      "homeName": "Hertha BSC",
+      "awayName": "VfL Osnabrück",
+      "finished": false
+    },
+    {
+      "id": "83909",
+      "matchday": 22,
+      "kickoff": "2027-02-20T12:00:00Z",
+      "homeClubId": "Dresden",
+      "awayClubId": "Braunschweig",
+      "homeName": "Dynamo Dresden",
+      "awayName": "Eintracht Braunschweig",
+      "finished": false
+    },
+    {
+      "id": "83912",
+      "matchday": 22,
+      "kickoff": "2027-02-20T12:00:00Z",
+      "homeClubId": "Fürth",
+      "awayClubId": "Bochum",
+      "homeName": "SpVgg Greuther Fürth",
+      "awayName": "VfL Bochum",
+      "finished": false
+    },
+    {
+      "id": "83913",
+      "matchday": 22,
+      "kickoff": "2027-02-20T12:00:00Z",
+      "homeClubId": "Cottbus",
+      "awayClubId": "Karlsruhe",
+      "homeName": "Energie Cottbus",
+      "awayName": "Karlsruher SC",
+      "finished": false
+    },
+    {
       "id": "83906",
       "matchday": 22,
-      "kickoff": "2027-02-21T12:30:00Z",
+      "kickoff": "2027-02-20T19:30:00Z",
       "homeClubId": "Hannover",
       "awayClubId": "Nürnberg",
       "homeName": "Hannover 96",
@@ -2297,26 +2337,6 @@
       "awayClubId": "Magdeburg",
       "homeName": "1. FC Kaiserslautern",
       "awayName": "1. FC Magdeburg",
-      "finished": false
-    },
-    {
-      "id": "83908",
-      "matchday": 22,
-      "kickoff": "2027-02-21T12:30:00Z",
-      "homeClubId": "Hertha",
-      "awayClubId": "Osnabrück",
-      "homeName": "Hertha BSC",
-      "awayName": "VfL Osnabrück",
-      "finished": false
-    },
-    {
-      "id": "83909",
-      "matchday": 22,
-      "kickoff": "2027-02-21T12:30:00Z",
-      "homeClubId": "Dresden",
-      "awayClubId": "Braunschweig",
-      "homeName": "Dynamo Dresden",
-      "awayName": "Eintracht Braunschweig",
       "finished": false
     },
     {
@@ -2337,26 +2357,6 @@
       "awayClubId": "Darmstadt",
       "homeName": "DSC Arminia Bielefeld",
       "awayName": "SV Darmstadt 98",
-      "finished": false
-    },
-    {
-      "id": "83912",
-      "matchday": 22,
-      "kickoff": "2027-02-21T12:30:00Z",
-      "homeClubId": "Fürth",
-      "awayClubId": "Bochum",
-      "homeName": "SpVgg Greuther Fürth",
-      "awayName": "VfL Bochum",
-      "finished": false
-    },
-    {
-      "id": "83913",
-      "matchday": 22,
-      "kickoff": "2027-02-21T12:30:00Z",
-      "homeClubId": "Cottbus",
-      "awayClubId": "Karlsruhe",
-      "homeName": "Energie Cottbus",
-      "awayName": "Karlsruher SC",
       "finished": false
     },
     {

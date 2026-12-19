@@ -4857,35 +4857,6 @@
       }
     },
     {
-      "fixtureId": "83339",
-      "home": "Freiburg",
-      "away": "Frankfurt",
-      "outcomeProbabilities": {
-        "homeWin": 0.5037,
-        "draw": 0.23665,
-        "awayWin": 0.25965
-      },
-      "smallestConditionalRuns": 4733,
-      "targets": {
-        "meister": {
-          "places": 1,
-          "shift": {
-            "value": 0.013918477500000014,
-            "smallestConditionalSample": 4733,
-            "places": 1
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.010392941250000017,
-            "smallestConditionalSample": 4733,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
       "fixtureId": "83341",
       "home": "Mainz",
       "away": "Gladbach",
@@ -5002,6 +4973,64 @@
       }
     },
     {
+      "fixtureId": "83339",
+      "home": "Freiburg",
+      "away": "Frankfurt",
+      "outcomeProbabilities": {
+        "homeWin": 0.5037,
+        "draw": 0.23665,
+        "awayWin": 0.25965
+      },
+      "smallestConditionalRuns": 4733,
+      "targets": {
+        "meister": {
+          "places": 1,
+          "shift": {
+            "value": 0.013918477500000014,
+            "smallestConditionalSample": 4733,
+            "places": 1
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.010392941250000017,
+            "smallestConditionalSample": 4733,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83352",
+      "home": "Schalke",
+      "away": "Freiburg",
+      "outcomeProbabilities": {
+        "homeWin": 0.24685,
+        "draw": 0.2343,
+        "awayWin": 0.51885
+      },
+      "smallestConditionalRuns": 4686,
+      "targets": {
+        "meister": {
+          "places": 1,
+          "shift": {
+            "value": 0.015665862500000016,
+            "smallestConditionalSample": 4686,
+            "places": 1
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.05207634250000001,
+            "smallestConditionalSample": 4686,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
       "fixtureId": "83345",
       "home": "Bayern",
       "away": "Augsburg",
@@ -5060,29 +5089,58 @@
       }
     },
     {
-      "fixtureId": "83347",
-      "home": "Leverkusen",
-      "away": "Mainz",
+      "fixtureId": "83351",
+      "home": "Bremen",
+      "away": "Dortmund",
       "outcomeProbabilities": {
-        "homeWin": 0.58375,
-        "draw": 0.2216,
-        "awayWin": 0.19465
+        "homeWin": 0.23205,
+        "draw": 0.23395,
+        "awayWin": 0.534
       },
-      "smallestConditionalRuns": 3893,
+      "smallestConditionalRuns": 4641,
       "targets": {
         "meister": {
           "places": 1,
           "shift": {
-            "value": 0.04492748000000002,
-            "smallestConditionalSample": 3893,
+            "value": 0.06545610750000003,
+            "smallestConditionalSample": 4641,
             "places": 1
           }
         },
         "abstieg": {
           "places": 2,
           "shift": {
-            "value": 0.015500721250000002,
-            "smallestConditionalSample": 3893,
+            "value": 0.012947717499999983,
+            "smallestConditionalSample": 4641,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83353",
+      "home": "Elversberg",
+      "away": "Union Berlin",
+      "outcomeProbabilities": {
+        "homeWin": 0.34585,
+        "draw": 0.251,
+        "awayWin": 0.40315
+      },
+      "smallestConditionalRuns": 5020,
+      "targets": {
+        "meister": {
+          "places": 1,
+          "shift": {
+            "value": 0.007038040000000019,
+            "smallestConditionalSample": 5020,
+            "places": 1
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.04934713,
+            "smallestConditionalSample": 5020,
             "places": 2
           }
         }
@@ -5176,87 +5234,29 @@
       }
     },
     {
-      "fixtureId": "83351",
-      "home": "Bremen",
-      "away": "Dortmund",
+      "fixtureId": "83347",
+      "home": "Leverkusen",
+      "away": "Mainz",
       "outcomeProbabilities": {
-        "homeWin": 0.23205,
-        "draw": 0.23395,
-        "awayWin": 0.534
+        "homeWin": 0.58375,
+        "draw": 0.2216,
+        "awayWin": 0.19465
       },
-      "smallestConditionalRuns": 4641,
+      "smallestConditionalRuns": 3893,
       "targets": {
         "meister": {
           "places": 1,
           "shift": {
-            "value": 0.06545610750000003,
-            "smallestConditionalSample": 4641,
+            "value": 0.04492748000000002,
+            "smallestConditionalSample": 3893,
             "places": 1
           }
         },
         "abstieg": {
           "places": 2,
           "shift": {
-            "value": 0.012947717499999983,
-            "smallestConditionalSample": 4641,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83352",
-      "home": "Schalke",
-      "away": "Freiburg",
-      "outcomeProbabilities": {
-        "homeWin": 0.24685,
-        "draw": 0.2343,
-        "awayWin": 0.51885
-      },
-      "smallestConditionalRuns": 4686,
-      "targets": {
-        "meister": {
-          "places": 1,
-          "shift": {
-            "value": 0.015665862500000016,
-            "smallestConditionalSample": 4686,
-            "places": 1
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.05207634250000001,
-            "smallestConditionalSample": 4686,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83353",
-      "home": "Elversberg",
-      "away": "Union Berlin",
-      "outcomeProbabilities": {
-        "homeWin": 0.34585,
-        "draw": 0.251,
-        "awayWin": 0.40315
-      },
-      "smallestConditionalRuns": 5020,
-      "targets": {
-        "meister": {
-          "places": 1,
-          "shift": {
-            "value": 0.007038040000000019,
-            "smallestConditionalSample": 5020,
-            "places": 1
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.04934713,
-            "smallestConditionalSample": 5020,
+            "value": 0.015500721250000002,
+            "smallestConditionalSample": 3893,
             "places": 2
           }
         }

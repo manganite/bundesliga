@@ -3279,93 +3279,6 @@
       }
     },
     {
-      "fixtureId": "83869",
-      "home": "Wolfsburg",
-      "away": "Hannover",
-      "outcomeProbabilities": {
-        "homeWin": 0.50395,
-        "draw": 0.2491,
-        "awayWin": 0.24695
-      },
-      "smallestConditionalRuns": 4939,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.05419496750000001,
-            "smallestConditionalSample": 4939,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.00907528625,
-            "smallestConditionalSample": 4939,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83870",
-      "home": "St. Pauli",
-      "away": "Kiel",
-      "outcomeProbabilities": {
-        "homeWin": 0.5067,
-        "draw": 0.2521,
-        "awayWin": 0.2412
-      },
-      "smallestConditionalRuns": 4824,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.0129258275,
-            "smallestConditionalSample": 4824,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.021153482500000004,
-            "smallestConditionalSample": 4824,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83871",
-      "home": "Heidenheim",
-      "away": "Hertha",
-      "outcomeProbabilities": {
-        "homeWin": 0.519,
-        "draw": 0.2475,
-        "awayWin": 0.2335
-      },
-      "smallestConditionalRuns": 4670,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.0369676875,
-            "smallestConditionalSample": 4670,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.009052975000000005,
-            "smallestConditionalSample": 4670,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
       "fixtureId": "83872",
       "home": "Darmstadt",
       "away": "Dresden",
@@ -3389,6 +3302,35 @@
           "shift": {
             "value": 0.028840828750000005,
             "smallestConditionalSample": 5058,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83881",
+      "home": "Magdeburg",
+      "away": "Osnabrück",
+      "outcomeProbabilities": {
+        "homeWin": 0.5331,
+        "draw": 0.2402,
+        "awayWin": 0.2267
+      },
+      "smallestConditionalRuns": 4534,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.03307493000000001,
+            "smallestConditionalSample": 4534,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.05054713999999999,
+            "smallestConditionalSample": 4534,
             "places": 2
           }
         }
@@ -3453,64 +3395,6 @@
       }
     },
     {
-      "fixtureId": "83879",
-      "home": "Karlsruhe",
-      "away": "Kaiserslautern",
-      "outcomeProbabilities": {
-        "homeWin": 0.40515,
-        "draw": 0.2616,
-        "awayWin": 0.33325
-      },
-      "smallestConditionalRuns": 5232,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.026413725,
-            "smallestConditionalSample": 5232,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.05066890125,
-            "smallestConditionalSample": 5232,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83881",
-      "home": "Magdeburg",
-      "away": "Osnabrück",
-      "outcomeProbabilities": {
-        "homeWin": 0.5331,
-        "draw": 0.2402,
-        "awayWin": 0.2267
-      },
-      "smallestConditionalRuns": 4534,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.03307493000000001,
-            "smallestConditionalSample": 4534,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.05054713999999999,
-            "smallestConditionalSample": 4534,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
       "fixtureId": "83882",
       "home": "Cottbus",
       "away": "Bielefeld",
@@ -3540,29 +3424,116 @@
       }
     },
     {
-      "fixtureId": "83887",
-      "home": "Wolfsburg",
-      "away": "Karlsruhe",
+      "fixtureId": "83870",
+      "home": "St. Pauli",
+      "away": "Kiel",
       "outcomeProbabilities": {
-        "homeWin": 0.5969,
-        "draw": 0.22635,
-        "awayWin": 0.17675
+        "homeWin": 0.5067,
+        "draw": 0.2521,
+        "awayWin": 0.2412
       },
-      "smallestConditionalRuns": 3535,
+      "smallestConditionalRuns": 4824,
       "targets": {
         "aufstieg": {
           "places": 2,
           "shift": {
-            "value": 0.04915964500000001,
-            "smallestConditionalSample": 3535,
+            "value": 0.0129258275,
+            "smallestConditionalSample": 4824,
             "places": 2
           }
         },
         "abstieg": {
           "places": 2,
           "shift": {
-            "value": 0.04067967500000001,
-            "smallestConditionalSample": 3535,
+            "value": 0.021153482500000004,
+            "smallestConditionalSample": 4824,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83869",
+      "home": "Wolfsburg",
+      "away": "Hannover",
+      "outcomeProbabilities": {
+        "homeWin": 0.50395,
+        "draw": 0.2491,
+        "awayWin": 0.24695
+      },
+      "smallestConditionalRuns": 4939,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.05419496750000001,
+            "smallestConditionalSample": 4939,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.00907528625,
+            "smallestConditionalSample": 4939,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83871",
+      "home": "Heidenheim",
+      "away": "Hertha",
+      "outcomeProbabilities": {
+        "homeWin": 0.519,
+        "draw": 0.2475,
+        "awayWin": 0.2335
+      },
+      "smallestConditionalRuns": 4670,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.0369676875,
+            "smallestConditionalSample": 4670,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.009052975000000005,
+            "smallestConditionalSample": 4670,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83879",
+      "home": "Karlsruhe",
+      "away": "Kaiserslautern",
+      "outcomeProbabilities": {
+        "homeWin": 0.40515,
+        "draw": 0.2616,
+        "awayWin": 0.33325
+      },
+      "smallestConditionalRuns": 5232,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.026413725,
+            "smallestConditionalSample": 5232,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.05066890125,
+            "smallestConditionalSample": 5232,
             "places": 2
           }
         }
@@ -3592,6 +3563,64 @@
           "shift": {
             "value": 0.0215643525,
             "smallestConditionalSample": 5034,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83892",
+      "home": "Kiel",
+      "away": "Magdeburg",
+      "outcomeProbabilities": {
+        "homeWin": 0.454,
+        "draw": 0.259,
+        "awayWin": 0.287
+      },
+      "smallestConditionalRuns": 5180,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.03488679999999998,
+            "smallestConditionalSample": 5180,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.022000024999999993,
+            "smallestConditionalSample": 5180,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83887",
+      "home": "Wolfsburg",
+      "away": "Karlsruhe",
+      "outcomeProbabilities": {
+        "homeWin": 0.5969,
+        "draw": 0.22635,
+        "awayWin": 0.17675
+      },
+      "smallestConditionalRuns": 3535,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.04915964500000001,
+            "smallestConditionalSample": 3535,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.04067967500000001,
+            "smallestConditionalSample": 3535,
             "places": 2
           }
         }
@@ -3656,64 +3685,6 @@
       }
     },
     {
-      "fixtureId": "83891",
-      "home": "Dresden",
-      "away": "Heidenheim",
-      "outcomeProbabilities": {
-        "homeWin": 0.3043,
-        "draw": 0.2631,
-        "awayWin": 0.4326
-      },
-      "smallestConditionalRuns": 5262,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.02451478999999999,
-            "smallestConditionalSample": 5262,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.016555482499999996,
-            "smallestConditionalSample": 5262,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83892",
-      "home": "Kiel",
-      "away": "Magdeburg",
-      "outcomeProbabilities": {
-        "homeWin": 0.454,
-        "draw": 0.259,
-        "awayWin": 0.287
-      },
-      "smallestConditionalRuns": 5180,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.03488679999999998,
-            "smallestConditionalSample": 5180,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.022000024999999993,
-            "smallestConditionalSample": 5180,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
       "fixtureId": "83893",
       "home": "Bielefeld",
       "away": "Nürnberg",
@@ -3737,6 +3708,35 @@
           "shift": {
             "value": 0.019995534999999995,
             "smallestConditionalSample": 5235,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83891",
+      "home": "Dresden",
+      "away": "Heidenheim",
+      "outcomeProbabilities": {
+        "homeWin": 0.3043,
+        "draw": 0.2631,
+        "awayWin": 0.4326
+      },
+      "smallestConditionalRuns": 5262,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.02451478999999999,
+            "smallestConditionalSample": 5262,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.016555482499999996,
+            "smallestConditionalSample": 5262,
             "places": 2
           }
         }
@@ -3801,35 +3801,6 @@
       }
     },
     {
-      "fixtureId": "83896",
-      "home": "St. Pauli",
-      "away": "Bielefeld",
-      "outcomeProbabilities": {
-        "homeWin": 0.5635,
-        "draw": 0.2348,
-        "awayWin": 0.2017
-      },
-      "smallestConditionalRuns": 4034,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.013497890000000002,
-            "smallestConditionalSample": 4034,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.018610285000000008,
-            "smallestConditionalSample": 4034,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
       "fixtureId": "83897",
       "home": "Heidenheim",
       "away": "Fürth",
@@ -3853,93 +3824,6 @@
           "shift": {
             "value": 0.04056373875,
             "smallestConditionalSample": 3718,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83898",
-      "home": "Darmstadt",
-      "away": "Kaiserslautern",
-      "outcomeProbabilities": {
-        "homeWin": 0.4382,
-        "draw": 0.2612,
-        "awayWin": 0.3006
-      },
-      "smallestConditionalRuns": 5224,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.027864620000000003,
-            "smallestConditionalSample": 5224,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.023777274999999987,
-            "smallestConditionalSample": 5224,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83899",
-      "home": "Nürnberg",
-      "away": "Kiel",
-      "outcomeProbabilities": {
-        "homeWin": 0.4231,
-        "draw": 0.2617,
-        "awayWin": 0.3152
-      },
-      "smallestConditionalRuns": 5234,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.02161177749999999,
-            "smallestConditionalSample": 5234,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.021373532499999993,
-            "smallestConditionalSample": 5234,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83900",
-      "home": "Bochum",
-      "away": "Dresden",
-      "outcomeProbabilities": {
-        "homeWin": 0.50775,
-        "draw": 0.24475,
-        "awayWin": 0.2475
-      },
-      "smallestConditionalRuns": 4895,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.02135514999999999,
-            "smallestConditionalSample": 4895,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.015178775000000009,
-            "smallestConditionalSample": 4895,
             "places": 2
           }
         }
@@ -3975,6 +3859,35 @@
       }
     },
     {
+      "fixtureId": "83899",
+      "home": "Nürnberg",
+      "away": "Kiel",
+      "outcomeProbabilities": {
+        "homeWin": 0.4231,
+        "draw": 0.2617,
+        "awayWin": 0.3152
+      },
+      "smallestConditionalRuns": 5234,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.02161177749999999,
+            "smallestConditionalSample": 5234,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.021373532499999993,
+            "smallestConditionalSample": 5234,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
       "fixtureId": "83902",
       "home": "Magdeburg",
       "away": "Hertha",
@@ -3998,35 +3911,6 @@
           "shift": {
             "value": 0.008085544999999993,
             "smallestConditionalSample": 5154,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83903",
-      "home": "Braunschweig",
-      "away": "Osnabrück",
-      "outcomeProbabilities": {
-        "homeWin": 0.46995,
-        "draw": 0.25575,
-        "awayWin": 0.2743
-      },
-      "smallestConditionalRuns": 5115,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.007219423749999996,
-            "smallestConditionalSample": 5115,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.05446403125,
-            "smallestConditionalSample": 5115,
             "places": 2
           }
         }
@@ -4062,6 +3946,122 @@
       }
     },
     {
+      "fixtureId": "83896",
+      "home": "St. Pauli",
+      "away": "Bielefeld",
+      "outcomeProbabilities": {
+        "homeWin": 0.5635,
+        "draw": 0.2348,
+        "awayWin": 0.2017
+      },
+      "smallestConditionalRuns": 4034,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.013497890000000002,
+            "smallestConditionalSample": 4034,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.018610285000000008,
+            "smallestConditionalSample": 4034,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83898",
+      "home": "Darmstadt",
+      "away": "Kaiserslautern",
+      "outcomeProbabilities": {
+        "homeWin": 0.4382,
+        "draw": 0.2612,
+        "awayWin": 0.3006
+      },
+      "smallestConditionalRuns": 5224,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.027864620000000003,
+            "smallestConditionalSample": 5224,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.023777274999999987,
+            "smallestConditionalSample": 5224,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83900",
+      "home": "Bochum",
+      "away": "Dresden",
+      "outcomeProbabilities": {
+        "homeWin": 0.50775,
+        "draw": 0.24475,
+        "awayWin": 0.2475
+      },
+      "smallestConditionalRuns": 4895,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.02135514999999999,
+            "smallestConditionalSample": 4895,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.015178775000000009,
+            "smallestConditionalSample": 4895,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83903",
+      "home": "Braunschweig",
+      "away": "Osnabrück",
+      "outcomeProbabilities": {
+        "homeWin": 0.46995,
+        "draw": 0.25575,
+        "awayWin": 0.2743
+      },
+      "smallestConditionalRuns": 5115,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.007219423749999996,
+            "smallestConditionalSample": 5115,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.05446403125,
+            "smallestConditionalSample": 5115,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
       "fixtureId": "83905",
       "home": "Wolfsburg",
       "away": "St. Pauli",
@@ -4085,64 +4085,6 @@
           "shift": {
             "value": 0.008896519999999996,
             "smallestConditionalSample": 4928,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83906",
-      "home": "Hannover",
-      "away": "Nürnberg",
-      "outcomeProbabilities": {
-        "homeWin": 0.49895,
-        "draw": 0.25235,
-        "awayWin": 0.2487
-      },
-      "smallestConditionalRuns": 4974,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.024448171249999998,
-            "smallestConditionalSample": 4974,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.011105861249999991,
-            "smallestConditionalSample": 4974,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83907",
-      "home": "Kaiserslautern",
-      "away": "Magdeburg",
-      "outcomeProbabilities": {
-        "homeWin": 0.44205,
-        "draw": 0.25715,
-        "awayWin": 0.3008
-      },
-      "smallestConditionalRuns": 5143,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.04344099625,
-            "smallestConditionalSample": 5143,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.009858890000000006,
-            "smallestConditionalSample": 5143,
             "places": 2
           }
         }
@@ -4207,64 +4149,6 @@
       }
     },
     {
-      "fixtureId": "83910",
-      "home": "Kiel",
-      "away": "Heidenheim",
-      "outcomeProbabilities": {
-        "homeWin": 0.34365,
-        "draw": 0.2653,
-        "awayWin": 0.39105
-      },
-      "smallestConditionalRuns": 5306,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.024471662499999998,
-            "smallestConditionalSample": 5306,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.022601705,
-            "smallestConditionalSample": 5306,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
-      "fixtureId": "83911",
-      "home": "Bielefeld",
-      "away": "Darmstadt",
-      "outcomeProbabilities": {
-        "homeWin": 0.37135,
-        "draw": 0.2618,
-        "awayWin": 0.36685
-      },
-      "smallestConditionalRuns": 5236,
-      "targets": {
-        "aufstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.010537651249999997,
-            "smallestConditionalSample": 5236,
-            "places": 2
-          }
-        },
-        "abstieg": {
-          "places": 2,
-          "shift": {
-            "value": 0.029524737499999995,
-            "smallestConditionalSample": 5236,
-            "places": 2
-          }
-        }
-      }
-    },
-    {
       "fixtureId": "83912",
       "home": "Fürth",
       "away": "Bochum",
@@ -4317,6 +4201,122 @@
           "shift": {
             "value": 0.06300233999999999,
             "smallestConditionalSample": 5276,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83906",
+      "home": "Hannover",
+      "away": "Nürnberg",
+      "outcomeProbabilities": {
+        "homeWin": 0.49895,
+        "draw": 0.25235,
+        "awayWin": 0.2487
+      },
+      "smallestConditionalRuns": 4974,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.024448171249999998,
+            "smallestConditionalSample": 4974,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.011105861249999991,
+            "smallestConditionalSample": 4974,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83907",
+      "home": "Kaiserslautern",
+      "away": "Magdeburg",
+      "outcomeProbabilities": {
+        "homeWin": 0.44205,
+        "draw": 0.25715,
+        "awayWin": 0.3008
+      },
+      "smallestConditionalRuns": 5143,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.04344099625,
+            "smallestConditionalSample": 5143,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.009858890000000006,
+            "smallestConditionalSample": 5143,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83910",
+      "home": "Kiel",
+      "away": "Heidenheim",
+      "outcomeProbabilities": {
+        "homeWin": 0.34365,
+        "draw": 0.2653,
+        "awayWin": 0.39105
+      },
+      "smallestConditionalRuns": 5306,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.024471662499999998,
+            "smallestConditionalSample": 5306,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.022601705,
+            "smallestConditionalSample": 5306,
+            "places": 2
+          }
+        }
+      }
+    },
+    {
+      "fixtureId": "83911",
+      "home": "Bielefeld",
+      "away": "Darmstadt",
+      "outcomeProbabilities": {
+        "homeWin": 0.37135,
+        "draw": 0.2618,
+        "awayWin": 0.36685
+      },
+      "smallestConditionalRuns": 5236,
+      "targets": {
+        "aufstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.010537651249999997,
+            "smallestConditionalSample": 5236,
+            "places": 2
+          }
+        },
+        "abstieg": {
+          "places": 2,
+          "shift": {
+            "value": 0.029524737499999995,
+            "smallestConditionalSample": 5236,
             "places": 2
           }
         }
