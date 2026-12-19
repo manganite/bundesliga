@@ -1571,7 +1571,9 @@
       "awayClubId": "Dortmund",
       "homeName": "RB Leipzig",
       "awayName": "Borussia Dortmund",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 0
     },
     {
       "id": "83276",
