@@ -1787,7 +1787,9 @@
       "awayClubId": "Magdeburg",
       "homeName": "VfL Bochum",
       "awayName": "1. FC Magdeburg",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 3
     },
     {
       "id": "83755",
