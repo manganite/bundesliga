@@ -1607,7 +1607,9 @@
       "awayClubId": "Gladbach",
       "homeName": "FC Schalke 04",
       "awayName": "Borussia Mönchengladbach",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 1
     },
     {
       "id": "83282",
