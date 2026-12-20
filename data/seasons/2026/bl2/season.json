@@ -1799,7 +1799,9 @@
       "awayClubId": "Braunschweig",
       "homeName": "1. FC Heidenheim 1846",
       "awayName": "Eintracht Braunschweig",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 2
     },
     {
       "id": "83756",
