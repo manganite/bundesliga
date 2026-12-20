@@ -1811,7 +1811,9 @@
       "awayClubId": "Kaiserslautern",
       "homeName": "Hannover 96",
       "awayName": "1. FC Kaiserslautern",
-      "finished": false
+      "finished": true,
+      "gh": 3,
+      "ga": 1
     },
     {
       "id": "83757",
