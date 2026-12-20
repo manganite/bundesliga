@@ -1595,7 +1595,9 @@
       "awayClubId": "Hoffenheim",
       "homeName": "1. FC Union Berlin",
       "awayName": "TSG Hoffenheim",
-      "finished": false
+      "finished": true,
+      "gh": 1,
+      "ga": 5
     },
     {
       "id": "83280",
