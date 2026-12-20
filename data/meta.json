@@ -1,15 +1,13 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "dataUpdatedAt": "2026-12-20T14:51:50.680Z",
-  "resultsUpdatedAt": "2026-12-20T14:51:50.680Z",
+  "dataUpdatedAt": "2026-12-20T16:39:25.865Z",
+  "resultsUpdatedAt": "2026-12-20T16:39:25.865Z",
   "ratingsEffectiveAt": "2026-08-31",
-  "dataHash": "356b94cea209ba2a",
+  "dataHash": "b17f0d7d6af3ace0",
   "lastChanges": [
-    "bl2 current outlook",
-    "bl2 frozen timeline (+1 point(s))",
-    "bl2 live timeline (+1 point(s))",
+    "bl1 current outlook",
     "relegation play-off",
-    "bl2 fixtures/results"
+    "bl1 fixtures/results"
   ]
 }

@@ -1583,7 +1583,9 @@
       "awayClubId": "Stuttgart",
       "homeName": "SC Freiburg",
       "awayName": "VfB Stuttgart",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 1
     },
     {
       "id": "83279",
