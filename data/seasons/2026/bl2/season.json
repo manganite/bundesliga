@@ -1819,7 +1819,9 @@
       "awayClubId": "Fürth",
       "homeName": "SV Darmstadt 98",
       "awayName": "SpVgg Greuther Fürth",
-      "finished": false
+      "finished": true,
+      "gh": 2,
+      "ga": 0
     },
     {
       "id": "83774",
