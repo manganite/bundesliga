@@ -741,7 +741,8 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   nachholt. Die eingefrorene Kurve startet auf dem übertragenen Stand
   (`frozenBridgedFrom`). `rehearseSeasonChange.mjs` übt den Wechsel in einem
   Testverzeichnis: `--from 2025` am echten Sommer 2026, `--from 2026` mit einer
-  erfundenen Saison 2027/28, **in der danach die Testsuite laufen muss**. Offen
+  erfundenen Saison 2027/28, **in der danach die Testsuite laufen muss** (rot
+  darf nur der Kicktipp-Namenstest sein: erfundene Aufsteiger haben keinen). Offen
   sind die Texte (Phase 3) und der Wechsel selbst (Phase 4). Feste Fristen:
   Saisonkonfiguration 2027 vor dem Umschalten von OpenLigaDB (sonst alle 15
   Minuten ein roter Lauf), der Schalter vor dem 2027-06-30 (**in der neuen Saison

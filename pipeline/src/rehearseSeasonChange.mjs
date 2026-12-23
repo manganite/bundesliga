@@ -9,7 +9,10 @@
 //     THE FUTURE: the open rest of 2026/27 and a season 2027/28 are INVENTED
 //     (drawn scores, a round-robin schedule, former bl2 clubs as newcomers). Its
 //     numbers mean nothing; it exists so that everything, the test suite
-//     included, can be run in the state of July 2027.
+//     included, can be run in the state of July 2027. One test is rightly red
+//     there: the invented newcomers have no verified Kicktipp form (item 4.1).
+//     With --before-switch it stops earlier: 2026/27 is over, and of 2027 only
+//     the configuration is committed (June 2027, item 4.2).
 //
 // Everything is written to <dir>/data, which must not exist yet. The pipeline
 // runs as in production, except that OpenLigaDB is replaced by the seasons
@@ -101,7 +104,7 @@ function inventNext(old, config, year) {
 async function main(argv) {
   const flag = (name) => { const i = argv.indexOf(`--${name}`); return i === -1 ? null : argv[i + 1]; };
   const from = Number(flag("from"));
-  if (![2025, 2026].includes(from) || !flag("out")) throw new Error("usage: --from 2025|2026 --out <dir>");
+  if (![2025, 2026].includes(from) || !flag("out")) throw new Error("usage: --from 2025|2026 --out <dir> [--before-switch]");
   const dataDir = path.join(path.resolve(flag("out")), "data");
   if (await fs.access(dataDir).then(() => true, () => false)) throw new Error(`${dataDir} exists already`);
   const src = path.join(ROOT, "data");
@@ -156,6 +159,7 @@ async function main(argv) {
   const last = LEAGUES.flatMap((l) => seasons[from][l].fixtures.map((f) => f.kickoff)).sort().at(-1);
   const firstOf = (l) => seasons[next][l].fixtures.filter((f) => f.matchday === 1).map((f) => f.kickoff).sort();
   await step(`Saison ${from} zu Ende`, from, plusDays(last, 2));
+  if (argv.includes("--before-switch")) return void console.log(`Daten: ${dataDir}`);
   await step(`Umschalten auf ${next}, noch kein Spiel`, next, `${next}-07-20`);
   const again = await step("derselbe Tag noch einmal", next, `${next}-07-20`);
   if (again.changed) throw new Error(`a rerun changed: ${again.changes.join(", ")}`);
