@@ -5,6 +5,11 @@ Reihenfolge, in der sie entstanden sind. **Die jeweils spätere schlägt die
 frühere.** Wo eine verifizierte Primärquelle allen widerspricht, gilt die Quelle
 (siehe [../verification/](../verification/)).
 
+**Die Kette endet bei Brief 35 (Stand 2026-12-23).** Seitdem werden größere
+Arbeiten als Epic-Issue auf GitHub geplant und entschieden, offene Arbeit, Ideen
+und Fragen als Issues; die Regel steht in `CLAUDE.md`, „Arbeitsweise: Issues und
+Epics". Die Briefe hier bleiben, was sie sind: das Protokoll bis dahin.
+
 Die Dateinamen verraten diese Reihenfolge nicht: alphabetisch sortiert stünde das
 Addendum vor dem Erratum, das es ergänzt. Deshalb dieser Index.
 
