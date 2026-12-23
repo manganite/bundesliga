@@ -10,8 +10,14 @@
 // Pure: same anchor, same results, same parameters -> bitwise the same ratings.
 // No clock, no randomness, no state between calls.
 
-/** E(x) = 1 / (1 + 10^(-x/400)), the logistic expectation on the Elo scale. */
-export const expected = (x) => 1 / (1 + 10 ** (-x / 400));
+/**
+ * E(x) = 1 / (1 + 10^(-x/400)), the logistic expectation on the Elo scale —
+ * written with Math.exp, not `10 **`. V8's pow differs in the last bit between
+ * Node 22 (CI) and Node 24 (measured 2026-12-23); exp does not. A bridge whose
+ * values depend on the Node version would break „same inputs, same bits".
+ */
+const LN10_OVER_400 = Math.LN10 / 400;
+export const expected = (x) => 1 / (1 + Math.exp(-x * LN10_OVER_400));
 
 const score = (m) => (m.homeGoals > m.awayGoals ? 1 : m.homeGoals < m.awayGoals ? 0 : 0.5);
 const margin = (m) => Math.abs(m.homeGoals - m.awayGoals);
@@ -31,8 +37,8 @@ const margin = (m) => Math.abs(m.homeGoals - m.awayGoals);
  * or ELO_PER_GOAL, and the names keep them apart on purpose.
  */
 export const BRIDGE_PARAMS = Object.freeze({
-  K: 19.832444739226826,
-  a: 0.8065772033673858,
+  K: 19.832444739226833,
+  a: 0.8065772033673857,
   H: Object.freeze({ bl1: 44, bl2: 41 }),
   fittedOn: "K, a: clean league matches bl1+bl2 2011–2025; H: each league's 2025 season",
 });

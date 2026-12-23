@@ -49,6 +49,25 @@ test("the study books its matches through the bridge itself, not a copy of the r
 // because (K·a)·√g and K·(a·√g) may differ in the last bit.
 const close = (actual, wanted) => assert.ok(Math.abs(actual - wanted) <= 1e-12 * Math.abs(wanted), `${actual} vs ${wanted}`);
 
+/** Code without comments, so a `**` in a comment or a doc block is no finding. */
+const codeOnly = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+const usesPow = (src) => /\*\*|Math\.pow/.test(codeOnly(src));
+
+test("the bridge never uses `**`: V8's pow differs between Node 22 and 24 in the last bit", () => {
+  // Measured 2026-12-23: the committed K was bit-exact under Node 24 and off by
+  // one ulp in CI (Node 22.23.1). Math.exp agrees across both.
+  for (const f of ["eloBridge.mjs", "eloBridgeFit.mjs", "eloBridgeRun.mjs"]) {
+    const file = path.join(REPO, "pipeline/src", f);
+    if (fs.existsSync(file)) assert.equal(usesPow(fs.readFileSync(file, "utf8")), false, f);
+  }
+});
+
+test("self-test: the pow guard sees code and ignores comments", () => {
+  assert.equal(usesPow("const e = 1 / (1 + 10 ** (-x / 400));"), true);
+  assert.equal(usesPow("s += Math.pow(r, 2);"), true);
+  assert.equal(usesPow("/** doc */\ns += r * r; // not `** 2`"), false);
+});
+
 test("one match follows K · w(g) · (S − E(dr + H)) as the verification document states it", () => {
   const p = { K: 20, a: 0.8, H: 50 };
   const win = match("m1", "2026-09-01T18:30:00Z", "A", "B", 2, 0);
