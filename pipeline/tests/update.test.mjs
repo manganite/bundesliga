@@ -1191,12 +1191,12 @@ test("the switch's expiry: on the date the bridge runs, the day after it is off 
   }
 });
 
-test("the switch without a configuration, or a configuration of another season, fails before anything is written", async () => {
+test("the switch without a configuration, or an anchor in a later season, fails before anything is written", async () => {
   const { dataDir, anchor } = await seededForBridge();
   const before = await written(dataDir);
   await assert.rejects(() => resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" }), /no elo-bridge\.json/);
   await writeBridgeConfig(dataDir, anchor, { season: SEASON + 1 });
-  await assert.rejects(() => resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" }), /does not cross a season boundary/);
+  await assert.rejects(() => resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" }), /is anchored in season 2027, this run is the earlier season 2026/);
   assert.deepEqual(await written(dataDir), before);
 });
 

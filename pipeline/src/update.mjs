@@ -43,6 +43,7 @@ import {
 import {
   readBridgeConfig, bridgeDecision, bridgeLeague, clubeloReturn, EloBridgeError, BRIDGED_PROVENANCE,
 } from "./eloBridgeRun.mjs";
+import { seasonBase, anchorClubIds, readCommittedSeason } from "./eloBridgeSeason.mjs";
 import { unbookedLeagueMatches, isStalled } from "./ratingStall.mjs";
 
 export const LEAGUES = ["bl1", "bl2"];
@@ -355,29 +356,41 @@ export async function runUpdate({
   if (eloBridgeUntil) {
     const config = await readBridgeConfig(dataDir);
     const load = (id) => readSnapshot(ratingsDir, id);
-    const anchor = config && await newestCompleteSnapshot(
+    const loadSeason = (y) => readCommittedSeason(dataDir, y);
+    // An anchor in a later season is refused below, before anything is computed.
+    const usable = config && config.season <= Number(detected.season);
+    const anchor = usable ? await newestCompleteSnapshot(
       { snapshots: archiveIndex.snapshots.filter((m) => m.contentHash === config.anchorContentHash) },
-      [...allClubs.keys()], load,
-    );
+      await anchorClubIds({ config, season: detected.season, seasons, loadSeason }), load,
+    ) : null;
     let back = { returned: null, newer: null };
-    if (anchor && config.season === Number(detected.season)) {
+    let base = null;
+    if (anchor && today <= eloBridgeUntil) {
+      base = await seasonBase({ config, season: detected.season, seasons, anchorRatings: anchor.ratings, loadSeason });
+      if (base.carried) {
+        log(`elo bridge: season ${base.bridgeYear}, carried through ${base.carried.through}; `
+          + `new: ${base.carried.newcomers.join(", ") || "nobody"} at ${base.carried.startValue?.toFixed(1) ?? "–"}`);
+      }
       const later = [];
       for (const m of archiveIndex.snapshots) {
         if (m.source !== "clubelo" || m.effectiveAt <= anchor.effectiveAt || m.effectiveAt > today) continue;
         const snap = await load(m.snapshotId);
         if ([...allClubs.keys()].every((c) => snap.ratings[c] !== undefined)) later.push(snap);
       }
-      back = clubeloReturn({ snapshots: later, anchor, seasons, resultsFrom: config.resultsFrom });
+      back = clubeloReturn({
+        snapshots: later, anchor: { ...anchor, ratings: base.ratings }, seasons,
+        resultsFrom: base.resultsFrom, bridgeYear: base.bridgeYear,
+      });
     }
     const decision = bridgeDecision({
       until: eloBridgeUntil, today, config, season: detected.season, anchor, returned: back.returned,
     });
     log(`elo bridge: ${decision.active ? "ON" : "off"} — ${decision.reason}`);
     if (decision.active || back.returned) {
-      timelineBridge = { anchor, config, until: back.returned?.effectiveAt ?? null };
+      timelineBridge = { anchor, base, config, until: back.returned?.effectiveAt ?? null };
     }
     if (decision.active) {
-      bridge = { anchor, config, newer: back.newer };
+      bridge = { anchor, base, config, newer: back.newer };
       if (back.newer) log(`clubelo publishes again (${back.newer.effectiveAt}) but is still behind the results — not used yet`);
     }
   }
@@ -392,8 +405,9 @@ export async function runUpdate({
   if (bridge) {
     // The anchor's own values first: everything up to and including the
     // verification below is about what clubelo published. The bridged values
-    // replace them only after it (step 4b).
-    ratings = { ...bridge.anchor.ratings };
+    // replace them only after it (step 4b). In a later season that is the state
+    // carried into it — the anchor has no value for the clubs that came up.
+    ratings = { ...bridge.base.ratings };
     missing = [];
     ratingsEffectiveAt = bridge.anchor.effectiveAt;
     log(`ratings anchored on the archive (${bridge.anchor.effectiveAt}) — clubelo not contacted this run`);
@@ -563,9 +577,11 @@ export async function runUpdate({
         league,
         clubs: seasons[league].clubs,
         fixtures: seasons[league].fixtures,
-        anchorRatings: bridge.anchor.ratings,
-        resultsFrom: bridge.config.resultsFrom,
+        anchorRatings: bridge.base.ratings,
+        resultsFrom: bridge.base.resultsFrom,
       });
+      // Counted from the anchor on, through every season since.
+      const booked = Object.fromEntries(Object.entries(r.matchCount).map(([c, n]) => [c, n + (bridge.base.matchCount[c] ?? 0)]));
       for (const c of seasons[league].clubs) {
         ratings[c.clubId] = r.ratings[c.clubId];
         ratingProvenance[c.clubId] = {
@@ -574,12 +590,12 @@ export async function runUpdate({
           ageDays: dayDiff(bridge.anchor.effectiveAt, today),
           anchorSnapshotId: bridge.anchor.snapshotId,
           resultsFrom: bridge.config.resultsFrom,
-          bridgedMatches: r.matchCount[c.clubId],
+          bridgedMatches: booked[c.clubId],
         };
       }
       perLeague[league] = { matches: r.matches, lastKickoff: r.lastKickoff };
-      bridgedByLeague[league] = { ratings: r.ratings, matchCount: r.matchCount };
-      log(`elo bridge ${league}: ${r.matches} league match(es) booked since ${bridge.config.resultsFrom}`);
+      bridgedByLeague[league] = { ratings: r.ratings, matchCount: booked };
+      log(`elo bridge ${league}: ${r.matches} league match(es) booked since ${bridge.base.resultsFrom}`);
     }
     // What the app needs to say what the forecast rests on. A pure function of
     // the inputs, so it cannot make a rerun differ.
@@ -590,6 +606,8 @@ export async function runUpdate({
       resultsFrom: bridge.config.resultsFrom,
       // clubelo publishes again, but not yet up to the results (#97).
       ...(bridge.newer ? { newerSnapshotAt: bridge.newer.effectiveAt } : {}),
+      // Only from the bridge's second season on (epic #108).
+      ...(bridge.base.carried ? { carried: bridge.base.carried } : {}),
       leagues: perLeague,
     };
   }
@@ -825,9 +843,9 @@ export async function runUpdate({
       rules,
       bridgedOn: (date) => {
         if (!timelineBridge || (timelineBridge.until !== null && date >= timelineBridge.until)) return null;
-        const { anchor, config: { resultsFrom } } = timelineBridge;
+        const { anchor, base, config: { resultsFrom } } = timelineBridge;
         const { ratings: carriedTo } = bridgeLeague({
-          league, clubs: s.clubs, fixtures: s.fixtures, anchorRatings: anchor.ratings, resultsFrom, resultsBefore: date,
+          league, clubs: s.clubs, fixtures: s.fixtures, anchorRatings: base.ratings, resultsFrom: base.resultsFrom, resultsBefore: date,
         });
         return { snapshotId: anchor.snapshotId, ratings: carriedTo, bridgedFrom: resultsFrom };
       },

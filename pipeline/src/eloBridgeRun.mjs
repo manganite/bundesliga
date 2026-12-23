@@ -51,7 +51,9 @@ export function validateBridgeConfig(config) {
  *
  *   no switch                      -> off, exactly today's behaviour
  *   switch, no configuration       -> fails: the switch alone says nothing about the anchor
- *   configuration of another season -> fails: the bridge never crosses a season (#77)
+ *   anchor in a LATER season        -> fails: there is nothing to run backwards from
+ *   anchor in an earlier season     -> the seasons in between are carried over
+ *                                     (eloBridgeSeason.mjs; epic #108, D1)
  *   run date after the switch      -> off, said in the log (the forecast falls back to the archive)
  *   anchor content not archived    -> off: there is nothing to carry forward
  *   clubelo has CAUGHT UP          -> off: the published rating wins (see caughtUp)
@@ -66,11 +68,8 @@ export function bridgeDecision({ until, today, config, season, anchor, returned 
   if (!until) return { active: false, reason: "off (no --elo-bridge-until)" };
   if (!DATE.test(until)) throw new EloBridgeError(`--elo-bridge-until must be YYYY-MM-DD, got ${JSON.stringify(until)}`);
   if (!config) throw new EloBridgeError(`--elo-bridge-until is set but there is no ${BRIDGE_CONFIG_FILE}`);
-  if (config.season !== Number(season)) {
-    throw new EloBridgeError(
-      `${BRIDGE_CONFIG_FILE} is for season ${config.season}, this run is season ${season} — `
-        + "the bridge does not cross a season boundary (see #77)",
-    );
+  if (config.season > Number(season)) {
+    throw new EloBridgeError(`${BRIDGE_CONFIG_FILE} is anchored in season ${config.season}, this run is the earlier season ${season}`);
   }
   if (today > until) return { active: false, reason: `expired (--elo-bridge-until=${until}, run date ${today})` };
   if (!anchor) {
