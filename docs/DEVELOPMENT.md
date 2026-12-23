@@ -310,10 +310,32 @@ Vor jeder Saison:
 - Europapokalplätze der kommenden Saison prüfen und die Saisonkonfiguration
   stempeln.
 - Auf Regeländerungen prüfen (Auf-/Abstieg, Relegation, Tiebreak-Reihenfolge).
-- Den Refit-Pull-Request prüfen. Der Sommerlauf committet nie direkt; er öffnet
-  einen PR mit Monitoring-Bericht und neuen Produktionsparametern.
+- Das Issue „Modellprüfung …“ vom 15. Juli lesen. Der Sommerlauf passt nichts neu
+  an; er prüft die Parameter an der abgeschlossenen Saison (unten).
+
+### Die jährliche Prüfung
+
+Solange clubelo keine Ratings liefert, gibt es für die abgeschlossene Saison keine
+Trainingsdaten. Entschieden am 2026-12-23 (#107): der geplante Lauf von
+`refit.yml` prüft die ausgelieferten Parameter und lässt sie, wie sie sind.
+
+```bash
+node pipeline/src/refit/evaluateCli.mjs --season 2026 --out refit-output
+```
+
+- Er nimmt die Saison, die im laufenden Jahr endete, und bricht ab, wenn ihre Daten
+  oder ein Ergebnis fehlen oder wenn die Parameter an ihr angepasst wurden.
+- Die Ratings sind fortgeschrieben (`data/elo-bridge.json`), für jedes Spiel auf dem
+  Stand vor dem Anstoß. Der Bericht sagt das und stellt die Saisons des
+  Trainingsfensters daneben, auf derselben Grundlage gerechnet.
+- Der Bericht kommt als Issue, weil keine Datei sich ändert.
+
+Liefert clubelo wieder, ist neu zu entscheiden, ob im Sommer angepasst wird.
 
 ### Refit — wie er läuft
+
+Nur von Hand: `refit.yml` mit `window` oder `folds` starten. Den Pull Request
+darf der Workflow derzeit nicht selbst öffnen (#119).
 
 Die Fitprozedur liegt in [`packages/fit`](../packages/fit); der Refit ist damit
 aus diesem einen Repo reproduzierbar. Kein Fremd-Checkout, kein zusätzliches

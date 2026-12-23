@@ -1,6 +1,13 @@
 name: Jährlicher Refit
 
-# §5.5: „A summer job runs from the fit procedure and OPENS A PR; it never
+# WHAT THE SCHEDULED RUN DOES (#107, decided 2026-12-23): it fits nothing. While
+# clubelo publishes no ratings there is no training data for the finished season,
+# so the run checks the shipped parameters on it, on ratings the Elo bridge
+# carried forward, and reports in an issue. The parameters stay.
+#
+# A refit still exists, by hand, and only with an explicit `window` or `folds`.
+#
+# §5.5 on the refit: „A summer job runs from the fit procedure and OPENS A PR; it never
 # commits directly." Both processes open a PR carrying code, window and
 # parameter provenance — no path in this workflow writes to main.
 #
@@ -16,25 +23,59 @@ on:
   workflow_dispatch:
     inputs:
       window:
-        description: "Fit-Fenster, z. B. 2012-2026 (Standard: das Fenster aus season-params.json)"
+        description: "NEU ANPASSEN auf diesem Fenster, z. B. 2012-2026 (leer: nur prüfen)"
         required: false
       monitor_season:
-        description: "Saison, auf der der Amtsinhaber ausgewertet wird (Prozess A)"
+        description: "Saison, an der geprüft wird, z. B. 2026 (leer: die in diesem Jahr beendete)"
         required: false
       folds:
-        description: "Zahl der Rolling-Origin-Folds (nur nötig für Prozess B)"
+        description: "NEU ANPASSEN mit so vielen Rolling-Origin-Folds (nur Prozess B)"
         required: false
 
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: refit
   cancel-in-progress: false
 
 jobs:
+  # The scheduled run: every input empty. Changes no file, so there is nothing to
+  # merge and an issue carries the report.
+  pruefen:
+    if: ${{ inputs.window == '' && inputs.folds == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.1"
+
+      - name: Parameter an der abgeschlossenen Saison prüfen
+        id: pruefung
+        env:
+          SEASON: ${{ inputs.monitor_season }}
+        run: node pipeline/src/refit/evaluateCli.mjs ${SEASON:+--season "$SEASON"} --out refit-output
+
+      - name: Bericht als Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Modellprüfung ${{ steps.pruefung.outputs.season }}: die Parameter bleiben, das Ergebnis ist zu lesen" \
+            --body-file refit-output/report.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruefung-${{ github.run_id }}
+          path: refit-output/
+
   refit:
+    if: ${{ inputs.window != '' || inputs.folds != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
