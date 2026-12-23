@@ -117,3 +117,18 @@ test("a match without a complete result fails closed", () => {
 test("a league without a fitted home advantage fails closed", () => {
   assert.throws(() => paramsFor("bl3"), /no home advantage for league "bl3"/);
 });
+
+test("resultsFrom: a match on that day is booked, one on the day before is not (Grenze 17)", async () => {
+  const { bridgeLeague } = await import("../src/eloBridgeRun.mjs");
+  const clubs = [{ clubId: "A" }, { clubId: "B" }, { clubId: "C" }, { clubId: "D" }];
+  const fx = (id, kickoff, homeClubId, awayClubId, gh, ga) => ({ id, kickoff, homeClubId, awayClubId, gh, ga });
+  const fixtures = [
+    fx("before", "2026-08-06T18:30:00Z", "A", "B", 1, 0),
+    fx("on", "2026-08-07T18:30:00Z", "C", "D", 2, 1),
+    fx("open", "2026-08-08T13:30:00Z", "A", "C"),
+  ];
+  const r = bridgeLeague({ league: "bl1", clubs, fixtures, anchorRatings: { A: 1600, B: 1600, C: 1600, D: 1600 }, resultsFrom: "2026-08-07" });
+  assert.equal(r.matches, 1);
+  assert.deepEqual(r.matchCount, { A: 0, B: 0, C: 1, D: 1 });
+  assert.equal(r.lastKickoff, "2026-08-07T18:30:00Z");
+});
