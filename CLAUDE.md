@@ -592,6 +592,17 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   (Dispatch vorhanden, `actions: write`, `workflow_dispatch` in `deploy.yml`,
   Gatterung auf den gepushten Commit) und testet sich gegen jedes einzeln
   gebrochene Glied — darunter genau die Regression „Pfadfilter genügt".
+- **Ein wartender Lauf rechnet auf `main`, nicht auf seinem Auslöse-Commit
+  (2026-12-23, #93).** Die `concurrency`-Gruppen reihen Läufe hintereinander,
+  aber `actions/checkout` holt ohne `ref` den Commit des **Auslösezeitpunkts**:
+  der zweite Lauf rechnete auf einem Stand, den der erste schon überholt
+  hatte, und sein Push wurde abgewiesen. Zwei Hälften, beide in `data.yml` und
+  `ratings.yml`: `ref: main` beim Checkout (derselbe Workflow) und
+  `git pull --rebase` vor dem Push (der andere Workflow oder ein Mensch
+  dazwischen). Das Rebase ist nur sicher, weil die beiden Jobs disjunkte Pfade
+  committen — wer das aufweicht, macht aus einem lauten Konflikt einen stillen.
+  `pipeline/tests/workflowWettlauf.test.mjs` bewacht beide Hälften und testet
+  sich gegen jede einzeln entfernte.
 - **Rot meldet sich als Issue, und das Issue ist der Zustandsmerker
   (2026-08-11).** Zweimal in einer Woche hing die Auslieferung, und beide Male
   fiel es einem Menschen auf, nicht der Kette — Fehlschlag-Mails

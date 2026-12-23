@@ -28,7 +28,15 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      # `ref: main`, NOT the commit that triggered the run (#93). The
+      # concurrency group queues a run behind the one in progress; without this
+      # the queued run checks out the commit of ITS trigger time, computes on
+      # inputs the run before it has already moved past, and its push is
+      # rejected. Seen on 2026-12-23 when a dispatched and a scheduled run
+      # started in the same second.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       # Pinned Node version (§5.5 dependency hygiene).
       - uses: actions/setup-node@v4
@@ -84,6 +92,11 @@ jobs:
             exit 0
           fi
           git commit -m "Daten: Saison ${{ steps.pipeline.outputs.season }} aktualisiert"
+          # The ratings job pushes to the same branch on its own schedule, and
+          # a human may push too (#93). The two jobs commit DISJOINT paths
+          # (entkopplung.test.mjs), so a rebase onto their commits is
+          # conflict-free; one that touches our files fails here, loudly.
+          git pull --rebase origin main
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 

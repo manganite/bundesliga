@@ -32,7 +32,15 @@ jobs:
   ratings:
     runs-on: ubuntu-latest
     steps:
+      # `ref: main`, NOT the commit that triggered the run (#93). The
+      # concurrency group queues a run behind the one in progress; without this
+      # the queued run checks out the commit of ITS trigger time, computes on
+      # inputs the run before it has already moved past, and its push is
+      # rejected. Seen on 2026-12-23 when a dispatched and a scheduled run
+      # started in the same second.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
@@ -56,6 +64,9 @@ jobs:
             exit 0
           fi
           git commit -m "Ratings: clubelo-Snapshot archiviert"
+          # Same as the results job (#93): rebase onto commits of the other
+          # channel, which touch disjoint paths; a conflict fails loudly.
+          git pull --rebase origin main
           git push
 
   # Its own channel. The whole point of the split is that a red clubelo does not
