@@ -190,3 +190,22 @@ mischt diese Partien heute mit wirklich zeitnahen. Die Einträge sind
 eingefroren und werden **nicht** umgeschrieben. Das Alter des Snapshots lässt
 sich aber aus vorhandenen Feldern ablesen (`snapshotEffectiveAt` gegen
 `kickoff`). Was daraus folgt, entscheidet der Brief.
+
+## 7 · Die Parameter der Saison 2026/27 (2026-12-23)
+
+Mit Punkt 1.1 des Epics #83 rechnen Studie und Pipeline über **eine**
+Implementierung (`pipeline/src/eloBridge.mjs`); die Schätzprozedur liegt in
+`pipeline/src/eloBridgeFit.mjs`. Die Ausgabe der Studie ist dabei Zeichen für
+Zeichen gleich geblieben.
+
+| Parameter | Wert | Geschätzt auf |
+|---|---|---|
+| K | 19,8324 | allen 4142 sauberen Ligaspielen 2011–2025 |
+| a | 0,8066 | ebenso |
+| H, BL1 | 44 | den sauberen Spielen der BL1 2025/26 |
+| H, BL2 | 41 | den sauberen Spielen der BL2 2025/26 |
+
+H ist **je Liga** und auf der **Vorsaison** geschätzt, genau wie im
+rückwirkenden Test (§3), und bleibt die Saison über fest (Brief 35 §2).
+`pipeline/tests/eloBridge.test.mjs` rechnet alle vier Werte aus den committeten
+Trainingsdaten nach.
