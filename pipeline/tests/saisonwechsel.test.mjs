@@ -256,3 +256,61 @@ test("a curve that began on the archive is rebuilt when the bridge gives it anot
   assert.equal(carried.frozenBridgedFrom, "2026-08-14");
   assert.deepEqual(stored(carried), [[0, false]], "no point keeps a start it was not computed on");
 });
+
+const bothLeagues = async (dataDir, season) => ({
+  ...(await read(dataDir, `seasons/${season}/bl1/outlook.json`)).ratings, ...(await read(dataDir, `seasons/${season}/bl2/outlook.json`)).ratings,
+});
+const publishDaily = (dataDir, day, ratings) => appendSnapshot(resolveArchiveBase(dataDir, {}), {
+  source: "clubelo", observedAt: `${day}T06:23:00.000Z`, effectiveAt: day, ratings,
+});
+
+test("clubelo came back in the old season: the bridge stays ended over the summer, though the switch is still set", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 3, "2026-09-10");
+  await publishDaily(dataDir, "2026-09-10", await bothLeagues(dataDir, 2026));
+  await run(dataDir, 2026, 6, "2026-10-10");
+  assert.equal((await read(dataDir, "seasons/2026/bl1/outlook.json")).ratingsBridge, undefined, "back in September");
+
+  // No file of last season covers Rostock. The bridge must not take that for
+  // „clubelo has never been back" and start again on an anchor a year old.
+  const lines = [];
+  await assert.rejects(() => run(dataDir, 2027, 0, "2027-07-20", { log: (m) => lines.push(m) }), /no archived snapshot covers every club/);
+  assert.ok(lines.some((m) => /elo bridge: off — clubelo has caught up/.test(m)), lines.join("\n"));
+  assert.ok(!lines.some((m) => /carried through/.test(m)));
+
+  // The next ratings run brings the newcomers, and the season starts on clubelo.
+  const { Karlsruhe, ...rest } = ANCHOR;
+  await publishDaily(dataDir, "2027-07-20", { ...rest, Bayern: 2025, Rostock: Karlsruhe });
+  await run(dataDir, 2027, 0, "2027-07-20");
+  const o = await season27(dataDir, "bl1", "outlook");
+  assert.deepEqual([o.ratings.Bayern, o.ratingsBridge], [2025, undefined]);
+  const frozen = await season27(dataDir, "bl1", "timeline-frozen");
+  assert.deepEqual([frozen.frozenRatings.Bayern, frozen.frozenBridgedFrom], [2025, undefined]);
+  // …and the live curve does not reach for the bridge either.
+  await publishDaily(dataDir, "2027-08-15", { ...rest, Bayern: 2026, Rostock: Karlsruhe });
+  await run(dataDir, 2027, 1, "2027-08-15");
+  assert.deepEqual((await season27(dataDir, "bl1", "timeline-live")).points.map((x) => [x.matchday, x.bridgedFrom]), [[1, undefined]]);
+});
+
+test("the direction gate never compares a clubelo file with where the bridge starts", async () => {
+  // clubelo publishes again and is not caught up. The night after a matchday the
+  // results run comes before that day's file: without this rule the start of the
+  // bridge stood in for it, every winner below clubelo's value „fell", and no
+  // result was written until the ratings run.
+  for (const [season, day, next] of [[2026, "2026-08-14", "2026-08-15"], [2027, "2027-08-14", "2027-08-15"]]) {
+    const dataDir = await makeWorld();
+    if (season === 2027) await run(dataDir, 2026, 6, "2026-10-10");
+    await run(dataDir, season, 0, `${season}-08-12`);
+    const now = await bothLeagues(dataDir, season);
+    // Everyone 30 off, in turn above and below: far from the bridge, whoever wins.
+    for (const sign of [1, -1]) {
+      const file = Object.fromEntries(Object.entries(now).map(([c, v], i) => [c, v + (i % 2 ? -30 : 30) * sign]));
+      const dir = await fs.mkdtemp(path.join(os.tmpdir(), "bl-gate-"));
+      await fs.cp(dataDir, dir, { recursive: true });
+      await publishDaily(dir, day, file);
+      await run(dir, season, 1, next);
+      const o = await read(dir, `seasons/${season}/bl2/outlook.json`);
+      assert.equal(o.ratingsBridge.matches, 2, `${season}: the results are in, and the bridge runs`);
+    }
+  }
+});

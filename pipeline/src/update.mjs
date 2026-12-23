@@ -366,27 +366,39 @@ export async function runUpdate({
     let back = { returned: null, newer: null };
     let base = null;
     if (anchor && today <= eloBridgeUntil) {
-      base = await seasonBase({ config, season: detected.season, seasons, anchorRatings: anchor.ratings, loadSeason });
+      // One question for every season the bridge has run in: did clubelo catch up
+      // during it? A file is judged by the clubs of ITS season; the files of a
+      // season that is over cover none of today's newcomers.
+      const returnIn = async (played, from, before = null) => {
+        const ids = LEAGUES.flatMap((l) => played[l].clubs.map((c) => c.clubId));
+        const later = [];
+        for (const m of archiveIndex.snapshots) {
+          if (m.source !== "clubelo" || m.effectiveAt <= anchor.effectiveAt || m.effectiveAt > today) continue;
+          if (before !== null && m.effectiveAt >= before) continue;
+          const snap = await load(m.snapshotId);
+          if (ids.every((c) => snap.ratings[c] !== undefined)) later.push(snap);
+        }
+        return clubeloReturn({
+          snapshots: later, anchor: { ...anchor, ratings: from.ratings }, seasons: played,
+          resultsFrom: from.resultsFrom, bridgeYear: from.bridgeYear,
+        });
+      };
+      base = await seasonBase({
+        config, season: detected.season, seasons, anchorRatings: anchor.ratings, loadSeason,
+        returnedDuring: async (s) => (await returnIn(s.seasons, s.base, s.before)).returned,
+      });
+      back = base.returned ? { returned: base.returned, newer: null } : await returnIn(seasons, base);
       if (base.carried) {
         log(`elo bridge: season ${base.bridgeYear}, carried through ${base.carried.through}; `
           + `new: ${base.carried.newcomers.join(", ") || "nobody"} at ${base.carried.startValue?.toFixed(1) ?? "–"}`);
       }
-      const later = [];
-      for (const m of archiveIndex.snapshots) {
-        if (m.source !== "clubelo" || m.effectiveAt <= anchor.effectiveAt || m.effectiveAt > today) continue;
-        const snap = await load(m.snapshotId);
-        if ([...allClubs.keys()].every((c) => snap.ratings[c] !== undefined)) later.push(snap);
-      }
-      back = clubeloReturn({
-        snapshots: later, anchor: { ...anchor, ratings: base.ratings }, seasons,
-        resultsFrom: base.resultsFrom, bridgeYear: base.bridgeYear,
-      });
     }
     const decision = bridgeDecision({
       until: eloBridgeUntil, today, config, season: detected.season, anchor, returned: back.returned,
     });
     log(`elo bridge: ${decision.active ? "ON" : "off"} — ${decision.reason}`);
-    if (decision.active || back.returned) {
+    // Back since a season before this one: no day of this season needs the bridge.
+    if (decision.active || (back.returned && !base.returned)) {
       timelineBridge = { anchor, base, config, until: back.returned?.effectiveAt ?? null };
     }
     if (decision.active) {
@@ -403,10 +415,9 @@ export async function runUpdate({
   let ratingsEffectiveAt = today;
 
   if (bridge) {
-    // The anchor's own values first: everything up to and including the
-    // verification below is about what clubelo published. The bridged values
-    // replace them only after it (step 4b). In a later season that is the state
-    // carried into it — the anchor has no value for the clubs that came up.
+    // Where this season's bridge starts: the anchor's own values, in a later
+    // season the state carried into it. The bridged values replace them after
+    // the verification (step 4b).
     ratings = { ...bridge.base.ratings };
     missing = [];
     ratingsEffectiveAt = bridge.anchor.effectiveAt;
@@ -539,7 +550,10 @@ export async function runUpdate({
       season: seasons[league],
       config: config.leagues[league],
       ratings,
-      snapshots: [...archived, { effectiveAt: today, ratings }],
+      // The direction gate judges what clubelo PUBLISHED. On a bridged run
+      // `ratings` is where the bridge starts, and next to a file clubelo has
+      // published since it would read as a rating that fell after a win.
+      snapshots: bridge ? archived : [...archived, { effectiveAt: today, ratings }],
     });
   }
   const checked = LEAGUES.reduce((a, l) => a + verification[l].ratingDirection.checked, 0);
