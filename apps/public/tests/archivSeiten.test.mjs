@@ -17,7 +17,7 @@ import { throughMatchday } from "./harness/seasonStates.mjs";
 const REPO = path.resolve(import.meta.dirname, "../../..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(REPO, p), "utf8"));
 const strip = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const { Verlauf, Modellguete, Explainer, Uebersicht, TabelleUndPrognose, Spieltage, Szenarien } = await harness();
+const { Verlauf, Modellguete, Explainer, Uebersicht, TabelleUndPrognose, Spieltage, Szenarien, Ready } = await harness();
 
 function ctxFor(year, league, isArchive) {
   const config = read(`data/seasons/${year}/config.json`);
@@ -148,4 +148,31 @@ test("its duels come from the curve shown during the season, not from the frozen
   assert.equal(duelTimeline(ctx).points[0].matchday, 0, "with its season start (#100)");
   const past = ctxFor(2025, "bl1", true);
   assert.equal(duelTimeline(past), past.timeline);
+});
+
+test("2026/27 keeps the note about incomplete ratings as an archive season (epic #108, 3.2)", () => {
+  // It hangs on data/elo-bridge.json naming that season and that content. Whoever
+  // writes a new anchor into that file must find another place for this fact.
+  const ctx = finished2026();
+  // The window is constructed: a refit moves the shipped one (Grenze 31).
+  ctx.params = { ...ctx.params, provenance: { ...ctx.params.provenance, fitSeasons: "2011/12–2025/26" } };
+  const html = strip(renderToStaticMarkup(React.createElement(Ready, {
+    route: "modellguete", seasonId: 2026, league: "bl1", isArchive: true,
+    data: {
+      ...ctx, meta: read("data/meta.json"), eloBridge: read("data/elo-bridge.json"),
+    },
+    available: ["bl1", "bl2"], onLeague: () => {},
+    seasons: [2026, 2027], season: 2026, newestSeason: 2027, onSeason: () => {},
+  })));
+  assert.match(html, /rechneten auf einem Rating, dem frühere Ligaspiele fehlten \(bis zu \d+ je Klub\): clubelo hat ab dem 07\.08\.2026/);
+  assert.doesNotMatch(html, /Trainingsfenster der heutigen Parameter|Retrospektive/);
+});
+
+test("a frozen curve that starts on the bridge says so, on both pages that name its start", () => {
+  const ctx = finished2026();
+  const carried = { ...ctx, timeline: { ...ctx.timeline, frozenEffectiveAt: "2027-05-24", frozenBridgedFrom: "2026-08-07" } };
+  assert.match(page(Verlauf, carried), /Diesen Startwert hat nicht clubelo veröffentlicht: Die App hat ihn seit dem 07\.08\.2026 aus den Ligaergebnissen fortgeschrieben/);
+  assert.match(page(Modellguete, carried), /Saisonstart-Stärke vom 2027-05-24, von der App aus den Ligaergebnissen fortgeschrieben\./);
+  assert.doesNotMatch(page(Verlauf, ctx), /Diesen Startwert/);
+  assert.doesNotMatch(page(Modellguete, ctx), /von der App aus den Ligaergebnissen fortgeschrieben/);
 });

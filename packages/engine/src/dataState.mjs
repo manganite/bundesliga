@@ -196,6 +196,8 @@ export function ratingStatus(meta, now = new Date()) {
         : "clubelo liefert derzeit keine neuen Ratings. ")
         + "Die Prognose schreibt sie seit dem "
         + `${formatDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort`
+        // From its second season on (epic #108): that date lies in an earlier one.
+        + (bridge.carried ? ", über den Saisonwechsel hinweg" : "")
         + (last ? ` (zuletzt ${formatDay(last)})` : "")
         + " — mit einer geschätzten Rechenregel und ohne Pokal- und Europapokalspiele. "
         + "Die Ergebnisse und die Tabelle sind aktuell.",

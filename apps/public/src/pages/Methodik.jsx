@@ -4,7 +4,7 @@ import FixturePrediction from "../components/FixturePrediction.jsx";
 import { useScenario } from "../hooks/useScenario.js";
 import { predictFixture } from "../lib/season.js";
 import { remainingFixtures, toEngineFixtures } from "../lib/data.js";
-import { number, signedInt, dateDay } from "../lib/format.js";
+import { number, signedInt, dateDay, rating } from "../lib/format.js";
 
 // ============================================================================
 //  Methodik — „So entsteht die Prognose" (SZENARIEN_UX §2).
@@ -55,8 +55,24 @@ export const BRIDGE_METHOD_TEXT =
   + "beider Klubs um gleich viel, je nachdem, wie überraschend das Ergebnis war und wie hoch. Es ist "
   + "nicht clubelos veröffentlichte Formel. Im Rückblick auf 2012–2025 lag der Abstand zweier Klubs "
   + "damit nach zehn Spieltagen im Mittel 5 Elo-Punkte neben clubelos Wert, ohne Fortschreibung 30. "
-  + "Pokal- und Europapokalspiele fehlen: Für ihre Gegner liegen keine Ratings vor. Sobald clubelo "
-  + "wieder Ratings auf dem Stand der Ergebnisse liefert, gelten wieder diese.";
+  + "Pokal- und Europapokalspiele fehlen: Für ihre Gegner liegen keine Ratings vor. Sollte clubelo "
+  + "wieder Ratings auf dem Stand der Ergebnisse liefern, gelten wieder diese.";
+
+/**
+ * What the change of season adds (epic 108, item 3.1): the larger distance, what
+ * it cost, and where a newcomer's rating comes from. Figures:
+ * docs/verification/saisonstart-ohne-clubelo.md §3.
+ */
+export function bridgeCarriedText(carried, nameOf = (id) => id) {
+  const names = (carried.newcomers ?? []).map(nameOf);
+  return "Über einen Saisonwechsel hinweg wächst der Abstand zu clubelos Werten: im Rückblick auf im Mittel "
+    + "13 bis 15 Elo-Punkte in der Bundesliga und 8 bis 11 in der 2. Bundesliga. Schlechter wurden die "
+    + "Vorhersagen dadurch nicht messbar."
+    + (names.length
+      ? ` Für Aufsteiger aus der 3. Liga gibt es kein Rating: ${names.join(", ")} ${names.length === 1 ? "startet" : "starten"} `
+        + `mit dem Mittelwert der Klubs, deren Plätze sie einnehmen (${rating(carried.startValue)}).`
+      : "");
+}
 
 function StepStaerke({ ctx }) {
   // Only while the bridge runs, and never in an archive season.
@@ -65,7 +81,12 @@ function StepStaerke({ ctx }) {
     <Card
       title="1 · Stärke"
       textOnly
-      method={bridge ? <p className="caption">{BRIDGE_METHOD_TEXT}</p> : null}
+      method={bridge ? (
+        <>
+          <p className="caption">{BRIDGE_METHOD_TEXT}</p>
+          {bridge.carried ? <p className="caption">{bridgeCarriedText(bridge.carried, ctx.nameOf)}</p> : null}
+        </>
+      ) : null}
     >
       <p className="methodik-step">
         Als Eingabe dienen die Elo-Ratings von <a href="http://clubelo.com/" rel="noreferrer">clubelo.com</a> —
@@ -84,7 +105,8 @@ function StepStaerke({ ctx }) {
             ? "clubelo liefert wieder Ratings, sie sind aber noch nicht auf dem Stand der Ergebnisse."
             : "Zurzeit liefert clubelo keine neuen Ratings."}{" "}
           Die Prognose schreibt sie deshalb seit dem{" "}
-          {dateDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort.
+          {dateDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort
+          {bridge.carried ? ", über den Saisonwechsel hinweg" : ""}.
         </p>
       ) : null}
     </Card>

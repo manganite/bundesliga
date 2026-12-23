@@ -154,6 +154,10 @@ export default function Verlauf({ ctx }) {
             Die Grundkurve verwendet durchgehend dieselben Ratings vom Saisonstart
             {timeline.frozenEffectiveAt ? ` (Stand ${timeline.frozenEffectiveAt})` : ""}; nur die Menge der
             bekannten Ergebnisse wächst. Sie enthält also keine Rating-Aktualisierungen.
+            {timeline.frozenBridgedFrom
+              ? ` Diesen Startwert hat nicht clubelo veröffentlicht: Die App hat ihn seit dem ${dateDay(timeline.frozenBridgedFrom)}`
+                + " aus den Ligaergebnissen fortgeschrieben."
+              : ""}
             {bridgedFrom(timelineLive)
               ? " Die Gegenüberstellung darüber zeigt daneben dieselbe Rechnung mit Ratings, die die App"
                 + " bis zum jeweiligen Spieltag aus den Ligaergebnissen fortgeschrieben hat."
