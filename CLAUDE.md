@@ -659,8 +659,41 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     Klub; vollständig waren nur die Auftaktspiele. Modellgüte nennt das seit
     2.5.1 und trennt beide Gruppen (`missingLeagueMatches`, Epic #83 D3). Die
     Einträge selbst bleiben `contemporaneous` und werden nicht umgeschrieben.
-  - **Die Antwort ist die Elo-Brücke, Epic #83** (aus Brief 35): Phase 1–2
-    gebaut, 3 in Arbeit; der Schalter in `data.yml` kommt erst mit Punkt 4.1.
+  - **Die Antwort ist die Elo-Brücke, Epic #83** (aus Brief 35). Sie läuft
+    seit 2.6.0 (2026-12-23); die Stellen, an denen sie kaputtgeht, stehen im
+    nächsten Punkt.
+
+- **Die Elo-Brücke läuft (2.6.0, Epic #83).** `data.yml` trägt
+  `--elo-bridge-until 2027-06-30`; die Prognose rechnet auf Ratings, die vom
+  archivierten Anker über die Ligaergebnisse fortgeschrieben sind
+  (`pipeline/src/eloBridge*.mjs`, Messung in `docs/verification/elo-bruecke.md`).
+  Sechs Stellen, an denen es leicht wieder kaputtgeht:
+  - **Der Anker heißt über seinen Inhalt, nicht über sein Datum** (D5, #85).
+    `data/elo-bridge.json` nennt den Inhalts-Hash und „Ergebnisse ab“; ein Test
+    rechnet den Beleg gegen das Archiv nach und testet sich gegen einen
+    konstruierten Verstoß. Wer „ab dem Ankerdatum“ verbucht, verliert hier 36
+    Spiele. Gleicher Inhalt unter neuem Datum hält die Brücke an; neuer Inhalt
+    schaltet sie ab, und der veröffentlichte Snapshot gilt.
+  - **Brückenwerte kommen nie ins Archiv**, und das Richtungs-Gate prüft weiter
+    clubelos Werte, nicht die fortgeschriebenen. Der Wächter zählt Dateien.
+  - **Eine Implementierung für Studie und Pipeline.** `eloBridgeStudy.mjs` bucht
+    über `bridgeRatings`; ein Quellwächter verbietet eine zweite Kopie der Regel,
+    und K, a und H je Liga werden aus den Trainingsdaten nachgerechnet.
+  - **`Math.exp`, nie `**`** — siehe die Falle unten. Ein Wächter verbietet
+    `**` und `Math.pow` im Brücken-Code.
+  - **Der Schalter ist ein Vorfallsinstrument** wie `--carry-forward-until`: mit
+    Ablauf, und nach dem Vorfall wieder raus. Nach dem Ablauf schaltet die
+    Brücke sich ab, statt den Lauf rot zu machen (sonst stünden die Ergebnisse
+    wieder still, Brief 34). Sie überquert **nie** eine Saisongrenze: eine
+    Konfiguration einer anderen Saison scheitert laut, und was im Sommer 2027
+    geschieht, ist #77. Ein Wächter prüft die Workflow-Zeile strukturell, nie
+    gegen „heute“.
+  - **`bridged` ist die vierte Provenienz.** `groupByProvenance` wirft bei einer
+    unbekannten, absichtlich; ohne den Eintrag in `PROVENANCE_ORDER` wäre
+    Modellgüte beim ersten gespielten `bridged`-Spiel abgestürzt. Gebrückte
+    Pre-Match-Einträge entstehen nur vor Anstoß (Grenze 19).
+  Offen dazu: #86 (die Live-Rating-Kurve bleibt flach), #78 (Pokal), #77
+  (Saison 2027/28).
 
 - **Die clubelo-Migrationslücke ist beendet (2026-08-20 bis 2026-08-26,
   `docs/verification/clubelo.md`).** Der Betreiber hatte die Website neu
@@ -792,7 +825,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Toggle, und `<details>` rendert ihn im DOM, sodass die Anker greifen. Neue
   Karten befolgen die Regel von Geburt an.
 - **Ein Versions-Bump ist Tag + Release im selben Arbeitsgang.** `apps/public/
-  package.json` wird je Release-Brief gebumpt (aktuell **2.5.1**, Release über
+  package.json` wird je Release-Brief gebumpt (aktuell **2.6.0**, Release über
   V2b.1 + die Nachfixe 20–22 + den Chart-Ausbau; 2.3.1 = Achsentitel-Fix +
   Verlauf-Auswahl invertiert; 2.3.2 = Codex-Review-Fixes; 2.3.3 =
   Pre-Match-Defektfix, Brief 29; 2.3.4 = Nachholspiel-Freeze + Lockfile-Wächter,
@@ -800,7 +833,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Brief 32; 2.4.0 = Halbserien-Paket, Brief 33 — Minor, weil es Funktion
   hinzufügt und das Artefaktschema erweitert; 2.5.0 = Entkopplung von Ergebnissen
   und Ratings, Brief 34; 2.5.1 = Modellgüte trennt Spiele, deren Rating frühere
-  Ligaspiele fehlten, Epic #83 Punkt 3.3), dann ein Git-Tag
+  Ligaspiele fehlten, Epic #83 Punkt 3.3; 2.6.0 = Elo-Brücke im Betrieb, Epic #83), dann ein Git-Tag
   `v<version>` und ein GitHub-Release mit 2–6 Zeilen deutschen Notes aus dem
   zugehörigen Brief bzw. Fix.
   **Jede deployte, nutzersichtbare Änderung erhöht mindestens die Patch-Version
@@ -848,7 +881,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   (`FixturePrediction`, `WichtigstesSpiel`) tragen die Farbregel an einer Stelle.
 - **Der Footer ist dreizeilig; die Parameter-Provenienz sitzt auf Methodik
   Schritt 4**, nicht im Footer (dort war sie Rauschen). Version aus `package.json`
-  (gepflegt je Release-Brief, aktuell 2.5.1) plus Build-Stempel via Vite-`define`.
+  (gepflegt je Release-Brief, aktuell 2.6.0) plus Build-Stempel via Vite-`define`.
 - **„Wahrscheinlichstes Ergebnis" heißt: innerhalb der wahrscheinlichsten Tendenz.**
   Das globale Modalergebnis ist fast immer ein Remis (Remis bündeln ihre Masse auf
   wenige Ergebnisse, Siege verteilen sie), was neben „Heimsieg 57 %" wie ein
@@ -1206,6 +1239,13 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   ihrer Aussagen betrifft die **Engine** (CRN, 2·SE-Boden) und keine braucht ein
   gespieltes Spiel; der Abstand zur Schwelle liegt damit bei 91,7 % statt bei
   0,7 Prozentpunkten.
+- **`**` und `Math.pow` sind zwischen Node-Versionen nicht bitstabil.** Gemessen
+  am 2026-12-23: V8s pow liefert unter Node 22 (CI) und Node 24 (lokal) im
+  letzten Bit verschiedene Werte, `Math.exp` dieselben. Ein Test, der lokal
+  bitgleich war, fiel in der CI um ein ulp. Wer eine bitgleiche Zusage macht,
+  schreibt `10 ** x` als `Math.exp(x * Math.LN10)` und `r ** 2` als `r * r` —
+  und prüft die Zusage unter der Node-Version der Workflows
+  (`npx -y node@22.23.1 …`), nicht nur unter der eigenen.
 - **Tests aus der Anforderung schreiben, nicht aus der Implementierung.** Die
   Freeze-Bedingung aus Brief 30 hatte eine volle Testrunde, war grün und war
   falsch: getestet wurde die Bedingung, die gebaut worden war, statt der Fälle,

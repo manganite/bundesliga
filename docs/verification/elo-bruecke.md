@@ -209,3 +209,63 @@ H ist **je Liga** und auf der **Vorsaison** geschätzt, genau wie im
 rückwirkenden Test (§3), und bleibt die Saison über fest (Brief 35 §2).
 `pipeline/tests/eloBridge.test.mjs` rechnet alle vier Werte aus den committeten
 Trainingsdaten nach.
+
+## 8 · Im Betrieb (2026-12-23, Release 2.6.0)
+
+Seit Punkt 4.1 des Epics #83 trägt `data.yml` den Schalter
+`--elo-bridge-until 2027-06-30`.
+
+**Zwei Befunde haben den Brief beim Bau korrigiert:**
+
+- **Der Anker ist inhaltlich ein Vorsaison-Stand (#85).** clubelo hat ab dem
+  09.08. täglich neu datierte Snapshots mit dem Inhalt `70469cbfef058681`
+  geliefert. Keines der 36 Ligaspiele bis zum 31.08. ist darin verbucht.
+  „Verbucht wird ab dem Ankerdatum“ (Brief 35) hätte sie alle verloren. Der
+  Start steht deshalb ausdrücklich in `data/elo-bridge.json` (ab dem
+  Saisonstart 2026-08-07), der Anker ist über seinen Inhalt benannt, und
+  `pipeline/tests/eloBridgeConfig.test.mjs` rechnet den Beleg nach
+  (Entscheidung D5).
+- **Damit ist auch §6 zu klein.** Nicht 108, sondern **252 von 270** gespielten
+  Partien (BL1 117/126, BL2 135/144) rechneten auf einem Rating, dem frühere
+  Ligaspiele fehlten, bis zu 15 je Klub. Modellgüte trennt seit 2.5.1 danach,
+  nicht nach Kalendertagen (D3 geändert). Eine Kalenderschwelle hätte jede
+  Länderspiel- und Winterpause als veraltet markiert: Gemessen am Archiv
+  2025/26 bleibt clubelos Inhalt dort 11–18 Tage gleich, ohne dass etwas fehlt.
+
+**Der erste Lauf auf echten Daten** (Probelauf auf einer Kopie von `data/`,
+Ergebnisse bis 2026-12-20, Code von 2.6.0):
+
+- Verbucht: 126 BL1- und 144 BL2-Spiele, also alle gespielten. Nichts
+  archiviert. Offene Fixtures bekommen `bridged`-Einträge (BL1 180, BL2 162);
+  gespielte bleiben, wie sie sind.
+- Elo-Verschiebung gegen den Anker, im Mittel 28 (BL1) bzw. 31 (BL2) Punkte je
+  Klub. Am stärksten:
+
+  | Liga | Klub | Elo |
+  |---|---|---|
+  | BL1 | Elversberg | +51 |
+  | BL1 | Gladbach | −65 |
+  | BL2 | Hertha | +112 |
+  | BL2 | Karlsruhe | −63 |
+
+- Die größten Änderungen der Prognose:
+
+  | Ziel | Klub | vorher | nachher |
+  |---|---|---|---|
+  | Meister | Bayern | 63,2 % | 53,1 % |
+  | BL1-Abstieg | Union Berlin | 42,0 % | 55,8 % |
+  | BL1-Abstieg | Gladbach | 39,9 % | 54,6 % |
+  | Aufstieg | Hertha | 80,7 % | 93,4 % |
+  | Aufstieg | Magdeburg | 26,5 % | 44,1 % |
+
+**Wenn clubelo wieder liefert:**
+
+1. Der erste Snapshot mit neuem Inhalt schaltet die Brücke von selbst ab
+   (Grenze 18).
+2. Dann wird hier festgehalten, wie weit die Brücke an diesem Tag von clubelo
+   entfernt lag, je Klub und als Fehler der Elo-Differenz. Das ist die einzige
+   Messung unter echten Bedingungen. Sie zeigt auch, ob clubelo nach dem
+   Relaunch noch dieselbe Regel rechnet.
+3. Danach kommt der Schalter aus `data.yml`.
+
+Bleibt clubelo bis zum Saisonende weg, regelt #77 den Übergang in 2027/28.

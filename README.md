@@ -40,8 +40,8 @@ ausschließlich, was die Ergebnisse bewirkt haben.
 
 **Modellgüte** — wie gut die Vorhersagen dieser Saison waren, gemessen an den
 Ergebnissen: Kalibrierung, Treffsicherheit und Brier/Log-Loss über die Zeit, und
-was das Modell an Rating-Herkunft (aktuell, rekonstruiert, übertragen) getrennt
-ausweist.
+was das Modell an Rating-Herkunft (aktuell, rekonstruiert, übertragen,
+fortgeschrieben) getrennt ausweist.
 
 **Szenarien** — die einzige Seite mit Werkzeugen zum Eingreifen: Ergebnisse
 festsetzen oder freigeben und sehen, wie sich die Prognose verschiebt, eine
@@ -62,6 +62,11 @@ Modellparameter bleiben während der Saison unverändert.
 Jedes Spiel ist ein Poisson-Modell mit Dixon-Coles-Korrektur für niedrige
 Ergebnisse, gespeist aus den Elo-Ratings von clubelo. Daraus wird die Saison
 zehntausendfach durchgespielt; gezählt wird, wie oft welcher Klub wo landet.
+
+Liefert clubelo keine neuen Ratings, schreibt die App sie aus den
+Ligaergebnissen fort — mit einer Rechenregel, die aus clubelos früheren Daten
+geschätzt ist, ohne Pokal- und Europapokalspiele. Die Kopfzeile sagt, wann das
+der Fall ist; die Methodik-Seite erklärt es.
 
 Dass niemand die wahre Stärke eines Klubs kennt, steckt als `RATING_SIGMA` im
 Modell: jeder Lauf zieht für jeden Klub eine eigene hypothetische Stärke. Diese
@@ -90,7 +95,8 @@ in [packages/fit](packages/fit) und ist damit nachvollziehbar.
   Die Erlaubnis ist kein Freibrief: abgerufen wird so sparsam wie möglich, im
   eingeschwungenen Zustand **einmal am Tag**. Einzelne Klubs können vorübergehend
   mit einem älteren Rating rechnen, wenn clubelo sie gerade nicht fortführt — die
-  App markiert diese Klubs und nennt das Datum.
+  App markiert diese Klubs und nennt das Datum. Fortgeschriebene Ratings sind
+  Rechenwerte der App, keine Ratings von clubelo, und kommen nie ins Archiv.
 - **Code:** GPL-3.0, siehe [LICENSE](LICENSE).
 
 Code und Daten stehen unter verschiedenen Lizenzen, und die beiden Datenquellen

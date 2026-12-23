@@ -22,6 +22,14 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(REPO, p), "utf8"));
 const strip = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const { Ready } = await harness();
 const LIVE = read("data/meta.json").season;
+// The committed meta.json WITHOUT the bridge. Whether the bridge runs is a
+// passing state of the running season (epic #83); a test that means „no
+// bridge" must construct that, or it fails the day the cron commits one — the
+// probe of 2026-12-23 found exactly these tests doing so.
+const baseMeta = () => {
+  const { ratingsBridge, ...rest } = read("data/meta.json");
+  return rest;
+};
 
 test("today and yesterday are fresh; two days is stale", () => {
   const now = new Date("2026-08-29T18:00:00Z");
@@ -78,7 +86,7 @@ function renderReady(meta, { isArchive = false } = {}) {
 }
 
 test("the header shows the rating date, and the colour is only an accent on it", () => {
-  const base = read("data/meta.json");
+  const base = baseMeta();
   const html = renderReady({ ...base, ratingsEffectiveAt: "2026-01-02" });
   const text = strip(html);
   // The DATE is in the text either way — colour is never the sole carrier
@@ -92,7 +100,7 @@ test("the header shows the rating date, and the colour is only an accent on it",
 });
 
 test("an ARCHIVE season shows no rating clock — it has no „current“ to be", () => {
-  const base = read("data/meta.json");
+  const base = baseMeta();
   const html = renderReady({ ...base, ratingsEffectiveAt: "2026-01-02" }, { isArchive: true });
   assert.doesNotMatch(html, /rating-age/);
   assert.doesNotMatch(strip(html), /Ratings: 02\.01\.2026/);
@@ -134,7 +142,7 @@ test("bridge without a booked match yet: no invented date", () => {
 });
 
 test("bridge: the header carries the line, and an archive season still shows none", () => {
-  const base = read("data/meta.json");
+  const base = baseMeta();
   const html = renderReady({ ...base, ratingsEffectiveAt: "2026-08-31", ratingsBridge: BRIDGE });
   assert.match(strip(html), /Ratings: fortgeschrieben bis 21\.12\.2026/);
   assert.match(html, /rating-age is-stale/);
@@ -149,7 +157,7 @@ function renderMethodik({ ratingsBridge, isArchive = false }) {
   return strip(renderToStaticMarkup(React.createElement(Ready, {
     route: "methodik", seasonId: LIVE, league, isArchive,
     data: {
-      meta: read("data/meta.json"),
+      meta: baseMeta(),
       config: read(`data/seasons/${LIVE}/config.json`),
       season: read(`data/seasons/${LIVE}/${league}/season.json`),
       outlook,
