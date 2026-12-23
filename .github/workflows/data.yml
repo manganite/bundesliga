@@ -50,9 +50,21 @@ jobs:
       # the INCIDENT instrument for a club clubelo stops listing
       # (docs/verification/clubelo.md), which is a different situation from
       # clubelo being down; it is not this switch and does not substitute for it.
+      #
+      # --elo-bridge-until IS SET, and that is an INCIDENT, not the normal state
+      # (epic #83, item 4.1, set 2026-12-23). clubelo has booked no league match
+      # since the season start (#85) and has been unreachable since 2026-10-30.
+      # Until the date, the forecast runs on ratings carried forward from the
+      # archived anchor over the league results (pipeline/src/eloBridgeRun.mjs;
+      # anchor and start in data/elo-bridge.json). Nothing reaches the archive.
+      # The date is after the season's last match (2027-05-23) and before
+      # 2027/28: the bridge never crosses a season (#77). After it the bridge
+      # switches itself OFF and the forecast falls back to the archive — the
+      # run stays green. Remove the flag once clubelo publishes again, exactly
+      # as with --carry-forward-until.
       - name: Pipeline ausführen
         id: pipeline
-        run: node pipeline/src/cli.mjs --data-dir data --no-ratings-fetch
+        run: node pipeline/src/cli.mjs --data-dir data --no-ratings-fetch --elo-bridge-until 2027-06-30
 
       # Commit only on change. A run that found nothing new leaves the
       # repository untouched, so dataUpdatedAt does not move and no deployment
