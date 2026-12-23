@@ -2208,12 +2208,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1527.87036133
+      "eloHome": 1425.151311561936,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83777",
@@ -2223,12 +2225,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1435.78112793
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83773",
@@ -2238,12 +2242,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1486.64123535
+      "eloHome": 1453.056741792862,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83775",
@@ -2253,12 +2259,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1552.56982422
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83776",
@@ -2268,12 +2276,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1532.94165039
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83771",
@@ -2283,12 +2293,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1458.71105957
+      "eloHome": 1573.043805119608,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83770",
@@ -2298,12 +2310,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1342.63476562
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83772",
@@ -2313,12 +2327,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1599.56994629
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83778",
@@ -2328,12 +2344,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1463.35742188
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83861",
@@ -2343,12 +2361,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1458.71105957
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83865",
@@ -2358,12 +2378,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1439.74865723
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83858",
@@ -2373,12 +2395,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1342.63476562
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83860",
@@ -2388,12 +2412,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1486.64123535
+      "eloHome": 1573.043805119608,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83868",
@@ -2403,12 +2429,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-05T15:38:38.873Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1552.56982422
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83859",
@@ -2418,12 +2446,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-11-17T20:51:07.908Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1599.56994629
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83862",
@@ -2433,12 +2463,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1463.35742188
+      "eloHome": 1453.056741792862,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83863",
@@ -2448,12 +2480,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1435.78112793
+      "eloHome": 1425.151311561936,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83867",
@@ -2463,12 +2497,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1532.94165039
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83872",
@@ -2478,12 +2514,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1414.36071777
+      "eloHome": 1442.411301405889,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "83881",
@@ -2493,12 +2531,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1342.63476562
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83874",
@@ -2508,12 +2548,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1394.82678223
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "83877",
@@ -2523,12 +2565,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1381.0489502
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83882",
@@ -2538,12 +2582,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1404.89758301
+      "eloHome": 1356.376411453334,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83870",
@@ -2553,12 +2599,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1462.63525391
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83869",
@@ -2568,12 +2616,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1527.87036133
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83871",
@@ -2583,12 +2633,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1461.53930664
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "83879",
@@ -2598,12 +2650,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1456.03515625
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "83888",
@@ -2613,12 +2667,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1463.35742188
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83892",
@@ -2628,12 +2684,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1439.74865723
+      "eloHome": 1453.056741792862,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83887",
@@ -2643,12 +2701,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1435.78112793
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83889",
@@ -2658,12 +2718,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1532.94165039
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83890",
@@ -2673,12 +2735,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1381.0489502
+      "eloHome": 1573.043805119608,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83893",
@@ -2688,12 +2752,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1458.71105957
+      "eloHome": 1425.151311561936,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83891",
@@ -2703,12 +2769,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1552.56982422
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83894",
@@ -2718,12 +2786,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1342.63476562
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83895",
@@ -2733,12 +2803,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1486.64123535
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83897",
@@ -2748,12 +2820,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1394.82678223
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "83901",
@@ -2763,12 +2837,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1527.87036133
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83899",
@@ -2778,12 +2854,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1462.63525391
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83902",
@@ -2793,12 +2871,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1461.53930664
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "83904",
@@ -2808,12 +2888,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1599.56994629
+      "eloHome": 1356.376411453334,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83896",
@@ -2823,12 +2905,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1404.89758301
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83898",
@@ -2838,12 +2922,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1456.03515625
+      "eloHome": 1442.411301405889,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "83900",
@@ -2853,12 +2939,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1414.36071777
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "83903",
@@ -2868,12 +2956,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1342.63476562
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83905",
@@ -2883,12 +2973,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1532.94165039
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83908",
@@ -2898,12 +2990,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1342.63476562
+      "eloHome": 1573.043805119608,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83909",
@@ -2913,12 +3007,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1381.0489502
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83912",
@@ -2928,12 +3024,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1486.64123535
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83913",
@@ -2943,12 +3041,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1435.78112793
+      "eloHome": 1356.376411453334,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83906",
@@ -2958,12 +3058,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-12-19T16:51:32.761Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1458.71105957
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83907",
@@ -2973,12 +3075,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1439.74865723
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83910",
@@ -2988,12 +3092,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1552.56982422
+      "eloHome": 1453.056741792862,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83911",
@@ -3003,12 +3109,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1463.35742188
+      "eloHome": 1425.151311561936,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83914",
@@ -3018,12 +3126,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1342.63476562
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83915",
@@ -3033,12 +3143,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1404.89758301
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83916",
@@ -3048,12 +3160,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1599.56994629
+      "eloHome": 1442.411301405889,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83917",
@@ -3063,12 +3177,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1414.36071777
+      "eloHome": 1573.043805119608,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "83918",
@@ -3078,12 +3194,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1435.78112793
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83919",
@@ -3093,12 +3211,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1527.87036133
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83920",
@@ -3108,12 +3228,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1394.82678223
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "83921",
@@ -3123,12 +3245,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1456.03515625
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "83922",
@@ -3138,12 +3262,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1462.63525391
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83923",
@@ -3153,12 +3279,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1458.71105957
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83924",
@@ -3168,12 +3296,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1439.74865723
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83925",
@@ -3183,12 +3313,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1552.56982422
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83926",
@@ -3198,12 +3330,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1532.94165039
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83927",
@@ -3213,12 +3347,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1342.63476562
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83928",
@@ -3228,12 +3364,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1381.0489502
+      "eloHome": 1453.056741792862,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83929",
@@ -3243,12 +3381,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1486.64123535
+      "eloHome": 1425.151311561936,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83930",
@@ -3258,12 +3398,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1461.53930664
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "83931",
@@ -3273,12 +3415,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1463.35742188
+      "eloHome": 1356.376411453334,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83932",
@@ -3288,12 +3432,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1527.87036133
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83933",
@@ -3303,12 +3449,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1599.56994629
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83934",
@@ -3318,12 +3466,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1435.78112793
+      "eloHome": 1442.411301405889,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83935",
@@ -3333,12 +3483,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1462.63525391
+      "eloHome": 1573.043805119608,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83936",
@@ -3348,12 +3500,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1342.63476562
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83937",
@@ -3363,12 +3517,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1456.03515625
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "83938",
@@ -3378,12 +3534,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1414.36071777
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "83939",
@@ -3393,12 +3551,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1394.82678223
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "83940",
@@ -3408,12 +3568,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1404.89758301
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83941",
@@ -3423,12 +3585,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1486.64123535
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83942",
@@ -3438,12 +3602,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1463.35742188
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83943",
@@ -3453,12 +3619,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1381.0489502
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83944",
@@ -3468,12 +3636,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1458.71105957
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83945",
@@ -3483,12 +3653,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1439.74865723
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83946",
@@ -3498,12 +3670,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1462.63525391
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83947",
@@ -3513,12 +3687,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1461.53930664
+      "eloHome": 1425.151311561936,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "83948",
@@ -3528,12 +3704,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1342.63476562
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83949",
@@ -3543,12 +3721,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1552.56982422
+      "eloHome": 1356.376411453334,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83950",
@@ -3558,12 +3738,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1435.78112793
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83951",
@@ -3573,12 +3755,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1456.03515625
+      "eloHome": 1573.043805119608,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "83952",
@@ -3588,12 +3772,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1532.94165039
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83953",
@@ -3603,12 +3789,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1342.63476562
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83954",
@@ -3618,12 +3806,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1527.87036133
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83955",
@@ -3633,12 +3823,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1394.82678223
+      "eloHome": 1453.056741792862,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "83956",
@@ -3648,12 +3840,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1463.35742188
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83957",
@@ -3663,12 +3857,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1404.89758301
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83958",
@@ -3678,12 +3874,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1599.56994629
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83959",
@@ -3693,12 +3891,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1461.53930664
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "83960",
@@ -3708,12 +3908,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1439.74865723
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83961",
@@ -3723,12 +3925,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1552.56982422
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83962",
@@ -3738,12 +3942,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1458.71105957
+      "eloHome": 1442.411301405889,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83963",
@@ -3753,12 +3959,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1342.63476562
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83964",
@@ -3768,12 +3976,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1486.64123535
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83965",
@@ -3783,12 +3993,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1462.63525391
+      "eloHome": 1425.151311561936,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83966",
@@ -3798,12 +4010,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1414.36071777
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "83967",
@@ -3813,12 +4027,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1381.0489502
+      "eloHome": 1356.376411453334,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83968",
@@ -3828,12 +4044,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1463.35742188
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "83969",
@@ -3843,12 +4061,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1342.63476562
+      "eloHome": 1573.043805119608,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "83970",
@@ -3858,12 +4078,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1532.94165039
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83971",
@@ -3873,12 +4095,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1456.03515625
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "83972",
@@ -3888,12 +4112,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1599.56994629
+      "eloHome": 1453.056741792862,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83973",
@@ -3903,12 +4129,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1404.89758301
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83974",
@@ -3918,12 +4146,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1458.71105957
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83975",
@@ -3933,12 +4163,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1527.87036133
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83976",
@@ -3948,12 +4180,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1435.78112793
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83977",
@@ -3963,12 +4197,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1381.0489502
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "83978",
@@ -3978,12 +4214,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1414.36071777
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "83979",
@@ -3993,12 +4231,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1342.63476562
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "83980",
@@ -4008,12 +4248,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1486.64123535
+      "eloHome": 1442.411301405889,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "83981",
@@ -4023,12 +4265,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1462.63525391
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "83982",
@@ -4038,12 +4282,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1552.56982422
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "83983",
@@ -4053,12 +4299,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1461.53930664
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "83984",
@@ -4068,12 +4316,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1394.82678223
+      "eloHome": 1425.151311561936,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "83985",
@@ -4083,12 +4333,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1439.74865723
+      "eloHome": 1356.376411453334,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "83986",
@@ -4098,12 +4350,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1532.94165039
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "83987",
@@ -4113,12 +4367,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1527.87036133
+      "eloHome": 1573.043805119608,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "83989",
@@ -4128,12 +4384,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1458.71105957
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "83992",
@@ -4143,12 +4401,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1404.89758301
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "83993",
@@ -4158,12 +4418,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1435.78112793
+      "eloHome": 1453.056741792862,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "83995",
@@ -4173,12 +4435,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1599.56994629
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "83997",
@@ -4188,12 +4452,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1463.35742188
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "84000",
@@ -4203,12 +4469,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1456.03515625
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1462.9321787668466
     },
     {
       "fixtureId": "84001",
@@ -4218,12 +4486,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1342.63476562
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "84049",
@@ -4233,12 +4503,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1394.82678223
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "84050",
@@ -4248,12 +4520,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1342.63476562
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "84051",
@@ -4263,12 +4537,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1486.64123535
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "84052",
@@ -4278,12 +4554,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1462.63525391
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "84053",
@@ -4293,12 +4571,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1461.53930664
+      "eloHome": 1442.411301405889,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "84054",
@@ -4308,12 +4588,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1404.89758301
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "84055",
@@ -4323,12 +4605,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1439.74865723
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "84056",
@@ -4338,12 +4622,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1381.0489502
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "84057",
@@ -4353,12 +4639,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1414.36071777
+      "eloHome": 1356.376411453334,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "84058",
@@ -4368,12 +4656,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1456.03515625,
-      "eloAway": 1527.87036133
+      "eloHome": 1462.9321787668466,
+      "eloAway": 1491.6667941522558
     },
     {
       "fixtureId": "84059",
@@ -4383,12 +4673,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1461.53930664,
-      "eloAway": 1532.94165039
+      "eloHome": 1573.043805119608,
+      "eloAway": 1488.7227746148521
     },
     {
       "fixtureId": "84060",
@@ -4398,12 +4690,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1414.36071777,
-      "eloAway": 1435.78112793
+      "eloHome": 1433.2158538620138,
+      "eloAway": 1373.2610025346569
     },
     {
       "fixtureId": "84061",
@@ -4413,12 +4707,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1462.63525391,
-      "eloAway": 1342.63476562
+      "eloHome": 1453.056741792862,
+      "eloAway": 1356.376411453334
     },
     {
       "fixtureId": "84062",
@@ -4428,12 +4724,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1404.89758301,
-      "eloAway": 1599.56994629
+      "eloHome": 1425.151311561936,
+      "eloAway": 1583.9441983176825
     },
     {
       "fixtureId": "84063",
@@ -4443,12 +4741,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1439.74865723,
-      "eloAway": 1486.64123535
+      "eloHome": 1517.2746094878987,
+      "eloAway": 1482.3572160845792
     },
     {
       "fixtureId": "84064",
@@ -4458,12 +4758,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1381.0489502,
-      "eloAway": 1552.56982422
+      "eloHome": 1388.2446934676343,
+      "eloAway": 1506.4148760853461
     },
     {
       "fixtureId": "84065",
@@ -4473,12 +4775,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1394.82678223,
-      "eloAway": 1463.35742188
+      "eloHome": 1358.0765910769078,
+      "eloAway": 1442.411301405889
     },
     {
       "fixtureId": "84066",
@@ -4488,12 +4792,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1458.71105957
+      "eloHome": 1344.8814598709241,
+      "eloAway": 1476.7727457847732
     },
     {
       "fixtureId": "84067",
@@ -4503,12 +4809,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1599.56994629,
-      "eloAway": 1414.36071777
+      "eloHome": 1583.9441983176825,
+      "eloAway": 1433.2158538620138
     },
     {
       "fixtureId": "84068",
@@ -4518,12 +4826,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1532.94165039,
-      "eloAway": 1381.0489502
+      "eloHome": 1488.7227746148521,
+      "eloAway": 1388.2446934676343
     },
     {
       "fixtureId": "84069",
@@ -4533,12 +4843,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1552.56982422,
-      "eloAway": 1439.74865723
+      "eloHome": 1506.4148760853461,
+      "eloAway": 1517.2746094878987
     },
     {
       "fixtureId": "84070",
@@ -4548,12 +4860,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1527.87036133,
-      "eloAway": 1404.89758301
+      "eloHome": 1491.6667941522558,
+      "eloAway": 1425.151311561936
     },
     {
       "fixtureId": "84071",
@@ -4563,12 +4877,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1463.35742188,
-      "eloAway": 1342.63476562
+      "eloHome": 1442.411301405889,
+      "eloAway": 1344.8814598709241
     },
     {
       "fixtureId": "84072",
@@ -4578,12 +4894,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1458.71105957,
-      "eloAway": 1461.53930664
+      "eloHome": 1476.7727457847732,
+      "eloAway": 1573.043805119608
     },
     {
       "fixtureId": "84073",
@@ -4593,12 +4911,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1486.64123535,
-      "eloAway": 1462.63525391
+      "eloHome": 1482.3572160845792,
+      "eloAway": 1453.056741792862
     },
     {
       "fixtureId": "84074",
@@ -4608,12 +4928,14 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1435.78112793,
-      "eloAway": 1394.82678223
+      "eloHome": 1373.2610025346569,
+      "eloAway": 1358.0765910769078
     },
     {
       "fixtureId": "84075",
@@ -4623,18 +4945,21 @@
       "ratingSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
       "snapshotEffectiveAt": "2026-08-31",
       "snapshotProvenance": "contemporaneous",
-      "rule": "latest snapshot whose effectiveAt is strictly before the kickoff date",
-      "provenance": "contemporaneous",
-      "createdAt": "2026-08-31T01:59:27.408Z",
+      "rule": "anchor carried forward over the league results played before kickoff (Elo bridge)",
+      "provenance": "bridged",
+      "bridgeAnchor": "70469cbfef058681",
+      "bridgeMatchCount": 16,
+      "createdAt": "2026-12-23T11:36:38.272Z",
       "modelVersion": "track-c-part0-v1",
-      "eloHome": 1342.63476562,
-      "eloAway": 1456.03515625
+      "eloHome": 1356.376411453334,
+      "eloAway": 1462.9321787668466
     }
   ],
   "gaps": [],
   "counts": {
-    "contemporaneous": 302,
+    "contemporaneous": 140,
     "backfilled": 0,
-    "carried-forward": 4
+    "carried-forward": 4,
+    "bridged": 162
   }
 }

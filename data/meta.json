@@ -1,12 +1,31 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "dataUpdatedAt": "2026-12-23T00:28:52.805Z",
+  "dataUpdatedAt": "2026-12-23T11:36:38.272Z",
   "resultsUpdatedAt": "2026-12-20T20:40:55.295Z",
   "ratingsEffectiveAt": "2026-08-31",
+  "ratingsBridge": {
+    "anchorSnapshotId": "clubelo-2026-08-31-70469cbfef058681",
+    "anchorEffectiveAt": "2026-08-31",
+    "anchorContentHash": "70469cbfef058681",
+    "resultsFrom": "2026-08-07",
+    "leagues": {
+      "bl1": {
+        "matches": 126,
+        "lastKickoff": "2026-12-20T18:30:00Z"
+      },
+      "bl2": {
+        "matches": 144,
+        "lastKickoff": "2026-12-20T12:30:00Z"
+      }
+    }
+  },
   "dataHash": "9a4da986284aad08",
   "lastChanges": [
+    "bl1 pre-match dataset (+0, ~180)",
+    "bl2 pre-match dataset (+0, ~162)",
     "bl1 current outlook",
-    "bl2 current outlook"
+    "bl2 current outlook",
+    "relegation play-off"
   ]
 }
