@@ -59,7 +59,10 @@ export const isClean = (m) =>
 function sse(set, p, H) {
   const params = { ...p, H };
   let s = 0;
-  for (const m of set) s += (m.dHome - bridgeDelta(params, m, m.eloHome, m.eloAway)) ** 2;
+  for (const m of set) {
+    const r = m.dHome - bridgeDelta(params, m, m.eloHome, m.eloAway);
+    s += r * r; // not `** 2`: pow is not bit-stable across Node versions (eloBridge.mjs)
+  }
   return s;
 }
 
