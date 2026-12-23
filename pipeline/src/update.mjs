@@ -793,8 +793,10 @@ export async function runUpdate({
     if (bridge?.base.carried) {
       const fresh = Object.fromEntries(s.clubs.map((c) => [c.clubId, bridge.base.ratings[c.clubId]]));
       // A result of the old season corrected over the summer moves the start;
-      // the points computed on the former one then go.
-      if (carriedStart && s.clubs.some((c) => carriedStart.ratings[c.clubId] !== fresh[c.clubId])) existingTimeline = null;
+      // the points computed on the former one then go. Asked of EVERY existing
+      // curve, marked or not: one started on the archive must not have its start
+      // replaced under points that were computed on the archive.
+      if (s.clubs.some((c) => existingTimeline?.frozenRatings?.[c.clubId] !== fresh[c.clubId])) existingTimeline = null;
       carriedStart = { ratings: fresh, snapshotId: bridge.anchor.snapshotId, effectiveAt: bridge.base.asOf, bridgedFrom: bridge.config.resultsFrom };
     }
     const frozenMeta = carriedStart ?? findPreMatchSnapshot(index, firstKickoff);
