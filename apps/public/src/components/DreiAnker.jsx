@@ -79,15 +79,19 @@ export default function DreiAnker({ ctx, target }) {
       }
       method={
         <p className="caption" style={{ marginTop: "0.5rem" }}>
-          Beide Prozentwerte stammen aus derselben Kurve wie oben — {timeline?.label?.label
-            ?? "Prognose mit eingefrorener Saisonstart-Stärke"}. {source.live
+          {source.live
+            ? "Der Wert vom Saisonstart ist die Prognose vor dem 1. Spieltag, der nach der Hinrunde "
+              + "rechnet mit den Ratings nach diesem Spieltag. "
+            : `Beide Prozentwerte stammen aus derselben Kurve wie oben — ${timeline?.label?.label
+              ?? "Prognose mit eingefrorener Saisonstart-Stärke"}. `}
+          {source.live
             ? "Zwischen den beiden Ankern haben sich Ergebnisse und Ratings verändert; welcher "
               + "Anteil der Verschiebung auf welches entfällt, sagt die Gegenüberstellung nicht — "
               + "diese Zerlegung gibt die Rechnung nicht her."
             : "Die Ratings sind über die ganze Saison eingefroren; die Verschiebung zwischen den "
               + "Ankern stammt damit aus den Ergebnissen. Was aktuelle Ratings zusätzlich bewirkt "
               + "hätten, misst diese Kurve nicht."}
-          {isArchive ? ` ${retrospectiveLabel(params?.version)}` : ""}
+          {isArchive ? ` ${retrospectiveLabel(params?.procedureVersion)}` : ""}
         </p>
       }
     >

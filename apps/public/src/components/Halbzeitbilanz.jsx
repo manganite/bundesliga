@@ -233,7 +233,7 @@ function AnkerVergleich({ source, leagueConfig, nameOf, boundary }) {
       caption={source.note}
       method={
         <p className="caption" style={{ marginTop: "0.5rem" }}>
-          Zwei Punkte derselben Kurve: die Prognose vor dem 1. Spieltag und die nach dem{" "}
+          Zwei Punkte im Saisonverlauf: die Prognose vor dem 1. Spieltag und die nach dem{" "}
           {boundary}. Spieltag. Gezeigt sind die acht Klub-Ziel-Paare mit der größten Verschiebung.
           Die Gegenüberstellung ist beschreibend — sie sagt, dass sich etwas verändert hat.
           {source.live

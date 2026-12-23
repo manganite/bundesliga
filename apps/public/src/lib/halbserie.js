@@ -208,6 +208,22 @@ export const bridgedFrom = (timelineLive) =>
   timelineLive?.points?.find((p) => p.bridgedFrom)?.bridgedFrom ?? null;
 
 /**
+ * The live curve WITH its start (#100). The pipeline builds live points from
+ * matchday 1 on, because a point answers „after matchday M". What comes before
+ * — no result, pre-season ratings — is the frozen curve's point 0: up to there
+ * the two curves are the same calculation. Without it everything that asks for
+ * the state before matchday 1 silently finds nothing.
+ *
+ * Not taken from a degraded frozen curve: its ratings start later than the
+ * season, so its point 0 is no season start.
+ */
+export function withSeasonStart(timelineLive, timeline) {
+  if (!timelineLive?.points?.length || timelineLive.points.some((p) => p.matchday === 0)) return timelineLive;
+  const start = timeline?.label?.degraded ? null : timeline?.points?.find((p) => p.matchday === 0);
+  return start ? { ...timelineLive, points: [start, ...timelineLive.points] } : timelineLive;
+}
+
+/**
  * Which timeline an anchor comparison should read, and what may honestly be
  * said about the gap between two of its points.
  *
@@ -225,7 +241,7 @@ export function anchorSource(timeline, timelineLive) {
   if (timelineLive?.points?.length) {
     const from = bridgedFrom(timelineLive);
     return {
-      points: timelineLive.points,
+      points: withSeasonStart(timelineLive, timeline).points,
       live: true,
       note: from
         ? "Die Prognose verändert sich durch neue Ergebnisse und aktualisierte Ratings — diese hat die App "
