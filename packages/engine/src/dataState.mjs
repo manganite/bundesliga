@@ -172,6 +172,32 @@ export function ratingStatus(meta, now = new Date()) {
   if (Number.isNaN(day)) return null;
   const today = Date.parse(`${now.toISOString().slice(0, 10)}T00:00:00Z`);
   const ageDays = Math.round((today - day) / 86400000);
+
+  // THE ELO BRIDGE (epic #83, item 3.1). While it runs, the archive's date says
+  // little: the anchor's content is older than its date (#85), and the forecast
+  // does not rest on it alone but on the league results carried forward from
+  // it. So the line names what the forecast actually rests on, stays orange
+  // (it is an estimate, Brief 35 §7), and keeps the half about the results.
+  const bridge = meta?.ratingsBridge;
+  if (bridge?.resultsFrom) {
+    const last = Object.values(bridge.leagues ?? {})
+      .map((l) => (l?.lastKickoff ? String(l.lastKickoff).slice(0, 10) : null))
+      .filter(Boolean)
+      .sort()
+      .at(-1) ?? null;
+    return {
+      effectiveAt,
+      ageDays,
+      fresh: false,
+      bridged: true,
+      label: last ? `Ratings: fortgeschrieben bis ${formatDay(last)}` : "Ratings: fortgeschrieben",
+      warning: "clubelo liefert derzeit keine neuen Ratings. Die Prognose schreibt sie seit dem "
+        + `${formatDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort`
+        + (last ? ` (zuletzt ${formatDay(last)})` : "")
+        + " — mit einer geschätzten Rechenregel und ohne Pokal- und Europapokalspiele. "
+        + "Die Ergebnisse und die Tabelle sind aktuell.",
+    };
+  }
   const fresh = ageDays <= 1;
   return {
     effectiveAt,

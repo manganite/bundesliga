@@ -74,6 +74,14 @@ export function dateShort(iso) {
   return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" });
 }
 
+/** A calendar day („2026-08-07") as 07.08.2026. UTC, so the day never shifts. */
+export function dateDay(isoDay) {
+  if (!isoDay) return "–";
+  const d = new Date(`${String(isoDay).slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return "–";
+  return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" });
+}
+
 export function weekdayDate(iso) {
   if (!iso) return "–";
   const d = new Date(iso);
