@@ -113,3 +113,13 @@ test("the Card component renders a method disclosure only when method is passed"
   const ui = srcOf("apps/public/src/components/ui.jsx");
   assert.match(ui, /method \? <Disclosure>\{method\}<\/Disclosure> : null/);
 });
+
+test("the zone card says it is no predicted table, BEFORE the first zone (#53)", () => {
+  // A reader took „41 % under Platz 1–4, fourth row" for „41 % to finish fourth".
+  for (const league of ["bl1", "bl2"]) {
+    const html = renderToStaticMarkup(React.createElement(Uebersicht, { ctx: uebersichtCtx(league) }));
+    const said = html.indexOf("Die Chance, irgendwo in dieser Zone zu landen. Ein Klub kann in mehreren Zonen stehen.");
+    assert.ok(said > html.indexOf("Platzierungszonen"), league);
+    assert.ok(said < html.indexOf('class="zone-block"'), league);
+  }
+});

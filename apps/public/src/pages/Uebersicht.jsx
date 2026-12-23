@@ -184,6 +184,9 @@ export default function Uebersicht({ ctx }) {
 
         <Card
           title="Platzierungszonen"
+          // Four clubs under „Platz 1–4" followed by „Platz 5–6" reads like a
+          // predicted table, and a club in both lists like a mistake (#53).
+          subtitle="Die Chance, irgendwo in dieser Zone zu landen. Ein Klub kann in mehreren Zonen stehen."
           when={zoneCards.some((t) => ranked(t.id).some((e) => e.value > 0))}
           caption="Platzierungswahrscheinlichkeiten, keine Qualifikationen: wer tatsächlich europäisch spielt, hängt auch von Pokalsiegern ab — Daten, die diese App nicht hat."
         >
