@@ -39,11 +39,50 @@ Nach jeder Änderung an den Zufallsströmen prüfen, ob der Unterschied nur Stre
 node pipeline/src/compareArtefacts.mjs <alteSeasonsDir> <neueSeasonsDir>
 ```
 
+## Arbeitsweise: Issues und Epics (seit 2026-12-23)
+
+Offene Arbeit, Ideen, Fragen und Befunde leben als **GitHub-Issues**; Gründe und
+Verlauf einer Entscheidung stehen im Issue oder im PR, nicht in einem eigenen
+Dokument. Das Vorbild ist `manganite/symcrys_rust`.
+
+- **Größere Arbeit folgt einem Plan: einem Epic-Issue** (Label `epic`) mit Phasen,
+  je Phase Punkte mit Abnahmekriterien. Das Epic tritt an die Stelle eines neuen
+  Briefs. Die Briefe 1–35 unten bleiben als eingefrorenes Protokoll stehen; die
+  Kette endet bei 35. Wo ein Epic einem Brief widerspricht, gilt das Epic, und es
+  sagt den Widerspruch ausdrücklich.
+- **Ein PR, ein Punkt.** Der PR nennt seinen Punkt des Epics (oder sein Issue) und
+  dessen Kriterien und weitet den Umfang nicht. Eine Detailfrage, die Plan und
+  Regeln beantworten, wird darin entschieden; eine, die sie nicht beantworten, wird
+  ein eigenes Issue mit Verweis aufs Epic und wird **nicht nebenbei gelöst**.
+  Arbeit außerhalb eines Plans ist ein PR zu einem Issue (`Closes #n`).
+- **Eine Frage, die den Plan, eine Regel oder die Spezifikation ändern würde, hält
+  den Punkt an.** Sie geht mit Optionen und Empfehlung an den Maintainer; Punkte,
+  die nicht davon abhängen, laufen weiter. Die Antwort steht danach im Epic, und
+  als Regel in dieser Datei, wo sie eine wird. Die Diskussion bleibt im Issue.
+- **Ein Issue sagt im Titel, was ist oder was fehlt** — keine Kategorie, kein
+  „Idee:". Der Text: der Befund mit Beleg, der Bezug (Brief, Regel, Verifikation),
+  ein Vorschlag, was mit dem Maintainer zu klären ist, und wo es gefunden wurde.
+- **Zurückgestellt heißt: ein offenes Issue mit seiner Auslösebedingung**, nicht
+  ein Satz in einem Dokument, den niemand wieder liest.
+- **`betrieb`-Issues sind etwas anderes:** die Zustandsmerker der Workflows. Sie
+  werden vom Melder geöffnet und geschlossen, nie von Hand.
+
+| Was | Wo |
+|---|---|
+| Spezifikation bis einschließlich Brief 35 | `docs/briefs/` (eingefroren) |
+| Plan einer größeren Arbeit, ihre Phasen und Entscheidungen | ihr Epic-Issue |
+| Offene Arbeit, Ideen, Fragen, Zurückgestelltes | Issues |
+| Gründe und Verlauf von Entscheidungen | Issues und PRs |
+| Verifizierte Befunde mit Quelle und Datum | `docs/verification/` |
+| Regeln und Fallen, die bleiben; der Projektzustand | diese Datei |
+| Der Zustand eines Workflows | sein `betrieb`-Issue |
+
 ## Der Brief ist die Spezifikation — aber verifizierte Primärquellen schlagen ihn
 
-Die Vorgaben liegen in [docs/briefs/](docs/briefs/), mit einem Index, der die
-Reihenfolge erklärt — aus den Dateinamen ist sie nicht ablesbar. **Die jeweils
-spätere schlägt die frühere:**
+Die Vorgaben bis 2026-12-23 liegen in [docs/briefs/](docs/briefs/), mit einem
+Index, der die Reihenfolge erklärt — aus den Dateinamen ist sie nicht ablesbar.
+Seitdem kommen Pläne als Epic-Issues (oben). **Die jeweils spätere schlägt die
+frühere:**
 
 1. `BUNDESLIGA_APPS_BRIEF_V5.6_FINAL.md` — die Grundvorgabe.
 2. `V5.7_ERRATUM_AND_V1_FIXES.md` — korrigiert §6 gegen die Spielordnung, ordnet die
@@ -679,8 +718,9 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     README + Top-Level-`docs/` (nicht in den Briefen/Reviews/CLAUDE.md, die das
     falsche Muster als Protokoll zitieren) und testet sich selbst gegen einen
     konstruierten Verstoß. **Projektzustand lebt nur hier** in „Aktueller
-    Zustand"; `DEVELOPMENT.md` verweist, hält keine eigene Statusliste. Neuer
-    Brief = Ketteneintrag **und** `docs/briefs/README.md`-Zeile im selben Commit.
+    Zustand"; `DEVELOPMENT.md` verweist, hält keine eigene Statusliste. Bis
+    Brief 35 galt: neuer Brief = Ketteneintrag **und** `docs/briefs/README.md`-Zeile
+    im selben Commit. Seitdem kommen Pläne als Epic-Issues.
 - **V1.2 steht.** Modellgüte-Seite, Live-Rating-Timeline mit der Frozen/Live-
   Gegenüberstellung, und „Wichtigstes kommendes Spiel" auf Übersicht und Spieltage.
   Vier Stellen, an denen das leicht kaputtgeht:
