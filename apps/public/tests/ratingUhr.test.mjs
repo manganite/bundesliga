@@ -181,8 +181,27 @@ test("Methodik step 1 explains the bridge while it runs — an estimate, league 
     /Es ist nicht clubelos veröffentlichte Formel\./,
     /nach zehn Spieltagen im Mittel 5 Elo-Punkte neben clubelos Wert, ohne Fortschreibung 30/,
     /Pokal- und Europapokalspiele fehlen/,
-    /Sobald clubelo wieder Ratings auf dem Stand der Ergebnisse liefert, gelten wieder diese\./,
+    /Sollte clubelo wieder Ratings auf dem Stand der Ergebnisse liefern, gelten wieder diese\./,
   ]) assert.match(text, phrase);
+});
+
+test("from its second season on, both places say that the bridge crossed the summer (epic #108, 3.1)", () => {
+  const carried = { through: 2026, newcomers: ["Duisburg", "Rostock"], startValue: 1429.9 };
+  const now = new Date("2027-07-21T10:00:00Z");
+  // Before the first match: no booked result yet, the date is that of an earlier season.
+  const leagues = { bl1: { matches: 0, lastKickoff: null }, bl2: { matches: 0, lastKickoff: null } };
+  const first = ratingStatus({ ratingsEffectiveAt: "2026-08-31", ratingsBridge: BRIDGE }, now).warning;
+  const later = ratingStatus({ ratingsEffectiveAt: "2026-08-31", ratingsBridge: { ...BRIDGE, leagues, carried } }, now).warning;
+  assert.match(later, /seit dem 07\.08\.2026 selbst aus den Ligaergebnissen fort, über den Saisonwechsel hinweg — mit/);
+  const text = renderMethodik({ ratingsBridge: { ...BRIDGE, ...leagues.bl1, leagues: undefined, carried } });
+  assert.match(text, /selbst aus den Ligaergebnissen fort\s*, über den Saisonwechsel hinweg\s*\./);
+  assert.match(text, /13 bis 15 Elo-Punkte in der Bundesliga und 8 bis 11 in der 2\. Bundesliga\. Schlechter wurden die Vorhersagen dadurch nicht messbar\./);
+  assert.match(text, /Duisburg, Rostock starten mit dem Mittelwert der Klubs, deren Plätze sie einnehmen \(1430\)/);
+  const nobody = renderMethodik({ ratingsBridge: { ...BRIDGE, ...leagues.bl1, leagues: undefined, carried: { through: 2026, newcomers: [], startValue: null } } });
+  assert.doesNotMatch(nobody, /Aufsteiger aus der 3\. Liga|undefined|NaN/);
+  // In the anchor's own season nothing of this.
+  const plain = renderMethodik({ ratingsBridge: { ...BRIDGE, ...BRIDGE.leagues.bl1, leagues: undefined } });
+  for (const t of [first, plain]) assert.doesNotMatch(t, /Saisonwechsel/);
 });
 
 test("Methodik step 1 says nothing about a bridge that does not run, nor in an archive season", () => {

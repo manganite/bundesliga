@@ -474,7 +474,8 @@ function LiveVsEingefroren({ scored, frozen, timeline, completeness }) {
       title="Trefferquote live vs eingefroren"
       caption={
         "Dieselben Spiele, einmal mit dem Rating vor dem jeweiligen Spiel und einmal mit der "
-        + `eingefrorenen Saisonstart-Stärke${timeline?.frozenEffectiveAt ? ` vom ${timeline.frozenEffectiveAt}` : ""}.`
+        + `eingefrorenen Saisonstart-Stärke${timeline?.frozenEffectiveAt ? ` vom ${timeline.frozenEffectiveAt}` : ""}`
+        + `${timeline?.frozenBridgedFrom ? ", von der App aus den Ligaergebnissen fortgeschrieben" : ""}.`
         // #86: comparing a rating with itself is no evidence about ratings.
         + (completeness
           ? ` Bei ${completeness.incomplete.n} von ${scored.length} Spielen war das Rating vor dem Spiel selbst noch `

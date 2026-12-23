@@ -181,7 +181,7 @@ export function SeasonSwitch({ seasons, season, newestSeason, onSeason }) {
           ))}
         </select>
       </label>
-      {isArchive ? <span className="archive-badge" title="Abgeschlossene Saison — Retrospektive">Archiv</span> : null}
+      {isArchive ? <span className="archive-badge" title="Abgeschlossene Saison">Archiv</span> : null}
     </span>
   );
 }
@@ -219,7 +219,8 @@ export function Ready({ route, seasonId, league, data, isArchive = false, availa
   const { meta, config, season, outlook, timeline, timelineLive, prematch, params, playoff, relegation, eloBridge } = data;
   // Which rating content lacked which league results (epic #83, D3) — only for
   // the season the configuration was written for, in archive view too: it is a
-  // fact about how that season's forecasts were made.
+  // fact about how that season's forecasts were made. The configuration is not
+  // rewritten when the season changes; archivSeiten.test.mjs holds it to that.
   const staleContent = eloBridge && Number(eloBridge.season) === Number(seasonId)
     ? { anchorContentHash: eloBridge.anchorContentHash, resultsFrom: eloBridge.resultsFrom }
     : null;
