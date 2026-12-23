@@ -127,6 +127,20 @@ export function bridgeLeague({ league, clubs, fixtures, anchorRatings, resultsFr
 
 export const RETURN_DISTANCE = Object.freeze({ bl1: 12, bl2: 7 });
 
+// From its second season on the bridge no longer starts ON clubelo's values, and
+// even a complete state lies further away: with the limits above only 79 % of
+// them would pass in the second year, 60 % in the third. Measured again
+// (eloBridgeFit.returnBacktestLater, elo-bruecke.md §10): from matchday 8 on
+// every complete state lies below these; of the states lacking five matchdays
+// at most 1.5 % do, and one from the previous season never does.
+export const RETURN_DISTANCE_LATER = Object.freeze({ bl1: 14, bl2: 11 });
+
+/** @param {number} bridgeYear  1 = the season the anchor belongs to */
+export function returnLimits(bridgeYear) {
+  if (!Number.isInteger(bridgeYear) || bridgeYear < 1) throw new EloBridgeError(`bridgeYear must be a positive integer, got ${bridgeYear}`);
+  return bridgeYear === 1 ? RETURN_DISTANCE : RETURN_DISTANCE_LATER;
+}
+
 /** Mean absolute deviation of (a − b) from its own mean, over the clubs of b. */
 export function snapshotDistance(a, b) {
   const diffs = Object.keys(b).map((c) => a[c] - b[c]);
@@ -142,8 +156,10 @@ export function snapshotDistance(a, b) {
  *
  * @param {object} snapshot  { effectiveAt, ratings }, covering every club
  * @param {Record<string, {clubs: Array, fixtures: Array}>} seasons  per league
+ * @param {number} [bridgeYear]  which season of the bridge this is
  */
-export function caughtUp({ snapshot, seasons, anchorRatings, resultsFrom }) {
+export function caughtUp({ snapshot, seasons, anchorRatings, resultsFrom, bridgeYear = 1 }) {
+  const limits = returnLimits(bridgeYear);
   const eve = new Date(Date.parse(`${snapshot.effectiveAt}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
   const leagues = Object.entries(seasons);
   if (leagues.some(([, s]) => s.fixtures.some((fx) => isPlayed(fx) && dayOf(fx) === eve))) return null;
@@ -151,7 +167,7 @@ export function caughtUp({ snapshot, seasons, anchorRatings, resultsFrom }) {
     const { ratings } = bridgeLeague({
       league, clubs, fixtures, anchorRatings, resultsFrom, resultsBefore: snapshot.effectiveAt,
     });
-    return snapshotDistance(snapshot.ratings, ratings) < RETURN_DISTANCE[league];
+    return snapshotDistance(snapshot.ratings, ratings) < limits[league];
   });
 }
 
@@ -166,12 +182,12 @@ export function caughtUp({ snapshot, seasons, anchorRatings, resultsFrom }) {
  *
  * @param {Array} snapshots  complete archived snapshots, any order
  */
-export function clubeloReturn({ snapshots, anchor, seasons, resultsFrom }) {
+export function clubeloReturn({ snapshots, anchor, seasons, resultsFrom, bridgeYear = 1 }) {
   const later = snapshots
     .filter((s) => s.effectiveAt > anchor.effectiveAt && s.contentHash !== anchor.contentHash
       && String(s.observedAt).slice(0, 10) === s.effectiveAt)
     .sort((a, b) => (a.effectiveAt < b.effectiveAt ? -1 : a.effectiveAt > b.effectiveAt ? 1 : a.snapshotId < b.snapshotId ? -1 : 1));
   const returned = later.find((snapshot) =>
-    caughtUp({ snapshot, seasons, anchorRatings: anchor.ratings, resultsFrom }) === true) ?? null;
+    caughtUp({ snapshot, seasons, anchorRatings: anchor.ratings, resultsFrom, bridgeYear }) === true) ?? null;
   return { returned, newer: later.at(-1) ?? null };
 }

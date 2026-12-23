@@ -735,8 +735,9 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
 - **Der Wechsel in die Saison 2027/28 ohne clubelo ist geplant: Epic #108.**
   Entschieden ist, dass die Brücke über die Saisongrenze läuft und Aufsteiger aus
   der 3. Liga mit dem Mittel der Absteiger starten (Messung:
-  `saisonstart-ohne-clubelo.md`). **Gebaut ist es nicht; bis dahin scheitert die
-  Saisongrenze weiter laut.** Feste Fristen: Saisonkonfiguration 2027 vor dem
+  `saisonstart-ohne-clubelo.md`). Der Kern steht (`seasonCarry.mjs`, eigene
+  Rückkehr-Schwellen ab dem zweiten Jahr); **verdrahtet ist er nicht, bis dahin
+  scheitert die Saisongrenze weiter laut.** Feste Fristen: Saisonkonfiguration 2027 vor dem
   Umschalten von OpenLigaDB (sonst alle 15 Minuten ein roter Lauf), der Schalter
   vor dem 2027-06-30, der Refit vor dem 2027-07-15 (#107).
 - **Die Live-Kurve im Artefakt beginnt bei Spieltag 1, nicht bei 0** (#100). Wer
