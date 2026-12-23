@@ -260,8 +260,8 @@ Ergebnisse bis 2026-12-20, Code von 2.6.0):
 
 **Wenn clubelo wieder liefert:**
 
-1. Der erste Snapshot mit neuem Inhalt schaltet die Brücke von selbst ab
-   (Grenze 18).
+1. Der erste **vollständige** Tagesstand schaltet die Brücke von selbst ab
+   (§9, Grenze 25). Neuer, aber unvollständiger Inhalt tut es nicht.
 2. Dann wird hier festgehalten, wie weit die Brücke an diesem Tag von clubelo
    entfernt lag, je Klub und als Fehler der Elo-Differenz. Das ist die einzige
    Messung unter echten Bedingungen. Sie zeigt auch, ob clubelo nach dem
@@ -269,3 +269,42 @@ Ergebnisse bis 2026-12-20, Code von 2.6.0):
 3. Danach kommt der Schalter aus `data.yml`.
 
 Bleibt clubelo bis zum Saisonende weg, regelt #77 den Übergang in 2027/28.
+
+## 9 · Woran man eine vollständige Rückkehr erkennt (2026-12-23, #97)
+
+Bis 2.6.0 endete die Brücke, sobald clubelo irgendeinen neuen Inhalt lieferte.
+Ein einziger bewegter Wert hätte die Prognose auf Ratings zurückfallen lassen,
+denen fast die ganze Saison fehlt.
+
+Aus dem Archiv lässt sich die Vollständigkeit nicht beweisen. Kommt clubelo mit
+dem Stand vom Herbst zurück, haben sich alle Klubs bewegt, und nichts verrät,
+dass die Spiele danach fehlen. Der Maßstab ist deshalb die **Brücke selbst**:
+Sie sagt, wo clubelo stehen müsste. Verglichen wird die mittlere Abweichung von
+(Snapshot − Brücke) vom Ligamittel, denn nur Abstände gehen in die Prognose ein.
+
+Gemessen über 2012–2025, Parameter jeweils ohne die getestete Saison, ab
+Spieltag 8 (`eloBridgeStudy.mjs` gibt die volle Tabelle aus):
+
+| Stand | BL1: min–max | unter 12 | BL2: min–max | unter 7 |
+|---|---|---|---|---|
+| vollständig | 2,7–11,7 | 100 % | 0,8–6,7 | 100 % |
+| ohne die letzten 2 Spieltage | 5,8–18,8 | 53 % | 5,5–16,0 | 3,8 % |
+| ohne die letzten 3 | 6,7–20,9 | 29 % | 6,0–20,5 | 0,8 % |
+| ohne die letzten 5 | 9,0–25,1 | 5,2 % | 7,7–24,0 | 0 % |
+| weitergemacht ohne nachzuholen | 10,3–50,3 | 0,5 % | 10,8–49,0 | 0 % |
+
+Beide Ligen müssen bestehen. Die Entscheidung trägt die BL2, weil dort kaum
+Pokal- und Europaspiele stören. Fehlt nur der letzte Spieltag, erkennt die
+Regel das oft nicht; das schadet wenig, denn dann liegt der Snapshot etwa so
+weit daneben wie die Brücke.
+
+**Grenzen der Messung:**
+
+- Die rund 360 Werte je Zeile stammen aus 14 Saisons und sind innerhalb einer
+  Saison nicht unabhängig.
+- Vor Spieltag 8 wurde nicht gemessen; dort sind die Rückstände zu klein, um
+  sie zu unterscheiden.
+- Rechnet clubelo nach dem Relaunch nach einer anderen Regel, kann auch ein
+  vollständiger Stand durchfallen. Die Brücke bleibt dann an, und das Log des
+  Ergebnislaufs sagt „publishes again … still behind“, während `ratings.yml`
+  grün ist. Dann entscheidet der Maintainer von Hand.

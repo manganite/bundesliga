@@ -674,8 +674,9 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     Karenz. Zwei Verbraucher: `meta.ratingsUnbooked` macht die Statuszeile
     orange, und der Ratings-Lauf wird **rot und archiviert nichts**, wenn sich
     gar kein Wert bewegt hat. Bewusst keine Tagesschwelle: in Länderspiel- und
-    Winterpausen bewegt sich 11–18 Tage nichts, ohne dass etwas fehlt. Offen:
-    schon ein einziger bewegter Wert schaltet die Brücke ab (#97).
+    Winterpausen bewegt sich 11–18 Tage nichts, ohne dass etwas fehlt. Für
+    „ist clubelo zurück?“ taugt die Zählung **nicht**: sie ist eine
+    Untergrenze (siehe die Brücke unten).
   - **252 von 270 gespielten Partien** der Saison (BL1 117/126, BL2 135/144)
     rechneten auf einem Rating, dem frühere Ligaspiele fehlten, bis zu 15 je
     Klub; vollständig waren nur die Auftaktspiele. Modellgüte nennt das seit
@@ -689,13 +690,22 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   `--elo-bridge-until 2027-06-30`; die Prognose rechnet auf Ratings, die vom
   archivierten Anker über die Ligaergebnisse fortgeschrieben sind
   (`pipeline/src/eloBridge*.mjs`, Messung in `docs/verification/elo-bruecke.md`).
-  Sechs Stellen, an denen es leicht wieder kaputtgeht:
+  Sieben Stellen, an denen es leicht wieder kaputtgeht:
   - **Der Anker heißt über seinen Inhalt, nicht über sein Datum** (D5, #85).
     `data/elo-bridge.json` nennt den Inhalts-Hash und „Ergebnisse ab“; ein Test
     rechnet den Beleg gegen das Archiv nach und testet sich gegen einen
     konstruierten Verstoß. Wer „ab dem Ankerdatum“ verbucht, verliert hier 36
-    Spiele. Gleicher Inhalt unter neuem Datum hält die Brücke an; neuer Inhalt
-    schaltet sie ab, und der veröffentlichte Snapshot gilt.
+    Spiele. Sie sucht ihren Anker über diesen Hash, was auch immer danach
+    archiviert wird.
+  - **Neuer Inhalt beendet sie nicht, erst ein vollständiger Stand** (#97).
+    Maßstab ist die Brücke selbst: `caughtUp` vergleicht den Tagesstand mit
+    ihr, je Liga (Schwellen 12 und 7 Elo, gemessen an 14 Saisons,
+    `elo-bruecke.md` §9; ein Test rechnet sie nach). „Hat sich seit August
+    bewegt“ beweist nichts über Dezember. Der erste vollständige Tagesstand
+    beendet sie **endgültig**, sonst spränge die Prognose zwischen zwei
+    Grundlagen; nachgeholte Tage zählen nicht, und am Tag nach einem Ligaspiel
+    wird nicht gefragt. Rechnet clubelo nach der Rückkehr anders, bleibt sie an
+    — dann entscheidet der Maintainer und nimmt den Schalter heraus.
   - **Brückenwerte kommen nie ins Archiv**, und das Richtungs-Gate prüft weiter
     clubelos Werte, nicht die fortgeschriebenen. Der Wächter zählt Dateien.
   - **Eine Implementierung für Studie und Pipeline.** `eloBridgeStudy.mjs` bucht
@@ -847,7 +857,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Toggle, und `<details>` rendert ihn im DOM, sodass die Anker greifen. Neue
   Karten befolgen die Regel von Geburt an.
 - **Ein Versions-Bump ist Tag + Release im selben Arbeitsgang.** `apps/public/
-  package.json` wird je Release-Brief gebumpt (aktuell **2.6.0**, Release über
+  package.json` wird je Release-Brief gebumpt (aktuell **2.6.1**, Release über
   V2b.1 + die Nachfixe 20–22 + den Chart-Ausbau; 2.3.1 = Achsentitel-Fix +
   Verlauf-Auswahl invertiert; 2.3.2 = Codex-Review-Fixes; 2.3.3 =
   Pre-Match-Defektfix, Brief 29; 2.3.4 = Nachholspiel-Freeze + Lockfile-Wächter,
@@ -855,7 +865,8 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Brief 32; 2.4.0 = Halbserien-Paket, Brief 33 — Minor, weil es Funktion
   hinzufügt und das Artefaktschema erweitert; 2.5.0 = Entkopplung von Ergebnissen
   und Ratings, Brief 34; 2.5.1 = Modellgüte trennt Spiele, deren Rating frühere
-  Ligaspiele fehlten, Epic #83 Punkt 3.3; 2.6.0 = Elo-Brücke im Betrieb, Epic #83), dann ein Git-Tag
+  Ligaspiele fehlten, Epic #83 Punkt 3.3; 2.6.0 = Elo-Brücke im Betrieb, Epic #83;
+  2.6.1 = die Brücke endet erst mit einem vollständigen clubelo-Stand, #97), dann ein Git-Tag
   `v<version>` und ein GitHub-Release mit 2–6 Zeilen deutschen Notes aus dem
   zugehörigen Brief bzw. Fix.
   **Jede deployte, nutzersichtbare Änderung erhöht mindestens die Patch-Version
@@ -903,7 +914,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   (`FixturePrediction`, `WichtigstesSpiel`) tragen die Farbregel an einer Stelle.
 - **Der Footer ist dreizeilig; die Parameter-Provenienz sitzt auf Methodik
   Schritt 4**, nicht im Footer (dort war sie Rauschen). Version aus `package.json`
-  (gepflegt je Release-Brief, aktuell 2.6.0) plus Build-Stempel via Vite-`define`.
+  (gepflegt je Release-Brief, aktuell 2.6.1) plus Build-Stempel via Vite-`define`.
 - **„Wahrscheinlichstes Ergebnis" heißt: innerhalb der wahrscheinlichsten Tendenz.**
   Das globale Modalergebnis ist fast immer ein Remis (Remis bündeln ihre Masse auf
   wenige Ergebnisse, Siege verteilen sie), was neben „Heimsieg 57 %" wie ein

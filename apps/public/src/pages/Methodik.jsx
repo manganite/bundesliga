@@ -56,7 +56,7 @@ export const BRIDGE_METHOD_TEXT =
   + "nicht clubelos veröffentlichte Formel. Im Rückblick auf 2012–2025 lag der Abstand zweier Klubs "
   + "damit nach zehn Spieltagen im Mittel 5 Elo-Punkte neben clubelos Wert, ohne Fortschreibung 30. "
   + "Pokal- und Europapokalspiele fehlen: Für ihre Gegner liegen keine Ratings vor. Sobald clubelo "
-  + "wieder neue Ratings liefert, gelten wieder diese.";
+  + "wieder Ratings auf dem Stand der Ergebnisse liefert, gelten wieder diese.";
 
 function StepStaerke({ ctx }) {
   // Only while the bridge runs, and never in an archive season.
@@ -80,7 +80,10 @@ function StepStaerke({ ctx }) {
       </p>
       {bridge ? (
         <p className="caption">
-          Zurzeit liefert clubelo keine neuen Ratings. Die Prognose schreibt sie deshalb seit dem{" "}
+          {bridge.newerSnapshotAt
+            ? "clubelo liefert wieder Ratings, sie sind aber noch nicht auf dem Stand der Ergebnisse."
+            : "Zurzeit liefert clubelo keine neuen Ratings."}{" "}
+          Die Prognose schreibt sie deshalb seit dem{" "}
           {dateDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort.
         </p>
       ) : null}
