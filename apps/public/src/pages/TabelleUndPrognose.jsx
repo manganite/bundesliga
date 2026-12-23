@@ -8,7 +8,7 @@ import { currentTable, orderWithinSharedRanks, scheduleStrength, pendingDuels, p
 import Relegation from "../components/Relegation.jsx";
 import { percent, integer, signedInt, rating } from "../lib/format.js";
 import { remainingFixtures } from "../lib/data.js";
-import { HALVES, halfBoundary, halfSeasonTable } from "../lib/halbserie.js";
+import { HALVES, halfBoundary, halfSeasonTable, bridgedFrom } from "../lib/halbserie.js";
 import { effectiveParams } from "../../../../packages/engine/src/model.mjs";
 
 const HEAT_STEPS = ["--heat-0", "--heat-1", "--heat-2", "--heat-3", "--heat-4", "--heat-5"];
@@ -217,7 +217,7 @@ export default function TabelleUndPrognose({ ctx }) {
 
         <Relegation playoff={playoff} league={league} nameOf={nameOf} />
 
-        <DirekteDuelle pending={pending} played={played} leagueConfig={leagueConfig} nameOf={nameOf} isArchive={ctx.isArchive} />
+        <DirekteDuelle pending={pending} played={played} leagueConfig={leagueConfig} nameOf={nameOf} isArchive={ctx.isArchive} bridged={Boolean(bridgedFrom(ctx.timelineLive))} />
 
         <Card
           title="Restprogramm-Schwere"

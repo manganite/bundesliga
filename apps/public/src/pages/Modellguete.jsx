@@ -86,6 +86,7 @@ export default function Modellguete({ ctx }) {
           scored={scored}
           frozen={scoredMatchesFrozen(season, timeline, params, league)}
           timeline={timeline}
+          completeness={completeness}
         />
         <RatingAktualitaet entries={ratingAgeEntries(season, prematch)} />
         <LeistungVsErwartung ctx={ctx} scored={scored} />
@@ -460,7 +461,7 @@ function GuetereiheChart({ title, ariaLabel, caption, series, yMax, yFmt, yTicks
 //  Trefferquote live vs eingefroren
 // ---------------------------------------------------------------------------
 
-function LiveVsEingefroren({ scored, frozen, timeline }) {
+function LiveVsEingefroren({ scored, frozen, timeline, completeness }) {
   if (!frozen.length) return null;
   const live = accuracy(scored);
   const froz = accuracy(frozen);
@@ -472,10 +473,20 @@ function LiveVsEingefroren({ scored, frozen, timeline }) {
       title="Trefferquote live vs eingefroren"
       caption={
         "Dieselben Spiele, einmal mit dem Rating vor dem jeweiligen Spiel und einmal mit der "
-        + `eingefrorenen Saisonstart-Stärke${timeline?.frozenEffectiveAt ? ` vom ${timeline.frozenEffectiveAt}` : ""}. `
-        + "Das ist eine beschreibende Gegenüberstellung, keine Zerlegung: der Unterschied ist nicht "
-        + "der „Effekt der Ratingaktualisierung“, weil sich zwischen beiden Rechnungen mehr "
-        + "unterscheidet als nur das Rating. Höher ist besser bei der Treffsicherheit, niedriger beim Log-Loss."
+        + `eingefrorenen Saisonstart-Stärke${timeline?.frozenEffectiveAt ? ` vom ${timeline.frozenEffectiveAt}` : ""}.`
+        // #86: comparing a rating with itself is no evidence about ratings.
+        + (completeness
+          ? ` Bei ${completeness.incomplete.n} von ${scored.length} Spielen war das Rating vor dem Spiel selbst noch `
+            + "auf dem Stand des Saisonstarts, weil clubelo nichts verbucht hat — dort vergleicht die Tabelle "
+            + "fast dasselbe mit sich selbst."
+          : "")
+      }
+      method={
+        <p className="caption" style={{ marginTop: "0.5rem" }}>
+          Das ist eine beschreibende Gegenüberstellung, keine Zerlegung: der Unterschied ist nicht der
+          „Effekt der Ratingaktualisierung“, weil sich zwischen beiden Rechnungen mehr unterscheidet als
+          nur das Rating. Höher ist besser bei der Treffsicherheit, niedriger beim Log-Loss.
+        </p>
       }
     >
       <div className="table-scroll">

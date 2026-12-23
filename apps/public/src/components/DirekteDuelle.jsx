@@ -1,7 +1,7 @@
 import { Card } from "./ui.jsx";
 import Tabs from "./Tabs.jsx";
 import { targetList } from "../lib/season.js";
-import { DUEL_ARCHIVE_CAPTION, DUEL_PLAYED_NOTE } from "../lib/archive.js";
+import { DUEL_ARCHIVE_CAPTION, DUEL_PLAYED_NOTE, DUEL_PLAYED_BRIDGED_NOTE } from "../lib/archive.js";
 import { percent } from "../lib/format.js";
 
 // ============================================================================
@@ -64,7 +64,7 @@ const byTargetMap = (list) => {
   return m;
 };
 
-export default function DirekteDuelle({ pending = [], played = [], leagueConfig, nameOf, isArchive = false }) {
+export default function DirekteDuelle({ pending = [], played = [], leagueConfig, nameOf, isArchive = false, bridged = false }) {
   if (!pending.length && !played.length) return null; // §7: nothing to say → hide.
 
   const pendingBy = byTargetMap(pending);
@@ -112,7 +112,7 @@ export default function DirekteDuelle({ pending = [], played = [], leagueConfig,
     ? DUEL_ARCHIVE_CAPTION
     : [
       hasPending ? "Verbleibende Spiele, in denen beide Klubs mindestens 10 % Chance auf dasselbe Ziel haben." : null,
-      hasPlayed ? DUEL_PLAYED_NOTE : null,
+      hasPlayed ? (bridged ? DUEL_PLAYED_BRIDGED_NOTE : DUEL_PLAYED_NOTE) : null,
     ].filter(Boolean).join(" ");
 
   return (

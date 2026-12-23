@@ -123,3 +123,9 @@ test("playedDuels needs BOTH goals — a partial result is never joined", () => 
   assert.equal(out[0].fixtureId, "f1");
   assert.deepEqual(out[0].result, { gh: 2, ga: 1 });
 });
+
+test("captions: on a carried-forward curve the percentages are not called „die von damals“ (#86)", () => {
+  const text = strip(render({ pending: [], played: [play("g", 2, 0.4, 1, 0)], bridged: true }));
+  assert.match(text, /die Prozente sind dafür nachgerechnet, mit Ratings, die die App aus den Ligaergebnissen fortgeschrieben hat/);
+  assert.doesNotMatch(text, /die Prozente sind die von damals/);
+});

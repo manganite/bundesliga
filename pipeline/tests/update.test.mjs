@@ -1286,3 +1286,24 @@ test("clubelo publishing again ends the bridge only once it has caught up with t
   assert.equal(after.ratingsEffectiveAt, "2026-09-18");
   assert.equal(after.ratingsBridge, undefined);
 });
+
+test("bridge ON: the live curve is carried forward per matchday, and survives clubelo's return (#86)", async () => {
+  const { dataDir, anchor } = await seededForBridge();
+  const liveOf = async () => JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), "bl1", "timeline-live.json"), "utf8")).points;
+  const before = await liveOf();
+  assert.deepEqual(before.map((p) => p.matchday), [1, 2, 3]);
+  assert.ok(before.every((p) => p.bridgedFrom === undefined));
+
+  await writeBridgeConfig(dataDir, anchor);
+  await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  const bridged = await liveOf();
+  assert.ok(bridged.every((p) => p.bridgedFrom === "2026-08-14" && p.snapshotId === anchor.snapshotId));
+
+  const read = async (l) => JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), l, "outlook.json"), "utf8")).ratings;
+  const { appendSnapshot } = await import("../src/snapshots.mjs");
+  await appendSnapshot(resolveArchiveBase(dataDir, {}), {
+    source: "clubelo", observedAt: "2026-09-18T06:23:00.000Z", effectiveAt: "2026-09-18", ratings: { ...await read("bl1"), ...await read("bl2") },
+  });
+  await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  assert.deepEqual(await liveOf(), bridged, "the past is not recomputed when clubelo returns");
+});

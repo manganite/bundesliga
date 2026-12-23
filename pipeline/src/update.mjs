@@ -349,6 +349,9 @@ export async function runUpdate({
   // an old content under a new date (#85) nor a new one that is still behind
   // the results (#97) may switch it off.
   let bridge = null;
+  // The live timeline asks for ratings on PAST days, so it needs the bridge
+  // also after clubelo is back: for every day before its return (#86).
+  let timelineBridge = null;
   if (eloBridgeUntil) {
     const config = await readBridgeConfig(dataDir);
     const load = (id) => readSnapshot(ratingsDir, id);
@@ -370,6 +373,9 @@ export async function runUpdate({
       until: eloBridgeUntil, today, config, season: detected.season, anchor, returned: back.returned,
     });
     log(`elo bridge: ${decision.active ? "ON" : "off"} — ${decision.reason}`);
+    if (decision.active || back.returned) {
+      timelineBridge = { anchor, config, until: back.returned?.effectiveAt ?? null };
+    }
     if (decision.active) {
       bridge = { anchor, config, newer: back.newer };
       if (back.newer) log(`clubelo publishes again (${back.newer.effectiveAt}) but is still behind the results — not used yet`);
@@ -817,6 +823,14 @@ export async function runUpdate({
       params: shippedParams,
       targets,
       rules,
+      bridgedOn: (date) => {
+        if (!timelineBridge || (timelineBridge.until !== null && date >= timelineBridge.until)) return null;
+        const { anchor, config: { resultsFrom } } = timelineBridge;
+        const { ratings: carriedTo } = bridgeLeague({
+          league, clubs: s.clubs, fixtures: s.fixtures, anchorRatings: anchor.ratings, resultsFrom, resultsBefore: date,
+        });
+        return { snapshotId: anchor.snapshotId, ratings: carriedTo, bridgedFrom: resultsFrom };
+      },
       ratingsOn: (date) => {
         const meta = findSnapshotAsOf(index, date);
         if (!meta) return null;

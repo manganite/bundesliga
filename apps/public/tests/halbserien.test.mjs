@@ -346,6 +346,9 @@ test("the anchor wording follows the CURVE — the frozen one never claims ratin
   const live = anchorSource(null, { points: [{ matchday: 0 }] });
   assert.equal(live.live, true);
   assert.match(live.note, /neue Ergebnisse und aktualisierte Ratings/);
+  // Carried forward by the app (#86): the same sentence, and who updated them.
+  const carried = anchorSource(null, { points: [{ matchday: 0 }, { matchday: 1, bridgedFrom: "2026-08-07" }] });
+  assert.match(carried.note, /aktualisierte Ratings — diese hat die App seit dem 07\.08\.2026 selbst aus den Ligaergebnissen fortgeschrieben/);
   const frozen = anchorSource({ points: [{ matchday: 0 }] }, null);
   assert.equal(frozen.live, false);
   assert.match(frozen.note, /eingefroren/);

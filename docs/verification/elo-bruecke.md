@@ -258,6 +258,15 @@ Ergebnisse bis 2026-12-20, Code von 2.6.0):
   | Aufstieg | Hertha | 80,7 % | 93,4 % |
   | Aufstieg | Magdeburg | 26,5 % | 44,1 % |
 
+**Die Live-Rating-Kurve (#86, 2.6.2).** Ihre Punkte lasen das Archiv und
+wiederholten deshalb die eingefrorene Kurve; der Abstand (höchstens 3
+Prozentpunkte) war Simulationsrauschen. Seit 2.6.2 rechnet jeder Punkt auf
+Ratings, die bis zu seinem Spieltag fortgeschrieben sind. Die 30 schon
+vorhandenen Punkte sind einmal neu gerechnet. Der größte Abstand je Ziel liegt
+jetzt am letzten Punkt bei 9 (Meister), 14 (BL1-Abstieg), 19 (Aufstieg) und 14
+Prozentpunkten (BL2-Abstieg). Gegenprobe: Der letzte Punkt trifft die aktuelle
+Prognose auf 0,6 bis 1,4 Prozentpunkte.
+
 **Wenn clubelo wieder liefert:**
 
 1. Der erste **vollständige** Tagesstand schaltet die Brücke von selbst ab

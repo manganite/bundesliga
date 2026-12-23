@@ -38,6 +38,13 @@ export const DUEL_PLAYED_NOTE =
   "Gespielte Duelle sind nach dem Rechnungsstand vor ihrem jeweiligen Spieltag bestimmt; die Prozente sind die von damals, das Ergebnis das echte.";
 
 /**
+ * The same sentence where the live curve is carried forward (#86): its
+ * percentages were not shown at the time, they are computed for that state.
+ */
+export const DUEL_PLAYED_BRIDGED_NOTE =
+  "Gespielte Duelle sind nach dem Rechnungsstand vor ihrem jeweiligen Spieltag bestimmt; die Prozente sind dafür nachgerechnet, mit Ratings, die die App aus den Ligaergebnissen fortgeschrieben hat. Das Ergebnis ist das echte.";
+
+/**
  * §HALBSERIEN §5 — the honesty anchor of the half-season package, required
  * verbatim wherever over/under performance is split into Hinrunde and
  * Rückrunde.

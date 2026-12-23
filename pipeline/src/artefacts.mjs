@@ -221,11 +221,19 @@ export function buildFrozenTimeline({
  * Where no snapshot is available for a point, that point is SKIPPED and named in
  * `gaps` — never back-extrapolated, never silently dropped (§5.3 degraded state).
  *
+ * WHILE CLUBELO BOOKS NOTHING (#86) the newest snapshot is as old as the
+ * season, and this curve would repeat the frozen one up to simulation noise.
+ * `bridgedOn` then supplies ratings carried forward to that date by the Elo
+ * bridge, and the point records it: an estimate, partly computed afterwards,
+ * not ratings that applied at the time.
+ *
  * @param {(date:string)=>object|null} input.ratingsOn  snapshot lookup by date
+ * @param {(date:string)=>object|null} [input.bridgedOn]  { snapshotId, ratings,
+ *   bridgedFrom } for a date the bridge covers, else null; takes precedence
  */
 export function buildLiveTimeline({
   seasonId, league, clubs, fixtures, params, targets, rules,
-  ratingsOn, runs = TIMELINE_RUNS, existing = null, log = () => {},
+  ratingsOn, bridgedOn = () => null, runs = TIMELINE_RUNS, existing = null, log = () => {},
   herbstmeisterUntilMatchday = null,
 }) {
   const matchdays = [...new Set(fixtures.map((f) => f.matchday))].sort((a, b) => a - b);
@@ -249,7 +257,6 @@ export function buildLiveTimeline({
   const gaps = [];
   let computed = 0;
   for (const md of matchdays.filter((m) => m > 0 && m <= completeThrough)) {
-    if (byMatchday.has(md)) continue;
     // The day the state of point M actually came about: the last kickoff among
     // ALL fixtures up to and including M, not just M's own.
     //
@@ -263,7 +270,14 @@ export function buildLiveTimeline({
     const lastKickoff = upToHere.reduce((max, f) => (f.kickoff > max ? f.kickoff : max), upToHere[0].kickoff);
     const asOf = shiftDays(lastKickoff, 1);
 
-    const snap = ratingsOn(asOf);
+    // A finished point does not change — with one exception, and only in one
+    // direction: computed on ratings that lacked the season's results, it is
+    // replaced once by its bridged value. A bridged point is never taken back.
+    const cached = byMatchday.get(md);
+    if (cached?.bridgedFrom) continue;
+    const carried = bridgedOn(asOf);
+    if (cached && !carried) continue;
+    const snap = carried ?? ratingsOn(asOf);
     const missing = snap ? clubs.filter((c) => snap.ratings[c.clubId] === undefined) : clubs;
     if (!snap || missing.length) {
       gaps.push({
@@ -293,6 +307,7 @@ export function buildLiveTimeline({
       matchday: md,
       asOf,
       snapshotId: snap.snapshotId,
+      ...(snap.bridgedFrom ? { bridgedFrom: snap.bridgedFrom } : {}),
       runs,
       engineVersion: sim.engineVersion,
       simulationProtocolVersion: sim.simulationProtocolVersion,
@@ -305,12 +320,15 @@ export function buildLiveTimeline({
     log(`live timeline ${league} matchday ${md}: ratings as of ${asOf}`);
   }
 
+  const anyBridged = [...byMatchday.values()].some((p) => p.bridgedFrom);
   return {
     kind: "liveTimeline",
     league,
     seasonId,
     runs,
-    ratingBasis: "Ratings, wie sie nach dem jeweiligen Spieltag galten",
+    ratingBasis: anyBridged
+      ? "Ratings nach dem jeweiligen Spieltag; Punkte mit bridgedFrom aus Ligaergebnissen fortgeschrieben (geschätzt)"
+      : "Ratings, wie sie nach dem jeweiligen Spieltag galten",
     points: [...byMatchday.values()].sort((a, b) => a.matchday - b.matchday),
     gaps,
     computed,
