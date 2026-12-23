@@ -46,6 +46,7 @@ import path from "node:path";
 import { decideProcess, checkReproduction, PROCESS_A, PROCESS_B } from "./decide.mjs";
 import { foldMeans, applyGates } from "./gates.mjs";
 import { buildPullRequestBody } from "./report.mjs";
+import { seasonLabel } from "./evaluate.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name, fallback = null) => {
@@ -70,9 +71,6 @@ const fail = (message) => {
   process.stderr.write(`REFIT FAILED — nothing written, nothing committed:\n  ${message}\n`);
   process.exit(1);
 };
-
-/** 2026 -> "2026/27", the form the app reads back. */
-const seasonLabel = (year) => `${year}/${String((year + 1) % 100).padStart(2, "0")}`;
 
 const lab = JSON.parse(await fs.readFile(path.resolve(labOutputPath), "utf8"));
 const tolerances = JSON.parse(await fs.readFile(path.join(ROOT, "data", "refit-tolerances.json"), "utf8"));

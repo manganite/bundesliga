@@ -750,7 +750,11 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Saisonkonfiguration 2027 vor dem Umschalten von OpenLigaDB (sonst alle 15
   Minuten ein roter Lauf), der Schalter vor dem 2027-06-30 (**in der neuen Saison
   gibt es ohne ihn keinen Rückfall aufs Archiv**, auch die Ergebnisse stünden),
-  der Refit vor dem 2027-07-15 (#107).
+  am 2027-07-15 läuft die Modellprüfung.
+- **Der geplante Sommerlauf passt nichts an, er prüft** (#107). `refit.yml` bewertet
+  die ausgelieferten Parameter an der abgeschlossenen Saison, auf fortgeschriebenen
+  Ratings, und meldet sich als Issue. Brückenwerte kommen **nie in die
+  Trainingsdaten**. Ein Refit läuft nur von Hand mit `window` oder `folds`.
 - **Die Live-Kurve im Artefakt beginnt bei Spieltag 1, nicht bei 0** (#100). Wer
   den Stand vor dem 1. Spieltag braucht, nimmt `withSeasonStart` (`halbserie.js`),
   das den Punkt 0 der eingefrorenen Kurve voranstellt. Ohne ihn fehlen

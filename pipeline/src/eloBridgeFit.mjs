@@ -35,7 +35,7 @@ export function loadTrainingSeason(league, season, dataDir = DATA) {
     .filter((m) => m.homeGoals != null && elo.ratings[m.id])
     .map((m) => ({
       id: m.id, kickoff: m.date, matchday: m.matchday, home: m.home, away: m.away,
-      homeGoals: m.homeGoals, awayGoals: m.awayGoals,
+      homeGoals: m.homeGoals, awayGoals: m.awayGoals, isGhost: m.isGhost,
       eloHome: elo.ratings[m.id].eloHome, eloAway: elo.ratings[m.id].eloAway,
     }))
     .sort((x, y) => (x.kickoff !== y.kickoff ? (x.kickoff < y.kickoff ? -1 : 1) : x.id < y.id ? -1 : 1));
