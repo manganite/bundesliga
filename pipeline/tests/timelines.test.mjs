@@ -150,3 +150,50 @@ test("the committed frozen timeline carries the ratings it was computed from", (
     assert.ok(Number.isFinite(t.frozenRatings[c.clubId]), `${c.clubId} has no frozen rating`);
   }
 });
+
+// ---------------------------------------------------------------------------
+//  THE LIVE CURVE ON THE BRIDGE (#86). The cases, before the implementation:
+//    * a point computed on ratings that lacked the season is replaced, once
+//    * a bridged point is never recomputed, and never taken back
+//    * a point computed on real ratings of a day outside the bridge stays
+//    * each point sees the results up to ITS matchday and none after
+// ---------------------------------------------------------------------------
+
+const firstThree = SEASON.fixtures.map((f) => (f.matchday <= 3 ? f : { ...f, gh: undefined, ga: undefined }));
+const stale = ratingsOn("2025-08-22");
+const asked = [];
+const carried = (date) => {
+  asked.push(date);
+  return { snapshotId: stale.snapshotId, bridgedFrom: "2025-08-22", ratings: { ...stale.ratings, "Bayern": stale.ratings.Bayern - 300 } };
+};
+
+test("bridge: points computed on stale ratings are replaced once, marked, and then never change again", () => {
+  const flat = build({ fixtures: firstThree, ratingsOn: () => stale });
+  assert.equal(flat.points.length, 3);
+  assert.ok(flat.points.every((p) => p.bridgedFrom === undefined));
+  assert.doesNotMatch(flat.ratingBasis, /fortgeschrieben/);
+
+  const bridged = build({ fixtures: firstThree, bridgedOn: carried, existing: flat });
+  assert.equal(bridged.computed, 3);
+  assert.ok(bridged.points.every((p) => p.bridgedFrom === "2025-08-22"));
+  assert.ok(bridged.points[0].probabilities.meister.Bayern < flat.points[0].probabilities.meister.Bayern, "on the other ratings");
+  assert.match(bridged.ratingBasis, /geschätzt/);
+
+  const again = build({ fixtures: firstThree, bridgedOn: carried, existing: bridged });
+  assert.equal(again.computed, 0);
+  assert.deepEqual(again.points, bridged.points);
+  // clubelo is back, or the switch is gone: the computed points stay as they are.
+  const after = build({ fixtures: firstThree, ratingsOn, existing: bridged });
+  assert.equal(after.computed, 0);
+  assert.deepEqual(after.points, bridged.points);
+});
+
+test("bridge: each point asks for the day after ITS last match, so no later result can enter it", () => {
+  asked.length = 0;
+  build({ fixtures: firstThree, bridgedOn: carried });
+  const dayAfter = (md) => {
+    const last = SEASON.fixtures.filter((f) => f.matchday <= md).map((f) => f.kickoff.slice(0, 10)).sort().at(-1);
+    return new Date(Date.parse(`${last}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  };
+  assert.deepEqual(asked, [1, 2, 3].map(dayAfter));
+});

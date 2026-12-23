@@ -292,3 +292,36 @@ test("Modellgüte names the matches whose rating lacked earlier league matches �
     assert.doesNotMatch(strip(renderPage(Modellguete, { ...base, staleContent: none })), /frühere Ligaspiele fehlten/);
   }
 });
+
+// ---------------------------------------------------------------------------
+//  The live curve carried forward by the Elo bridge (#86). Constructed on the
+//  2025 season: its own frozen points, relabelled as live ones.
+// ---------------------------------------------------------------------------
+
+test("Verlauf: a carried-forward live curve is never called the ratings that applied at the time", () => {
+  const points = past.timeline.points.filter((p) => p.matchday >= 1 && p.matchday <= 5);
+  const page = (bridged) => strip(renderPage(Verlauf, {
+    ...past, isArchive: false,
+    timelineLive: { gaps: [], points: points.map((p) => (bridged ? { ...p, bridgedFrom: "2025-08-22" } : p)) },
+  }));
+  const real = page(false);
+  assert.match(real, /mit den Ratings, die damals galten/);
+  assert.match(real, /tatsächlich galten/);
+  assert.doesNotMatch(real, /fortgeschrieben/);
+  const text = page(true);
+  assert.match(text, /mit Ratings, die die App aus den Ligaergebnissen bis dahin fortgeschrieben hat/);
+  assert.match(text, /clubelo hat seit dem 22\.08\.2025 keine Ligaergebnisse mehr verbucht/);
+  assert.match(text, /nachgerechnet und nicht durchgehend das, was die App damals gezeigt hat/);
+  assert.doesNotMatch(text, /damals galten|tatsächlich galten/);
+});
+
+test("Modellgüte: the live/frozen comparison says when it compares a rating with itself", () => {
+  const base = { ...ctxFor("2025", "bl1"), isArchive: true };
+  const mid = base.prematch.entries.find((e) => e.kickoff >= "2025-11-01");
+  const staleContent = { anchorContentHash: mid.ratingSnapshotId.split("-").at(-1), resultsFrom: "2025-08-01" };
+  const said = /von \d+ Spielen war das Rating vor dem Spiel selbst noch auf dem Stand des Saisonstarts/;
+  assert.match(strip(renderPage(Modellguete, { ...base, staleContent })), said);
+  const without = strip(renderPage(Modellguete, { ...base, staleContent: null }));
+  assert.doesNotMatch(without, said);
+  assert.match(without, /der „Effekt der Ratingaktualisierung“, weil|der „Effekt der Ratingaktualisierung“/);
+});

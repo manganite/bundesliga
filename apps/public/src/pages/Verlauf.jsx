@@ -5,11 +5,11 @@ import ChartLegend from "../components/ChartLegend.jsx";
 import ChartTooltip from "../components/ChartTooltip.jsx";
 import { HalfSeasonMarker, HitAreas, useActivePoint, YAxisTitle } from "../components/ChartInteractive.jsx";
 import { targetList, scoredMatches, matchdaySurprises, verlaufSeries, pausedTimelineMatchday } from "../lib/season.js";
-import { halfBoundary } from "../lib/halbserie.js";
+import { halfBoundary, bridgedFrom } from "../lib/halbserie.js";
 import DreiAnker from "../components/DreiAnker.jsx";
 import { retrospectiveLabel } from "../lib/archive.js";
 import { effectiveContenders } from "../../../../packages/engine/src/metrics.mjs";
-import { percent, number, pp } from "../lib/format.js";
+import { percent, number, pp, dateDay } from "../lib/format.js";
 
 // The curve palette lives in CSS tokens (§FARBEN: no per-case hex in a
 // component). SVG stroke accepts var() directly.
@@ -154,7 +154,10 @@ export default function Verlauf({ ctx }) {
             Die Grundkurve verwendet durchgehend dieselben Ratings vom Saisonstart
             {timeline.frozenEffectiveAt ? ` (Stand ${timeline.frozenEffectiveAt})` : ""}; nur die Menge der
             bekannten Ergebnisse wächst. Sie enthält also keine Rating-Aktualisierungen.
-            {timelineLive?.points?.length
+            {bridgedFrom(timelineLive)
+              ? " Die Gegenüberstellung darüber zeigt daneben dieselbe Rechnung mit Ratings, die die App"
+                + " bis zum jeweiligen Spieltag aus den Ligaergebnissen fortgeschrieben hat."
+              : timelineLive?.points?.length
               ? " Die Gegenüberstellung darunter zeigt daneben die Kurve mit den Ratings, die zum jeweiligen Zeitpunkt tatsächlich galten."
               : " Die Gegenüberstellung mit aktuellen Ratings erscheint, sobald archivierte Ratings für gespielte Spieltage vorliegen."}
             {" "}Jeder Punkt beruht auf {number(timeline.runs, 0)} Simulationsläufen.
@@ -368,16 +371,28 @@ function FrozenVsLive({ timeline, timelineLive, target, nameOf }) {
     .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
     .slice(0, 8);
 
+  // Carried forward (#86): then these are not „the ratings that applied".
+  const from = bridgedFrom(timelineLive);
+  const latestFrom = livePoints.find((p) => p.matchday === latest)?.bridgedFrom;
+  const basis = latestFrom
+    ? "mit Ratings, die die App aus den Ligaergebnissen bis dahin fortgeschrieben hat"
+    : "mit den Ratings, die damals galten";
+
   return (
     <Card
       title={`${target.label}: eingefroren gegen aktuelle Ratings`}
-      caption={`Stand nach dem ${latest}. Spieltag. Links „${CURVE_LABEL.frozen}“, rechts dieselbe Rechnung mit den Ratings, die damals galten; die dritte Spalte ist die „${CURVE_LABEL.live}“.`}
+      caption={`Stand nach dem ${latest}. Spieltag. Links „${CURVE_LABEL.frozen}“, rechts dieselbe Rechnung ${basis}; die dritte Spalte ist die „${CURVE_LABEL.live}“.`}
       method={
         <p className="caption" style={{ marginTop: "0.5rem" }}>
           Das ist eine beschreibende Gegenüberstellung, keine Zerlegung in Ursachen. Zwischen den
           beiden Rechnungen unterscheidet sich mehr als nur das Rating — die eingefrorene Kurve
           trägt dieselben Ergebnisse, dieselbe Tabelle und dieselbe verbleibende Unsicherheit, aber
           der Unterschied lässt sich daraus nicht einer einzelnen Ursache zuschreiben.
+          {from
+            ? ` clubelo hat seit dem ${dateDay(from)} keine Ligaergebnisse mehr verbucht; seitdem schreibt`
+              + " die App die Ratings mit einer geschätzten Rechenregel fort. Für zurückliegende Spieltage ist"
+              + " das nachgerechnet und nicht durchgehend das, was die App damals gezeigt hat."
+            : ""}
           {timelineLive.gaps?.length
             ? ` Für ${timelineLive.gaps.length} Spieltag(e) liegt kein archiviertes Rating vor; sie fehlen hier, statt geschätzt zu werden.`
             : ""}

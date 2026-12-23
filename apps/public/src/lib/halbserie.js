@@ -18,6 +18,7 @@ import { buildTable, rankTable } from "../../../../packages/engine/src/ranking.m
 import { performanceVsExpectation } from "../../../../packages/engine/src/metrics.mjs";
 import { rulesFrom } from "./season.js";
 import { playedFixtures, remainingFixtures } from "./data.js";
+import { dateDay } from "./format.js";
 
 /** The configured half-season boundary, or null when the season has none. */
 export const halfBoundary = (leagueConfig) => leagueConfig?.herbstmeisterUntilMatchday ?? null;
@@ -202,6 +203,10 @@ export function performanceByHalf(scored, leagueConfig) {
   return out;
 }
 
+/** The day from which this live curve's ratings are carried forward (#86), or null. */
+export const bridgedFrom = (timelineLive) =>
+  timelineLive?.points?.find((p) => p.bridgedFrom)?.bridgedFrom ?? null;
+
 /**
  * Which timeline an anchor comparison should read, and what may honestly be
  * said about the gap between two of its points.
@@ -218,10 +223,14 @@ export function performanceByHalf(scored, leagueConfig) {
  */
 export function anchorSource(timeline, timelineLive) {
   if (timelineLive?.points?.length) {
+    const from = bridgedFrom(timelineLive);
     return {
       points: timelineLive.points,
       live: true,
-      note: "Die Prognose verändert sich durch neue Ergebnisse und aktualisierte Ratings.",
+      note: from
+        ? "Die Prognose verändert sich durch neue Ergebnisse und aktualisierte Ratings — diese hat die App "
+          + `seit dem ${dateDay(from)} selbst aus den Ligaergebnissen fortgeschrieben.`
+        : "Die Prognose verändert sich durch neue Ergebnisse und aktualisierte Ratings.",
     };
   }
   if (timeline?.points?.length) {
