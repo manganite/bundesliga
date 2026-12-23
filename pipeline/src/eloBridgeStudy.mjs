@@ -12,8 +12,8 @@
 //   node pipeline/src/eloBridgeStudy.mjs [--anchor-matchday 1]
 
 import { bridgeRatings } from "./eloBridge.mjs";
-import { loadAllTraining, isClean, fitRule, fitHome, returnBacktest, SEASONS, LEAGUES } from "./eloBridgeFit.mjs";
-import { RETURN_DISTANCE } from "./eloBridgeRun.mjs";
+import { loadAllTraining, isClean, fitRule, fitHome, returnBacktest, returnBacktestLater, SEASONS, LEAGUES } from "./eloBridgeFit.mjs";
+import { RETURN_DISTANCE, RETURN_DISTANCE_LATER } from "./eloBridgeRun.mjs";
 
 function main(argv) {
   const i = argv.indexOf("--anchor-matchday");
@@ -92,6 +92,23 @@ function main(argv) {
     for (const [k, v] of Object.entries(states)) {
       const below = v.filter((x) => x < RETURN_DISTANCE[l]).length;
       console.log(`| ${l} (${RETURN_DISTANCE[l]}) | ${LABEL(k)} | ${v.length} | ${Math.min(...v).toFixed(1)} | ${Math.max(...v).toFixed(1)} | ${(100 * below / v.length).toFixed(1)} % |`);
+    }
+  }
+
+  // §10: the same for a bridge that has crossed summers.
+  const passes = (r) => LEAGUES.every((l) => r.distance[l] < RETURN_DISTANCE_LATER[l]);
+  const PARTS = [["0–3", 0, 3], ["4–7", 4, 7], ["8–33", 8, 33]];
+  console.log(`\n## Rückkehr ab dem zweiten Brückenjahr: Anteil unter ${RETURN_DISTANCE_LATER.bl1} (BL1) und ${RETURN_DISTANCE_LATER.bl2} (BL2)`);
+  console.log(`| Jahr | Stand | ${PARTS.map(([n]) => `Spieltag ${n}`).join(" | ")} | größter Abstand ab Spieltag 8, BL1 / BL2 |`);
+  console.log("|---|---|---|---|---|---|");
+  for (const years of [2, 3, 4]) {
+    const rows = returnBacktestLater(years, data);
+    for (const state of [...new Set(rows.map((r) => r.state))]) {
+      const of = (lo, hi) => rows.filter((r) => r.state === state && r.matchday >= lo && r.matchday <= hi);
+      const share = ([, lo, hi]) => `${(100 * of(lo, hi).filter(passes).length / of(lo, hi).length).toFixed(1)} %`;
+      const max = LEAGUES.map((l) => Math.max(...of(8, 33).map((r) => r.distance[l])).toFixed(1)).join(" / ");
+      const label = state === "complete" ? "vollständig" : `ohne die letzten ${state.slice(6)}`;
+      console.log(`| ${years} | ${label} | ${PARTS.map(share).join(" | ")} | ${max} |`);
     }
   }
 }

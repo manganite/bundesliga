@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { bridgeDelta, bridgeRatings, expected } from "./eloBridge.mjs";
 import { snapshotDistance } from "./eloBridgeRun.mjs";
+import { carryIntoSeason } from "./seasonCarry.mjs";
 
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../data");
 export const LEAGUES = ["bl1", "bl2"];
@@ -143,4 +144,81 @@ export function returnBacktest(data = loadAllTraining()) {
     }
   }
   return out;
+}
+
+/**
+ * The same question for a bridge that has crossed summers (epic #108, item
+ * 1.2; elo-bruecke.md §10). In its first year the bridge starts ON clubelo's
+ * values; later it does not, and even a complete clubelo state lies further
+ * away. So the limits are measured again, per matchday from the start of the
+ * season on, and what a state lacks is counted THROUGH the summer: at matchday
+ * 3 a state lacking 8 matchdays is one from the end of last season.
+ *
+ * @param {number} years  2 = the bridge's second season
+ * @returns {Array<{season: number, matchday: number, state: string,
+ *   distance: {bl1: number, bl2: number}, gap: {bl1: number, bl2: number}, bridgeGap: {bl1: number, bl2: number}}>}
+ *   gap = mean error of the Elo differences of the coming matchday if this
+ *   state were used; bridgeGap = the same for the bridge
+ */
+export function returnBacktestLater(years, data = loadAllTraining()) {
+  // clubelo's value of a club after matchday M of a season; M = 0 is the start.
+  const after = {};
+  for (const [key, ms] of Object.entries(data)) {
+    const table = Array.from({ length: 34 }, () => ({}));
+    for (const m of ms) {
+      table[m.matchday - 1][m.home] = m.eloHome;
+      table[m.matchday - 1][m.away] = m.eloAway;
+    }
+    after[key] = table;
+  }
+  const clubsIn = (season) => Object.fromEntries(LEAGUES.map((l) => [l, Object.keys(after[l + season][0])]));
+  // Matchdays counted through the summer; a club that was not there yet: its first value.
+  const stateAt = (season, matchday, club) => {
+    let [s, M] = [season, matchday];
+    while (M < 0) { s -= 1; M += 34; }
+    for (const l of LEAGUES) if (after[l + s]?.[M]?.[club] !== undefined) return after[l + s][M][club];
+    return LEAGUES.map((l) => after[l + season][0][club]).find((v) => v !== undefined);
+  };
+
+  const rows = [];
+  for (let target = SEASONS[0] + years; target <= SEASONS.at(-1); target++) {
+    const anchor = target - years + 1;
+    const rule = fitRule(Object.entries(data)
+      .filter(([k]) => Number(k.slice(3)) < anchor || Number(k.slice(3)) > target)
+      .flatMap(([, ms]) => ms.filter(isClean)));
+    const params = Object.fromEntries(LEAGUES.map((l) =>
+      [l, { K: rule.K, a: rule.a, H: fitHome(data[l + (anchor - 1)].filter(isClean), rule) }]));
+    const play = (ratings, season, M) => LEAGUES.reduce(
+      (r, l) => bridgeRatings(r, data[l + season].filter((m) => m.matchday === M), params[l]).ratings, ratings);
+
+    let bridge = Object.assign({}, ...LEAGUES.map((l) => after[l + anchor][0]));
+    for (let season = anchor; season < target; season++) {
+      for (let M = 1; M <= 34; M++) bridge = play(bridge, season, M);
+      bridge = carryIntoSeason({ ratings: bridge, next: clubsIn(season + 1) }).ratings;
+    }
+    const clubs = clubsIn(target);
+    for (let M = 0; M <= 33; M++) {
+      if (M > 0) bridge = play(bridge, target, M);
+      const measure = (value) => {
+        const per = (f) => Object.fromEntries(LEAGUES.map((l) => [l, f(l)]));
+        const next = (l) => data[l + target].filter((m) => m.matchday === M + 1);
+        const gapOf = (v) => (l) => {
+          const e = next(l).map((m) => Math.abs(v(m.home) - v(m.away) - (m.eloHome - m.eloAway)));
+          return e.reduce((x, y) => x + y, 0) / e.length;
+        };
+        return {
+          distance: per((l) => snapshotDistance(
+            Object.fromEntries(clubs[l].map((c) => [c, value(c)])),
+            Object.fromEntries(clubs[l].map((c) => [c, bridge[c]])),
+          )),
+          gap: per(gapOf(value)),
+          bridgeGap: per(gapOf((c) => bridge[c])),
+        };
+      };
+      for (const k of [0, 1, 2, 3, 5, 8, 17, 34]) {
+        rows.push({ season: target, matchday: M, state: k === 0 ? "complete" : `lacks ${k}`, ...measure((c) => stateAt(target, M - k, c)) });
+      }
+    }
+  }
+  return rows;
 }

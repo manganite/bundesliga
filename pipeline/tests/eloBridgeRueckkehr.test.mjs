@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import { bridgeLeague, caughtUp, clubeloReturn, snapshotDistance, RETURN_DISTANCE } from "../src/eloBridgeRun.mjs";
-import { returnBacktest } from "../src/eloBridgeFit.mjs";
+import { bridgeLeague, caughtUp, clubeloReturn, returnLimits, snapshotDistance, RETURN_DISTANCE, RETURN_DISTANCE_LATER } from "../src/eloBridgeRun.mjs";
+import { returnBacktest, returnBacktestLater } from "../src/eloBridgeFit.mjs";
 
 // ============================================================================
 //  When does the bridge end? (#97)
@@ -93,4 +93,43 @@ test("the day after a league match the question is not asked", () => {
   const ask = (effectiveAt) => caughtUp({ snapshot: { effectiveAt, ratings: bridgeLeague({ league: "bl2", ...league, anchorRatings: ratings, resultsFrom: "2026-08-07" }).ratings }, seasons: { bl2: league }, anchorRatings: ratings, resultsFrom: "2026-08-07" });
   assert.equal(ask("2026-08-30"), null);
   assert.equal(ask("2026-08-31"), true);
+});
+
+// --- from the second bridge season on (epic #108, item 1.2) -------------------
+
+test("later years: every complete state passes from matchday 8 on, a state of last season never does", () => {
+  for (const years of [2, 3]) {
+    const rows = returnBacktestLater(years);
+    const share = (state, lo, hi, limits) => {
+      const v = rows.filter((r) => r.state === state && r.matchday >= lo && r.matchday <= hi);
+      return v.filter((r) => r.distance.bl1 < limits.bl1 && r.distance.bl2 < limits.bl2).length / v.length;
+    };
+    const L = RETURN_DISTANCE_LATER;
+    assert.equal(share("complete", 8, 33, L), 1, `year ${years}`);
+    assert.ok(share("complete", 0, 7, L) > 0.85, "at the start it may take a few days longer");
+    assert.ok(share("lacks 5", 0, 33, L) < 0.02);
+    // Lacking 8 before matchday 8 = a state from the end of last season.
+    for (const state of ["lacks 8", "lacks 17", "lacks 34"]) assert.equal(share(state, 0, 7, L), 0, `${years} ${state}`);
+    assert.equal(share("lacks 17", 0, 33, L), 0);
+    // And why there are two sets: the first year's limits would turn complete states away.
+    assert.ok(share("complete", 8, 33, RETURN_DISTANCE) < 0.85, "the first year's limits do not carry over");
+  }
+});
+
+test("the year decides which limits apply, and nothing else does", () => {
+  assert.equal(returnLimits(1), RETURN_DISTANCE);
+  assert.equal(returnLimits(2), RETURN_DISTANCE_LATER);
+  assert.equal(returnLimits(5), RETURN_DISTANCE_LATER);
+  for (const bad of [0, 1.5, undefined, "2"]) assert.throws(() => returnLimits(bad), /positive integer/);
+
+  // Between the two limits: 9 in a one-league world of bl2.
+  const clubs = [{ clubId: "A" }, { clubId: "B" }];
+  const input = { snapshot: { effectiveAt: "2027-08-01", ratings: { A: 1609, B: 1591 } }, seasons: { bl2: { clubs, fixtures: [] } }, anchorRatings: { A: 1600, B: 1600 }, resultsFrom: "2027-07-31" };
+  assert.equal(caughtUp(input), false, "the default is the first year");
+  assert.equal(caughtUp({ ...input, bridgeYear: 2 }), true);
+  const run = (bridgeYear) => clubeloReturn({
+    snapshots: [{ ...input.snapshot, snapshotId: "s", contentHash: "new", observedAt: "2027-08-01T06:23:00Z" }],
+    anchor: { effectiveAt: "2026-08-31", contentHash: "old", ratings: input.anchorRatings }, seasons: input.seasons, resultsFrom: input.resultsFrom, bridgeYear,
+  }).returned?.snapshotId ?? null;
+  assert.deepEqual([run(1), run(2)], [null, "s"]);
 });

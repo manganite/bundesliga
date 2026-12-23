@@ -317,3 +317,39 @@ weit daneben wie die Brücke.
   vollständiger Stand durchfallen. Die Brücke bleibt dann an, und das Log des
   Ergebnislaufs sagt „publishes again … still behind“, während `ratings.yml`
   grün ist. Dann entscheidet der Maintainer von Hand.
+
+## 10 · Die Rückkehr ab dem zweiten Brückenjahr (2026-12-23, Epic #108)
+
+Die Schwellen aus §9 gelten nur für das erste Jahr. Dort startet die Brücke
+genau auf clubelos Werten; später nicht mehr, und selbst ein vollständiger
+Stand liegt weiter weg. Mit 12 und 7 bestünden im zweiten Jahr nur 79 % der
+vollständigen Stände, im dritten 60 %. Ab dem zweiten Jahr gelten deshalb **14
+(BL1) und 11 (BL2)**.
+
+Anders als in §9 ist hier ab Spieltag 0 gemessen und über den Sommer hinweg
+gezählt: „ohne die letzten 8“ ist an Spieltag 3 ein Stand aus der Vorsaison.
+Anteil der Stände, die in beiden Ligen bestehen, zweites Jahr (13 Saisons):
+
+| Stand | Spieltag 0–3 | 4–7 | 8–33 |
+|---|---|---|---|
+| vollständig | 86,5 % | 98,1 % | 100 % |
+| ohne die letzten 2 | 25,0 % | 19,2 % | 32,8 % |
+| ohne die letzten 3 | 11,5 % | 5,8 % | 12,7 % |
+| ohne die letzten 5 | 0 % | 1,9 % | 1,5 % |
+| ohne die letzten 8 | 0 % | 0 % | 0 % |
+| ohne die letzten 17 oder 34 | 0 % | 0 % | 0 % |
+
+Drittes und viertes Jahr verhalten sich ebenso (`eloBridgeStudy.mjs` gibt alle
+aus).
+
+**Lesart:**
+
+- Ein Stand aus der Vorsaison wird am Saisonstart nie für vollständig gehalten.
+- Am Saisonstart fällt etwa jeder achte vollständige Stand zunächst durch. Das
+  verzögert die Rückkehr um Tage, mehr nicht: gefragt wird bei jedem neuen
+  Tagesstand.
+- Bei zwei oder drei fehlenden Spieltagen trennt die Regel schlechter als im
+  ersten Jahr. Besteht so ein Stand, ist sein Fehler der Elo-Differenz in der
+  BL1 etwa so groß wie der der Brücke (14 gegen 12), in der BL2 etwa doppelt
+  so groß (12 gegen 7). clubelo rechnet dann aber wieder, und der Rückstand
+  schließt sich mit den nächsten Dateien.
