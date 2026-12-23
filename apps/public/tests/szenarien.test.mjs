@@ -5,6 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
+import { preSeason } from "./harness/seasonStates.mjs";
 
 // ============================================================================
 //  Szenarien (V2a) — the only page with interactive tools.
@@ -57,13 +58,14 @@ test("the what-if explainer describes the three states in user language", () => 
 });
 
 test("the solver is ABSENT at the start of a season, not greyed or teased", () => {
-  // 2026/27 pre-season: all 34 matchdays remain.
-  const html = strip(renderPage(ctxFor(2026, "bl1")));
+  // All 34 matchdays remain.
+  const { fixtures } = preSeason(read("data/seasons/2026/bl1/season.json"));
+  const html = strip(renderPage(ctxFor(2026, "bl1", { fixtures })));
   assert.doesNotMatch(html, /Was muss passieren/);
 });
 
 test("the solver APPEARS only when at most five matchdays remain", () => {
-  const base = read("data/seasons/2026/bl1/season.json");
+  const base = preSeason(read("data/seasons/2026/bl1/season.json"));
   // Mark all but the last five matchdays as played, so exactly 5 remain.
   const maxMd = Math.max(...base.fixtures.map((f) => f.matchday));
   const withResults = base.fixtures.map((f) =>
@@ -75,7 +77,7 @@ test("the solver APPEARS only when at most five matchdays remain", () => {
 });
 
 test("six matchdays remaining is still too early — the boundary is exact", () => {
-  const base = read("data/seasons/2026/bl1/season.json");
+  const base = preSeason(read("data/seasons/2026/bl1/season.json"));
   const maxMd = Math.max(...base.fixtures.map((f) => f.matchday));
   const withResults = base.fixtures.map((f) =>
     (f.matchday <= maxMd - 6 ? { ...f, gh: 1, ga: 0 } : f));

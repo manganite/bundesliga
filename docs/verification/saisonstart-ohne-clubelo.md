@@ -84,7 +84,37 @@ der Aufschlag ist derselbe.
 - Je Spiel mit Aufsteigern ist die Unsicherheit viermal so groß; ein kleiner
   Nachteil dort bliebe unentdeckt.
 
-## 5 · Empfehlung
+## 5 · Generalprobe am Wechsel 2025/26 → 2026/27
+
+Der Wechsel im letzten Sommer, durch die echte Pipeline, als wäre clubelo seit
+August 2025 stumm. 2026/27 gehört nicht zu den Saisons, an denen oben gemessen
+wurde, ist also eine unabhängige Probe, aber nur **eine**.
+
+```bash
+node pipeline/src/rehearseSeasonChange.mjs --from 2025 --out <verzeichnis>
+```
+
+Er lief ohne Handgriff durch, ein zweiter Lauf änderte nichts, clubelo wurde nie
+angefragt. Der übertragene Stand am 1. Spieltag gegen clubelos Werte
+(Snapshot vom 2026-08-09):
+
+| | BL1 | BL2 |
+|---|---|---|
+| Fehler der Elo-Differenz, 1. Spieltag | 18,3 | 12,3 |
+| Abstand nach `snapshotDistance` | 10,3 | 8,0 |
+| Schwelle für „vollständig“ (`elo-bruecke.md` §10) | 14 | 11 |
+
+- Größer als das Saisonmittel aus §3 (12,8 / 8,0). Jenes mittelt über die ganze
+  Saison, dieses sieht nur den Start und nur einen Spieltag.
+- Die größten Abweichungen vom Ligamittel: Freiburg −44, Osnabrück und Cottbus
+  je +36, Dortmund +26. Die beiden Aufsteiger starteten also zu hoch.
+- clubelos Stand wäre als vollständig erkannt worden und hätte die Brücke beendet.
+
+Mit `--from 2026` erzeugt dasselbe Werkzeug eine **erfundene** Saison 2027/28.
+Ihre Zahlen bedeuten nichts; sie ist dazu da, die Testsuite im Zustand vom Juli
+2027 laufen zu lassen.
+
+## 6 · Empfehlung
 
 Die Brücke über die Saisongrenze führen, Startwert der Aufsteiger = **Mittel
 der Absteiger**: ohne eigenen Parameter, im Mittel deckungsgleich mit clubelo,

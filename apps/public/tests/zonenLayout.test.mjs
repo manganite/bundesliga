@@ -5,6 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
+import { preSeason, outlookFor } from "./harness/seasonStates.mjs";
 
 // ============================================================================
 //  ZONEN_LAYOUT_RELEASES — zone counts, column layout, the „Wie gerechnet?" rule.
@@ -18,12 +19,17 @@ const srcOf = (rel) => fs.readFileSync(path.join(REPO, rel), "utf8");
 const { Uebersicht } = await harness();
 const PARAMS = read("data/season-params.json");
 
-function uebersichtCtx(league) {
+const ctxCache = {};
+const uebersichtCtx = (league) => (ctxCache[league] ??= buildCtx(league));
+
+/** The Übersicht before the first match — a state of our own, not the calendar's. */
+function buildCtx(league) {
   const config = read("data/seasons/2026/config.json");
-  const seasonData = read(`data/seasons/2026/${league}/season.json`);
+  const seasonData = preSeason(read(`data/seasons/2026/${league}/season.json`));
+  const { ratings } = read(`data/seasons/2026/${league}/outlook.json`);
   const names = new Map(seasonData.clubs.map((c) => [c.clubId, c.name]));
   return {
-    season: seasonData, outlook: read(`data/seasons/2026/${league}/outlook.json`),
+    season: seasonData, outlook: outlookFor(seasonData, { league, ratings, config, params: PARAMS }),
     prematch: read(`data/seasons/2026/${league}/prematch.json`), params: PARAMS,
     leagueConfig: config.leagues[league], league, leagueLabel: league === "bl1" ? "Bundesliga" : "2. Bundesliga",
     nameOf: (id) => names.get(id) ?? id, phase: "preSeason",

@@ -5,6 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
+import { preSeason, outlookFor } from "./harness/seasonStates.mjs";
 import { duels } from "../src/lib/season.js";
 
 // ============================================================================
@@ -67,11 +68,17 @@ test("a pure-text card shrinks to the measure; a table card keeps full width", (
 //  §2 Direkte Duelle: shared tab component, tabs per target.
 // ---------------------------------------------------------------------------
 
-const SEASON = read("data/seasons/2026/bl1/season.json");
-const OUTLOOK = read("data/seasons/2026/bl1/outlook.json");
+// Before the first match: duels are a matter of OPEN matches, so the committed
+// season has fewer every week and none once it is over (harness/seasonStates.mjs).
+const SEASON = preSeason(read("data/seasons/2026/bl1/season.json"));
 const CONFIG = read("data/seasons/2026/config.json");
+const OUTLOOK = outlookFor(SEASON, {
+  league: "bl1", ratings: read("data/seasons/2026/bl1/outlook.json").ratings, config: CONFIG,
+  params: read("data/season-params.json"),
+});
 const nameOf = (() => { const m = new Map(SEASON.clubs.map((c) => [c.clubId, c.name])); return (id) => m.get(id) ?? id; })();
 const duelList = duels(SEASON, OUTLOOK, CONFIG.leagues.bl1);
+const hottest = duelList.slice().sort((a, b) => b.heat - a.heat)[0];
 
 const renderDuelle = (list = duelList) =>
   renderToStaticMarkup(React.createElement(DirekteDuelle, { pending: list, played: [], leagueConfig: CONFIG.leagues.bl1, nameOf }));
@@ -93,7 +100,6 @@ test("the duel tabs use the shared Tabs component — one implementation, not tw
 
 test("one tab per target that has a duel, in config order, with a count label", () => {
   const html = strip(renderDuelle());
-  // 2026 pre-season has duels for platz1bis4, platz5bis6, abstieg, relegationsplatz, meister.
   assert.match(html, /Platz 1–4 \(\d+\)/);
   assert.match(html, /Abstieg \(\d+\)/);
   // Klassenerhalt is excluded by the θ/places rule → no such tab.
@@ -102,8 +108,6 @@ test("one tab per target that has a duel, in config order, with a count label", 
 
 test("the default tab holds the single most brisant duel (largest min P)", () => {
   const html = renderDuelle();
-  // The hottest duel overall is in platz1bis4 (Bayern–Dortmund), so that tab is active.
-  const hottest = duelList.slice().sort((a, b) => b.heat - a.heat)[0];
   assert.match(html, new RegExp(`id="duelle-tab-${hottest.target}"[^>]*aria-selected="true"`));
 });
 
@@ -113,7 +117,7 @@ test("rows carry the matchday and club-tied values, not a bare pair of percentag
   const panel = strip(html.slice(panelStart));
   assert.match(panel, /\d+\. Spieltag/);
   // A club-tied value like „Bayern 62,2 % · Dortmund …" (short name = clubId).
-  assert.match(panel, /Bayern \d+/);
+  assert.match(panel, new RegExp(`${hottest.home} \\d+`));
   // The old „vorher / im Szenario" style bare „P / P" pairing is gone: values
   // are labelled with their club.
   assert.doesNotMatch(strip(renderDuelle()), /Ziel Anteil/);

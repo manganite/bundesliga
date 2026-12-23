@@ -738,9 +738,15 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Wechsel **nicht umgeschrieben**; `eloBridgeSeason.mjs` spielt die Saisons
   dazwischen aus den committeten Ergebnissen zu Ende und überträgt den Stand. Eine
   unvollständige alte Saison bricht ab und sagt, wie man sie von Hand
-  nachholt. Offen sind eingefrorene Kurve, Generalprobe und Texte. Feste Fristen: Saisonkonfiguration 2027 vor dem
-  Umschalten von OpenLigaDB (sonst alle 15 Minuten ein roter Lauf), der Schalter
-  vor dem 2027-06-30, der Refit vor dem 2027-07-15 (#107).
+  nachholt. Die eingefrorene Kurve startet auf dem übertragenen Stand
+  (`frozenBridgedFrom`). `rehearseSeasonChange.mjs` übt den Wechsel in einem
+  Testverzeichnis: `--from 2025` am echten Sommer 2026, `--from 2026` mit einer
+  erfundenen Saison 2027/28, **in der danach die Testsuite laufen muss**. Offen
+  sind die Texte (Phase 3) und der Wechsel selbst (Phase 4). Feste Fristen:
+  Saisonkonfiguration 2027 vor dem Umschalten von OpenLigaDB (sonst alle 15
+  Minuten ein roter Lauf), der Schalter vor dem 2027-06-30 (**in der neuen Saison
+  gibt es ohne ihn keinen Rückfall aufs Archiv**, auch die Ergebnisse stünden),
+  der Refit vor dem 2027-07-15 (#107).
 - **Die Live-Kurve im Artefakt beginnt bei Spieltag 1, nicht bei 0** (#100). Wer
   den Stand vor dem 1. Spieltag braucht, nimmt `withSeasonStart` (`halbserie.js`),
   das den Punkt 0 der eingefrorenen Kurve voranstellt. Ohne ihn fehlen
@@ -1287,6 +1293,11 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   einen neuen Test gegen `data/seasons/2026/**` schreibt, prüft zuerst, ob die
   Behauptung den nächsten Spieltag überlebt — die Sonde dafür ist billig
   (Spieltag einspielen, Suite laufen lassen, Datenstand zurücksetzen).
+  **Auch „2026 ist die laufende Saison“ ist so eine Behauptung** (2026-12-23):
+  14 Tests brauchten offene Spiele oder kommende Duelle aus dem committeten
+  Stand und hätten den Deploy am letzten Spieltag im Mai angehalten. Gefunden hat
+  sie die Generalprobe des Saisonwechsels. Zu einem konstruierten Zustand gehört
+  die passende Prognose: `outlookFor` im selben Harness rechnet sie.
   **Auch eine statistische Schwelle ist so eine Behauptung** (2026-09-06):
   `whatif.test.mjs` verlangte, dass beim Festsetzen eines Mittelfeldspiels
   über 60 % der Zellen „unverändert" lesen — kalibriert im August, gefallen bei

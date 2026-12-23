@@ -5,7 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
-import { preSeason } from "./harness/seasonStates.mjs";
+import { preSeason, outlookFor } from "./harness/seasonStates.mjs";
 import { buildLiveTimeline, targetsFromConfig } from "../../../pipeline/src/artefacts.mjs";
 import { findSnapshotAsOf } from "../../../pipeline/src/snapshots.mjs";
 
@@ -164,7 +164,13 @@ test("a mixed season would carry the pooling note on the page", () => {
 //  „Wichtigstes kommendes Spiel" (§4).
 // ---------------------------------------------------------------------------
 
-const upcoming = ctxFor(2026, "bl1");
+// Before the first match, with the forecast that belongs to it: the committed
+// season has no upcoming match left once it is over.
+const upcoming = (() => {
+  const season = preSeason(read("data/seasons/2026/bl1/season.json"));
+  const ctx = ctxFor(2026, "bl1", season);
+  return { ...ctx, outlook: outlookFor(season, { league: "bl1", ratings: ctx.outlook.ratings, config: ctx.config, params: PARAMS }) };
+})();
 
 test("the card ranks fixtures and names WHICH target it is about", () => {
   const html = strip(renderToStaticMarkup(React.createElement(WichtigstesSpiel, {
