@@ -6,6 +6,7 @@
  *   node pipeline/src/cli.mjs --season 2025 --as-of 2026-06-01
  *   node pipeline/src/cli.mjs --carry-forward-until 2026-08-15
  *   node pipeline/src/cli.mjs --no-ratings-fetch
+ *   node pipeline/src/cli.mjs --no-ratings-fetch --elo-bridge-until 2027-06-30
  *
  * --carry-forward-until lets clubs that clubelo has temporarily stopped listing
  * run on their last archived rating, bounded by that date and by a hard 42-day
@@ -19,6 +20,13 @@
  * Results therefore reach the app on their own schedule, and a clubelo outage
  * can no longer block them. The ratings workflow runs separately and is the only
  * thing that ever fetches or archives.
+ *
+ * --elo-bridge-until (results path only, epic #83) runs the forecast on ratings
+ * carried forward from the archived anchor over the league results clubelo has
+ * not booked, until that date. Anchor and start are named in data/elo-bridge.json
+ * (pipeline/src/eloBridgeRun.mjs); the bridged values never reach the archive.
+ * Like --carry-forward-until it is an incident instrument, set with a reason and
+ * an expiry and removed afterwards.
  *
  * The two override flags rebuild a COMPLETED season from clubelo's published
  * history. They are an explicit operator action — the scheduled workflow never
@@ -48,9 +56,10 @@ const seasonOverride = flag("season", null);
 const asOf = flag("as-of", null);
 const carryForwardUntil = flag("carry-forward-until", null);
 const fetchRatings = !process.argv.includes("--no-ratings-fetch");
+const eloBridgeUntil = flag("elo-bridge-until", null);
 
 try {
-  const result = await runUpdate({ dataDir, seasonOverride, asOf, carryForwardUntil, fetchRatings });
+  const result = await runUpdate({ dataDir, seasonOverride, asOf, carryForwardUntil, fetchRatings, eloBridgeUntil });
   // GitHub Actions reads this to decide whether to commit at all.
   if (process.env.GITHUB_OUTPUT) {
     const { appendFileSync } = await import("node:fs");

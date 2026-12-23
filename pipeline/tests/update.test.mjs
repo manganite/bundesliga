@@ -1035,3 +1035,175 @@ test("a run never backfills its own day, however much else it has to fill", asyn
     "the run should have backfilled earlier dates, or this test proves nothing",
   );
 });
+
+// ---------------------------------------------------------------------------
+//  THE ELO BRIDGE on the results path (epic #83, item 2.1).
+//
+//  The synthetic world: matchdays 1–3 played (2026-08-14/21/28, all 2:0 home
+//  wins), a complete daily snapshot archived on 2026-09-10 by the seed run.
+//  The bridge configuration anchors on that snapshot's CONTENT and books from
+//  2026-08-14, i.e. it treats the anchor as not containing any of the three
+//  matchdays — the situation of finding #85.
+// ---------------------------------------------------------------------------
+
+const LATER = new Date("2026-09-19T04:00:00.000Z");
+const noClubelo = async (url) => { throw new Error(`clubelo must not be contacted: ${url}`); };
+
+async function seededForBridge() {
+  const dataDir = await makeDataDir();
+  const seed = makeSources();
+  await runUpdate({ dataDir, fetchJson: seed.fetchJson, fetchText: seed.fetchText, now: NOW, log: silent });
+  const dir = resolveArchiveBase(dataDir, {});
+  const index = await readIndex(dir);
+  const daily = index.snapshots.find((sn) => sn.effectiveAt === NOW.toISOString().slice(0, 10));
+  const anchor = await readSnapshot(dir, daily.snapshotId);
+  return { dataDir, anchor };
+}
+
+async function writeBridgeConfig(dataDir, anchor, over = {}) {
+  await fs.writeFile(path.join(dataDir, "elo-bridge.json"), JSON.stringify({
+    schemaVersion: 1, season: SEASON, anchorContentHash: anchor.contentHash, resultsFrom: "2026-08-14", ...over,
+  }, null, 2));
+}
+
+const resultsRun = (dataDir, extra = {}) => runUpdate({
+  dataDir, fetchJson: makeSources().fetchJson, fetchText: noClubelo, now: LATER, fetchRatings: false, log: silent, ...extra,
+});
+
+/** Every file the run writes outside the archive, keyed by relative path. */
+async function written(dataDir) {
+  const out = {};
+  const walk = async (rel) => {
+    for (const e of await fs.readdir(path.join(dataDir, rel), { withFileTypes: true })) {
+      const r = path.join(rel, e.name);
+      if (e.isDirectory()) await walk(r);
+      else out[r] = await fs.readFile(path.join(dataDir, r), "utf8");
+    }
+  };
+  await walk("seasons");
+  out["meta.json"] = await fs.readFile(path.join(dataDir, "meta.json"), "utf8");
+  return out;
+}
+
+async function archiveFiles(dataDir) {
+  const dir = resolveArchiveBase(dataDir, {});
+  return { index: await fs.readFile(path.join(dir, "index.json"), "utf8"), files: (await fs.readdir(path.join(dir, "snapshots"))).sort() };
+}
+
+test("bridge ON: every club's forecast rating is carried over the three unbooked matchdays, and marked", async () => {
+  const { dataDir, anchor } = await seededForBridge();
+  await writeBridgeConfig(dataDir, anchor);
+  const r = await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  assert.equal(r.changed, true);
+
+  const { bridgeLeague } = await import("../src/eloBridgeRun.mjs");
+  for (const league of ["bl1", "bl2"]) {
+    const season = JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), league, "season.json"), "utf8"));
+    const want = bridgeLeague({ league, clubs: season.clubs, fixtures: season.fixtures, anchorRatings: anchor.ratings, resultsFrom: "2026-08-14" });
+    assert.equal(want.matches, 6, "three matchdays of two matches");
+    const outlook = JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), league, "outlook.json"), "utf8"));
+    for (const c of season.clubs) {
+      assert.ok(Object.is(outlook.ratings[c.clubId], want.ratings[c.clubId]), `${league} ${c.clubId}`);
+      assert.notEqual(outlook.ratings[c.clubId], anchor.ratings[c.clubId], "every club played, every rating moved");
+      assert.equal(outlook.ratingProvenance[c.clubId].provenance, "bridged");
+      assert.equal(outlook.ratingProvenance[c.clubId].bridgedMatches, 3);
+    }
+    assert.equal(outlook.ratingsBridge.matches, 6);
+    assert.equal(outlook.ratingsBridge.lastKickoff, "2026-08-28T15:30:00Z", "the last booked match, for the status line");
+    assert.equal(outlook.ratingsBridge.resultsFrom, "2026-08-14");
+    assert.equal(outlook.ratingsBridge.anchorContentHash, anchor.contentHash);
+    // The archive's date stays the stamp: the bridge is a computation on it, not a newer observation.
+    assert.equal(outlook.ratingsEffectiveAt, NOW.toISOString().slice(0, 10));
+  }
+  const meta = JSON.parse(await fs.readFile(path.join(dataDir, "meta.json"), "utf8"));
+  assert.equal(meta.ratingsBridge.anchorSnapshotId, anchor.snapshotId);
+  assert.deepEqual(Object.keys(meta.ratingsBridge.leagues), ["bl1", "bl2"]);
+});
+
+test("bridge ON writes nothing into the archive — counted on the files, not on a stub", async () => {
+  const { dataDir, anchor } = await seededForBridge();
+  await writeBridgeConfig(dataDir, anchor);
+  const before = await archiveFiles(dataDir);
+  await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  assert.deepEqual(await archiveFiles(dataDir), before);
+});
+
+test("without the switch the bridge configuration changes nothing, byte for byte", async () => {
+  const a = await seededForBridge();
+  const b = await seededForBridge();
+  await writeBridgeConfig(b.dataDir, b.anchor);
+  await resultsRun(a.dataDir);
+  await resultsRun(b.dataDir);
+  assert.deepEqual(await written(b.dataDir), await written(a.dataDir));
+});
+
+test("an anchor with other content switches the bridge off: the published rating wins, byte for byte", async () => {
+  const a = await seededForBridge();
+  const b = await seededForBridge();
+  await writeBridgeConfig(b.dataDir, b.anchor, { anchorContentHash: "0000000000000000" });
+  const lines = [];
+  await resultsRun(a.dataDir);
+  await resultsRun(b.dataDir, { eloBridgeUntil: "2027-06-30", log: (m) => lines.push(m) });
+  assert.deepEqual(await written(b.dataDir), await written(a.dataDir));
+  assert.ok(lines.some((m) => /elo bridge: off — clubelo content changed/.test(m)), lines.join("\n"));
+});
+
+test("with the switch and no match since resultsFrom the forecast numbers equal those without the bridge", async () => {
+  const a = await seededForBridge();
+  const b = await seededForBridge();
+  await writeBridgeConfig(b.dataDir, b.anchor, { resultsFrom: "2026-09-01" });
+  await resultsRun(a.dataDir);
+  await resultsRun(b.dataDir, { eloBridgeUntil: "2027-06-30" });
+  for (const league of ["bl1", "bl2"]) {
+    const read = async (d) => JSON.parse(await fs.readFile(path.join(d, "seasons", String(SEASON), league, "outlook.json"), "utf8"));
+    const plain = await read(a.dataDir);
+    const bridged = await read(b.dataDir);
+    assert.equal(bridged.ratingsBridge.matches, 0);
+    // Only the labels may differ; every number of the forecast is the same.
+    const strip = ({ ratingProvenance, ratingsBridge, ...rest }) => rest;
+    assert.deepEqual(strip(bridged), strip(plain));
+  }
+});
+
+test("the same content under a newer date keeps the bridge on (#85: a new date is not a new rating)", async () => {
+  const { dataDir, anchor } = await seededForBridge();
+  await writeBridgeConfig(dataDir, anchor);
+  // The ratings job archives today's snapshot — with exactly the stale content.
+  const { appendSnapshot } = await import("../src/snapshots.mjs");
+  await appendSnapshot(resolveArchiveBase(dataDir, {}), {
+    source: "clubelo", observedAt: LATER.toISOString(), effectiveAt: LATER.toISOString().slice(0, 10), ratings: anchor.ratings,
+  });
+  await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  const outlook = JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), "bl1", "outlook.json"), "utf8"));
+  assert.equal(outlook.ratingsBridge?.matches, 6);
+  assert.equal(outlook.ratingProvenance.Bayern.provenance, "bridged");
+});
+
+test("the switch's expiry: on the date the bridge runs, the day after it is off and the archive is used", async () => {
+  for (const [until, on] of [["2026-09-20", true], ["2026-09-19", true], ["2026-09-18", false]]) {
+    const { dataDir, anchor } = await seededForBridge();
+    await writeBridgeConfig(dataDir, anchor);
+    const lines = [];
+    await resultsRun(dataDir, { eloBridgeUntil: until, log: (m) => lines.push(m) });
+    const outlook = JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), "bl1", "outlook.json"), "utf8"));
+    assert.equal(outlook.ratingProvenance.Bayern.provenance, on ? "bridged" : "archived", until);
+    if (!on) assert.ok(lines.some((m) => /elo bridge: off — expired/.test(m)), until);
+  }
+});
+
+test("the switch without a configuration, or a configuration of another season, fails before anything is written", async () => {
+  const { dataDir, anchor } = await seededForBridge();
+  const before = await written(dataDir);
+  await assert.rejects(() => resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" }), /no elo-bridge\.json/);
+  await writeBridgeConfig(dataDir, anchor, { season: SEASON + 1 });
+  await assert.rejects(() => resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" }), /does not cross a season boundary/);
+  assert.deepEqual(await written(dataDir), before);
+});
+
+test("the switch on the ratings path is refused: the bridge belongs to the results path", async () => {
+  const { dataDir } = await seededForBridge();
+  await assert.rejects(
+    () => runUpdate({ dataDir, fetchJson: makeSources().fetchJson, fetchText: noClubelo, now: LATER, eloBridgeUntil: "2027-06-30", log: silent }),
+    /needs --no-ratings-fetch/,
+  );
+});

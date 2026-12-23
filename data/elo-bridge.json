@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "season": 2026,
+  "anchorContentHash": "70469cbfef058681",
+  "resultsFrom": "2026-08-07",
+  "decided": "2026-12-23",
+  "decision": "Epic #83, D5: der Start der Brücke ist explizit und geprüft.",
+  "evidence": "Der Inhalt 70469cbfef058681 steht unverändert in jedem archivierten Snapshot vom 2026-08-09 bis 2026-08-31. Von den 36 Ligaspielen der Saison 2026/27 bis 2026-08-31 (BL2-Spieltage 1–4, BL1-Spieltag 1) hat keines beide Klubs gegenüber dem letzten vollständigen Snapshot vor dem Anstoß bewegt. Der Anker ist inhaltlich ein Vorsaison-Stand; die Brücke verbucht deshalb jedes Ligaspiel ab dem Saisonstart 2026-08-07. Befund: Issue #85. Nachgerechnet von pipeline/tests/eloBridgeConfig.test.mjs."
+}

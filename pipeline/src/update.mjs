@@ -40,6 +40,9 @@ import {
   resolveMissingClubs, groupFixturesByClub, evaluateCarryForward, latestArchivedRating,
   CARRIED_PROVENANCE, dayDiff,
 } from "./carryForward.mjs";
+import {
+  readBridgeConfig, bridgeDecision, bridgeLeague, EloBridgeError, BRIDGED_PROVENANCE,
+} from "./eloBridgeRun.mjs";
 
 export const LEAGUES = ["bl1", "bl2"];
 
@@ -270,8 +273,16 @@ export async function runUpdate({
   // reads the archive and already picks the newest snapshot strictly before each
   // kickoff, so its provenance stays correct on its own.
   fetchRatings = true,
+  // THE ELO BRIDGE (epic #83). A date: until then, on the results path, the
+  // forecast runs on ratings carried forward from the archived anchor over the
+  // league results clubelo has not booked (eloBridgeRun.mjs). null = off,
+  // exactly the behaviour without it.
+  eloBridgeUntil = null,
   log = (m) => process.stderr.write(`${m}\n`),
 } = {}) {
+  if (eloBridgeUntil && fetchRatings) {
+    throw new EloBridgeError("--elo-bridge-until belongs to the results path; it needs --no-ratings-fetch");
+  }
   const observedAt = now.toISOString();
   // `asOf` lets an operator rebuild a COMPLETED season from clubelo's published
   // history — V2 groundwork, and the only way to exercise the full pipeline
@@ -332,6 +343,21 @@ export async function runUpdate({
   const archiveIndex = await readIndex(ratingsDir);
   const todayArchived = findSnapshotOn(archiveIndex, today, "clubelo");
 
+  // Decided BEFORE the ratings are chosen, because an active bridge anchors on
+  // the newest complete snapshot even when today's date is archived: clubelo
+  // has delivered newly dated snapshots with unchanged content (#85), and such
+  // a snapshot must not quietly switch the bridge off.
+  let bridge = null;
+  if (eloBridgeUntil) {
+    const config = await readBridgeConfig(dataDir);
+    const anchor = await newestCompleteSnapshot(
+      archiveIndex, [...allClubs.keys()], (id) => readSnapshot(ratingsDir, id),
+    );
+    const decision = bridgeDecision({ until: eloBridgeUntil, today, config, season: detected.season, anchor });
+    log(`elo bridge: ${decision.active ? "ON" : "off"} — ${decision.reason}`);
+    if (decision.active) bridge = { anchor, config };
+  }
+
   let ratings;
   let missing;
   // The date the forecast's ratings actually carry. `today` while clubelo is
@@ -339,7 +365,15 @@ export async function runUpdate({
   // shows in its status line, so it is derived here once and never guessed.
   let ratingsEffectiveAt = today;
 
-  if (!fetchRatings && !todayArchived) {
+  if (bridge) {
+    // The anchor's own values first: everything up to and including the
+    // verification below is about what clubelo published. The bridged values
+    // replace them only after it (step 4b).
+    ratings = { ...bridge.anchor.ratings };
+    missing = [];
+    ratingsEffectiveAt = bridge.anchor.effectiveAt;
+    log(`ratings anchored on the archive (${bridge.anchor.effectiveAt}) — clubelo not contacted this run`);
+  } else if (!fetchRatings && !todayArchived) {
     // RESULTS RUN WITHOUT CLUBELO (Brief 34). The newest COMPLETE snapshot in
     // the archive stands in — complete in the sense that it covers every club of
     // both leagues, because a thin snapshot is worse than an old one and that
@@ -482,6 +516,45 @@ export async function runUpdate({
     log("  note: the rating-direction gate had nothing to check — no snapshot pair brackets a decisive result yet");
   }
 
+  // --- 4b. the bridge replaces the anchor's values (epic #83) ---------------
+  // Computed values, never observations: they go into the forecast and are
+  // marked `bridged`, and they never reach the archive (step 5 is skipped).
+  let ratingsBridge = null;
+  if (bridge) {
+    const perLeague = {};
+    for (const league of LEAGUES) {
+      const r = bridgeLeague({
+        league,
+        clubs: seasons[league].clubs,
+        fixtures: seasons[league].fixtures,
+        anchorRatings: bridge.anchor.ratings,
+        resultsFrom: bridge.config.resultsFrom,
+      });
+      for (const c of seasons[league].clubs) {
+        ratings[c.clubId] = r.ratings[c.clubId];
+        ratingProvenance[c.clubId] = {
+          provenance: BRIDGED_PROVENANCE,
+          effectiveAt: bridge.anchor.effectiveAt,
+          ageDays: dayDiff(bridge.anchor.effectiveAt, today),
+          anchorSnapshotId: bridge.anchor.snapshotId,
+          resultsFrom: bridge.config.resultsFrom,
+          bridgedMatches: r.matchCount[c.clubId],
+        };
+      }
+      perLeague[league] = { matches: r.matches, lastKickoff: r.lastKickoff };
+      log(`elo bridge ${league}: ${r.matches} league match(es) booked since ${bridge.config.resultsFrom}`);
+    }
+    // What the app needs to say what the forecast rests on. A pure function of
+    // the inputs, so it cannot make a rerun differ.
+    ratingsBridge = {
+      anchorSnapshotId: bridge.anchor.snapshotId,
+      anchorEffectiveAt: bridge.anchor.effectiveAt,
+      anchorContentHash: bridge.anchor.contentHash,
+      resultsFrom: bridge.config.resultsFrom,
+      leagues: perLeague,
+    };
+  }
+
   // --- 5. archive. Idempotent, atomic, append-only. -------------------------
   const changes = [];
   let backfill = null;
@@ -524,7 +597,7 @@ export async function runUpdate({
   // carried value because clubelo was unreachable — and `appendSnapshot` would
   // throw on empty ratings, so this is a guard, not a nicety. It is also the
   // rule the archive has always had: it records what clubelo actually published.
-  if (!ratingsAreLive || Object.keys(observedRatings).length === 0) {
+  if (bridge || !ratingsAreLive || Object.keys(observedRatings).length === 0) {
     log("no live rating this run — nothing archived");
   } else {
     const appended = await appendSnapshot(ratingsDir, {
@@ -623,6 +696,9 @@ export async function runUpdate({
       // app shows it; it is the whole reason the forecast may go on being
       // recomputed while clubelo is unreachable instead of freezing.
       ratingsEffectiveAt,
+      // Present only while the bridge runs, so an outlook without it stays
+      // byte-identical to what it was before the bridge existed.
+      ...(ratingsBridge ? { ratingsBridge: { ...ratingsBridge, leagues: undefined, ...ratingsBridge.leagues[league] } } : {}),
     };
     if (await writeIfChanged(path.join(dir, "outlook.json"), stable(outlook))) {
       changes.push(`${league} current outlook`);
@@ -786,6 +862,7 @@ export async function runUpdate({
     // A DATE, not a timestamp: clubelo publishes one snapshot per day, so an
     // hour here would suggest a precision the source does not have.
     ratingsEffectiveAt,
+    ...(ratingsBridge ? { ratingsBridge } : {}),
     dataHash: sha(LEAGUES.map((l) => stable(seasons[l].fixtures)).join("")),
     lastChanges: changes,
   };
