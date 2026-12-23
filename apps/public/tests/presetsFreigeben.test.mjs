@@ -13,6 +13,7 @@ import {
   fixtureModel,
   duelTargetsByFixture,
 } from "../src/lib/season.js";
+import { duelHighlightCaption } from "../src/lib/archive.js";
 import {
   predictMatch,
   effectiveParams,
@@ -383,7 +384,8 @@ test("the surprise definition is anchored verbatim in the preset captions", () =
 });
 
 test("the duel caption half-sentence is present on the what-if list", () => {
-  // Rendered as the Card caption over the fixture list.
+  // Rendered as the caption over the fixture list, from the shared function.
   const src = fs.readFileSync(path.join(REPO, "apps/public/src/pages/Szenarien.jsx"), "utf8");
-  assert.match(src, /Hervorgehoben: direkte Duelle \(beide Klubs ≥ 10 % auf dasselbe Ziel\)\./);
+  assert.match(src, /duelHighlightCaption\(ctx/);
+  assert.match(duelHighlightCaption({ isArchive: false }), /^Hervorgehoben: direkte Duelle \(beide Klubs ≥ 10 % auf dasselbe Ziel\)\.$/);
 });

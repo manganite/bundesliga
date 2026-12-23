@@ -3,7 +3,7 @@ import { Card, Empty } from "../components/ui.jsx";
 import FixturePrediction, { favouriteOf } from "../components/FixturePrediction.jsx";
 import DuelChip, { duelStripeColor } from "../components/DuelChip.jsx";
 import LeagueTable from "../components/LeagueTable.jsx";
-import { DUEL_ARCHIVE_CAPTION } from "../lib/archive.js";
+import { duelHighlightCaption } from "../lib/archive.js";
 import Tabs from "../components/Tabs.jsx";
 import { useScenario } from "../hooks/useScenario.js";
 import {
@@ -209,9 +209,7 @@ function WasWaereWenn({ ctx, remaining }) {
       </div>
 
       <p className="caption" style={{ marginBottom: "0.3rem" }}>
-        {ctx.isArchive
-          ? DUEL_ARCHIVE_CAPTION
-          : "Hervorgehoben: direkte Duelle (beide Klubs ≥ 10 % auf dasselbe Ziel)."}
+        {duelHighlightCaption(ctx)}
       </p>
       <div className="table-scroll">
         <table className="data">

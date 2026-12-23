@@ -8,7 +8,8 @@ import { currentTable, orderWithinSharedRanks, scheduleStrength, pendingDuels, p
 import Relegation from "../components/Relegation.jsx";
 import { percent, integer, signedInt, rating } from "../lib/format.js";
 import { remainingFixtures } from "../lib/data.js";
-import { HALVES, halfBoundary, halfSeasonTable, bridgedFrom, withSeasonStart } from "../lib/halbserie.js";
+import { isRetrospective } from "../lib/archive.js";
+import { HALVES, halfBoundary, halfSeasonTable, bridgedFrom, duelTimeline } from "../lib/halbserie.js";
 import { effectiveParams } from "../../../../packages/engine/src/model.mjs";
 
 const HEAT_STEPS = ["--heat-0", "--heat-1", "--heat-2", "--heat-3", "--heat-4", "--heat-5"];
@@ -81,8 +82,8 @@ export default function TabelleUndPrognose({ ctx }) {
   // frozen; live: the live one) with real results joined on.
   const pending = useMemo(() => pendingDuels(ctx), [ctx]);
   const played = useMemo(
-    () => playedDuels(season, ctx.isArchive ? ctx.timeline : withSeasonStart(ctx.timelineLive, ctx.timeline), leagueConfig),
-    [season, ctx.isArchive, ctx.timeline, ctx.timelineLive, leagueConfig],
+    () => playedDuels(season, duelTimeline(ctx), leagueConfig),
+    [season, ctx, leagueConfig],
   );
 
   // §2: Gesamt / Hinrunde / Rückrunde over the REAL table. The projected end
@@ -217,7 +218,7 @@ export default function TabelleUndPrognose({ ctx }) {
 
         <Relegation playoff={playoff} league={league} nameOf={nameOf} />
 
-        <DirekteDuelle pending={pending} played={played} leagueConfig={leagueConfig} nameOf={nameOf} isArchive={ctx.isArchive} bridged={Boolean(bridgedFrom(ctx.timelineLive))} />
+        <DirekteDuelle pending={pending} played={played} leagueConfig={leagueConfig} nameOf={nameOf} isArchive={ctx.isArchive} retrospective={isRetrospective(ctx)} bridged={Boolean(bridgedFrom(ctx.timelineLive))} />
 
         <Card
           title="Restprogramm-Schwere"

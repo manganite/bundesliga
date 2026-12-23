@@ -19,6 +19,7 @@ import { performanceVsExpectation } from "../../../../packages/engine/src/metric
 import { rulesFrom } from "./season.js";
 import { playedFixtures, remainingFixtures } from "./data.js";
 import { dateDay } from "./format.js";
+import { isRetrospective } from "./archive.js";
 
 /** The configured half-season boundary, or null when the season has none. */
 export const halfBoundary = (leagueConfig) => leagueConfig?.herbstmeisterUntilMatchday ?? null;
@@ -222,6 +223,14 @@ export function withSeasonStart(timelineLive, timeline) {
   const start = timeline?.label?.degraded ? null : timeline?.points?.find((p) => p.matchday === 0);
   return start ? { ...timelineLive, points: [start, ...timelineLive.points] } : timelineLive;
 }
+
+/**
+ * The curve a season's played duels are read from: the live one, which is what
+ * the app went by before each matchday, except where the forecasts were
+ * reconstructed afterwards and only the frozen one exists as a claim (#106).
+ */
+export const duelTimeline = (ctx) =>
+  isRetrospective(ctx) ? ctx.timeline : withSeasonStart(ctx.timelineLive, ctx.timeline);
 
 /**
  * Which timeline an anchor comparison should read, and what may honestly be

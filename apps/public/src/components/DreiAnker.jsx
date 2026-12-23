@@ -1,6 +1,6 @@
 import { Card } from "./ui.jsx";
 import { percent } from "../lib/format.js";
-import { retrospectiveLabel } from "../lib/archive.js";
+import { retrospectiveLabel, isRetrospective } from "../lib/archive.js";
 import { anchorSource, halfBoundary } from "../lib/halbserie.js";
 import { currentTable } from "../lib/season.js";
 import { remainingFixtures } from "../lib/data.js";
@@ -32,7 +32,7 @@ import { remainingFixtures } from "../lib/data.js";
  * @param {object} p.target  the selected target from `targetList(leagueConfig)`
  */
 export default function DreiAnker({ ctx, target }) {
-  const { season, leagueConfig, nameOf, timeline, timelineLive, isArchive, params } = ctx;
+  const { season, leagueConfig, nameOf, timeline, timelineLive, params } = ctx;
   if (!target) return null;
   // The season must be over. `remainingFixtures` asks the season file, not the
   // calendar — a postponed final fixture keeps the season open, and so does this.
@@ -91,7 +91,7 @@ export default function DreiAnker({ ctx, target }) {
             : "Die Ratings sind über die ganze Saison eingefroren; die Verschiebung zwischen den "
               + "Ankern stammt damit aus den Ergebnissen. Was aktuelle Ratings zusätzlich bewirkt "
               + "hätten, misst diese Kurve nicht."}
-          {isArchive ? ` ${retrospectiveLabel(params?.procedureVersion)}` : ""}
+          {isRetrospective(ctx) ? ` ${retrospectiveLabel(params?.procedureVersion)}` : ""}
         </p>
       }
     >

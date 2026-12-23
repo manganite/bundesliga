@@ -25,6 +25,8 @@
  *
  *   // The unchanged procedure refitted on the newest 15 completed seasons.
  *   "productionFit": { "BASE_TOTAL": 0.0, ... },
+ *   // Its training window, inclusive starting years. Required with productionFit.
+ *   "window": { "from": 2012, "to": 2026, "seasons": 15 },
  *
  *   // Only when the lab commit changed: the new code fitted on the INCUMBENT'S
  *   // EXACT WINDOW, for the escape-hatch reproduction check.
@@ -69,6 +71,9 @@ const fail = (message) => {
   process.exit(1);
 };
 
+/** 2026 -> "2026/27", the form the app reads back. */
+const seasonLabel = (year) => `${year}/${String((year + 1) % 100).padStart(2, "0")}`;
+
 const lab = JSON.parse(await fs.readFile(path.resolve(labOutputPath), "utf8"));
 const tolerances = JSON.parse(await fs.readFile(path.join(ROOT, "data", "refit-tolerances.json"), "utf8"));
 const shipped = JSON.parse(await fs.readFile(path.join(ROOT, "data", "season-params.json"), "utf8"));
@@ -81,6 +86,11 @@ const incumbentHyper = shipped.provenance?.hyperparameters ?? {
 
 if (!incumbentCommit) fail("the shipped season-params.json carries no labCommit — code provenance is not optional");
 if (!lab.labCommit) fail("the lab output carries no labCommit");
+// The app names the training window to the reader and marks the seasons inside it
+// (Methodik, Modellgüte): new parameters must never travel under the old window.
+if (lab.productionFit && !(Number.isInteger(lab.window?.from) && Number.isInteger(lab.window?.to) && Number.isInteger(lab.window?.seasons))) {
+  fail("the lab output carries new parameters but no training window (window.from, window.to, window.seasons)");
+}
 
 // --- reproduction check, only when the commit changed ------------------------
 let reproduction = null;
@@ -149,7 +159,8 @@ if (lab.productionFit) {
       labCommit: lab.labCommit,
       hyperparameters: lab.hyperparameters ?? incumbentHyper,
       fitDate: new Date().toISOString().slice(0, 10),
-      fitSeasonCount: tolerances.windowProvenance.seasons,
+      fitSeasons: `${seasonLabel(lab.window.from)}–${seasonLabel(lab.window.to)}`,
+      fitSeasonCount: lab.window.seasons,
     },
     params: lab.productionFit,
   };

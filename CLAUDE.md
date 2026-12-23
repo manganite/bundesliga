@@ -1097,7 +1097,9 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     aus `data/relegation.json`, unwahrscheinlichster Moment = Meister an seinem
     Titel-Tief, größte Überraschung = Surprisal-Max). Zwei verankerte
     Ehrlichkeitssätze in `lib/archive.js`: Retrospektiv-Label (Verlauf, §4.2) und
-    In-sample-Pflicht (Modellgüte, §4.1); der Szenarien-Explainer bekommt den
+    In-sample-Pflicht (Modellgüte, §4.1) — beide hängen an der **Saison**, nicht an
+    „ist Archiv“ (#106): am Trainingsfenster aus `season-params.json` bzw. daran, ob
+    alle Pre-Match-Einträge `backfilled` sind; der Szenarien-Explainer bekommt den
     Archiv-Halbsatz „(hier: die Ratings vom Saisonende)". Heatmap verbirgt sich im
     Endzustand (`remainingCount === 0`). Annotationsstruktur: `config.annotation`
     (leer = rendert nichts, §5). `relegation.json` wird jetzt synchronisiert und in
