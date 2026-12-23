@@ -1,12 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import {
   decideProcess, checkReproduction, classOf, PROCESS_A, PROCESS_B, RefitError,
 } from "../src/refit/decide.mjs";
 import { foldMeans, applyGates, mergeDecision, GateError } from "../src/refit/gates.mjs";
 import { buildPullRequestBody } from "../src/refit/report.mjs";
+import { fitWindow } from "../../apps/public/src/lib/archive.js";
 
 const tolerances = JSON.parse(
   fs.readFileSync(path.resolve(import.meta.dirname, "../../data/refit-tolerances.json"), "utf8"),
@@ -292,4 +295,36 @@ test("a failed reproduction is shown with its pre-committed bounds", () => {
   assert.match(body, /nicht bestanden/);
   assert.match(body, /HOME_ADV/);
   assert.match(body, /vor.{0,3} diesem Lauf/);
+});
+
+// ---------------------------------------------------------------------------
+//  The proposed file names the window its parameters were fitted on (#106)
+// ---------------------------------------------------------------------------
+
+function propose(lab) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "bl-refit-"));
+  fs.writeFileSync(path.join(dir, "lab.json"), JSON.stringify({
+    labCommit: shipped.provenance.labCommit,
+    monitoring: { season: 2026, matches: 612, logLoss: 0.98, brier: 0.59, rps: 0.19, ece: 2.4 },
+    productionFit: shipped.params,
+    ...lab,
+  }));
+  const run = spawnSync(process.execPath, [
+    path.resolve(import.meta.dirname, "../src/refit/cli.mjs"), "--lab-output", path.join(dir, "lab.json"), "--out", dir,
+  ], { encoding: "utf8", env: { ...process.env, GITHUB_OUTPUT: "" } });
+  const file = path.join(dir, "season-params.json");
+  return { run, proposed: fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null };
+}
+
+test("a refit moves the training window the app reads, and refuses parameters without one", () => {
+  const { run, proposed } = propose({ window: { from: 2012, to: 2026, seasons: 15 } });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(proposed.provenance.fitSeasons, "2012/13–2026/27");
+  assert.equal(proposed.provenance.fitSeasonCount, 15);
+  assert.deepEqual(fitWindow(proposed), { from: 2012, to: 2026 }, "in the form the app reads back");
+
+  const without = propose({});
+  assert.equal(without.run.status, 1);
+  assert.match(without.run.stderr, /new parameters but no training window/);
+  assert.equal(without.proposed, null, "nothing written");
 });

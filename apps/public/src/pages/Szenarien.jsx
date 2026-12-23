@@ -4,7 +4,6 @@ import FixturePrediction, { favouriteOf } from "../components/FixturePrediction.
 import DuelChip, { duelStripeColor } from "../components/DuelChip.jsx";
 import LeagueTable from "../components/LeagueTable.jsx";
 import { duelHighlightCaption } from "../lib/archive.js";
-import { bridgedFrom } from "../lib/halbserie.js";
 import Tabs from "../components/Tabs.jsx";
 import { useScenario } from "../hooks/useScenario.js";
 import {
@@ -210,7 +209,7 @@ function WasWaereWenn({ ctx, remaining }) {
       </div>
 
       <p className="caption" style={{ marginBottom: "0.3rem" }}>
-        {duelHighlightCaption(ctx, Boolean(bridgedFrom(ctx.timelineLive)))}
+        {duelHighlightCaption(ctx)}
       </p>
       <div className="table-scroll">
         <table className="data">

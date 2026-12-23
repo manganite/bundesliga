@@ -69,13 +69,15 @@ export const DUEL_PLAYED_BRIDGED_NOTE =
 /**
  * The caption over a fixture list that highlights duels (Spieltage, Szenarien).
  * Live: read off today's forecast. Reconstructed season: the archive caption. A
- * finished season whose forecasts were real: the state before each matchday.
+ * finished season whose forecasts were real: the state before each matchday. It
+ * says nothing about percentages or results: the lists below show other ones
+ * than the duel card, or the reader's own.
  */
-export function duelHighlightCaption(ctx, bridged) {
+export function duelHighlightCaption(ctx) {
   if (isRetrospective(ctx)) return DUEL_ARCHIVE_CAPTION;
-  if (!ctx.isArchive) return "Hervorgehoben: direkte Duelle (beide Klubs ≥ 10 % auf dasselbe Ziel).";
-  return "Hervorgehoben: direkte Duelle (beide Klubs vor dem Spieltag ≥ 10 % auf dasselbe Ziel). "
-    + (bridged ? DUEL_PLAYED_BRIDGED_NOTE : DUEL_PLAYED_NOTE);
+  return ctx.isArchive
+    ? "Hervorgehoben: direkte Duelle (beide Klubs ≥ 10 % auf dasselbe Ziel, nach dem Rechnungsstand vor dem Spieltag)."
+    : "Hervorgehoben: direkte Duelle (beide Klubs ≥ 10 % auf dasselbe Ziel).";
 }
 
 /**
