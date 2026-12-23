@@ -12,6 +12,7 @@
 import { readFileSync } from "node:fs";
 import { bridgeDelta, bridgeRatings, expected } from "./eloBridge.mjs";
 import { loadAllTraining, isClean, fitRule, fitHome, LEAGUES } from "./eloBridgeFit.mjs";
+import { carryIntoSeason, meanOfLeavers } from "./seasonCarry.mjs";
 import { effectiveParams, predictMatch, tendencyOf } from "../../packages/engine/src/model.mjs";
 
 const DATA = loadAllTraining();
@@ -73,8 +74,9 @@ export function promotions(rule) {
 // ---------------------------------------------------------------------------
 
 export const NEWCOMER = {
-  "Mittel der Absteiger": ({ down }) => down,
-  "BL2-Mittel minus Abstand": ({ rest, offset }) => rest + offset,
+  "Mittel der Absteiger": () => meanOfLeavers,
+  "BL2-Mittel minus Abstand": (offset) => ({ ratings, next }) =>
+    mean(next.bl2.filter((c) => ratings[c] !== undefined).map((c) => ratings[c])) + offset,
 };
 
 export function longRun(years, newcomer, proms) {
@@ -89,14 +91,9 @@ export function longRun(years, newcomer, proms) {
     let ratings = Object.assign({}, ...LEAGUES.map((l) => startOf(l, anchor)));
     for (let s = anchor; s <= target; s++) {
       if (s > anchor) {
-        const now = clubsOf(s);
-        const bl2 = Object.keys(startOf("bl2", s));
-        const start = newcomer({
-          down: mean(Object.keys(ratings).filter((c) => !now.has(c)).map((c) => ratings[c])),
-          rest: mean(bl2.filter((c) => ratings[c] !== undefined).map((c) => ratings[c])),
-          offset,
-        });
-        ratings = Object.fromEntries([...now].map((c) => [c, ratings[c] ?? start]));
+        // The SAME function the pipeline will run (seasonCarry.mjs).
+        const next = Object.fromEntries(LEAGUES.map((l) => [l, Object.keys(startOf(l, s))]));
+        ratings = carryIntoSeason({ ratings, next, startValue: newcomer(offset) }).ratings;
       }
       for (const l of LEAGUES) {
         const model = effectiveParams(MODEL, { league: l });
