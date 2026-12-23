@@ -6,7 +6,7 @@ import ChartTooltip from "../components/ChartTooltip.jsx";
 import Halbzeitbilanz from "../components/Halbzeitbilanz.jsx";
 import { HitAreas, useActivePoint, YAxisTitle } from "../components/ChartInteractive.jsx";
 import { currentTable, scoredMatches, scoredMatchesFrozen, ratingAgeEntries, rulesFrom, nonCarriedScored } from "../lib/season.js";
-import { IN_SAMPLE_NOTE } from "../lib/archive.js";
+import { inSampleNote } from "../lib/archive.js";
 import { percent, number, integer, signedInt, signed, pp, points, dateDay } from "../lib/format.js";
 import { outcomeColor, perfColor } from "../lib/colors.js";
 import { tendencyOf } from "../../../../packages/engine/src/model.mjs";
@@ -35,8 +35,9 @@ import {
  * than one that says so. Cards hide (§7); the page keeps one honest sentence.
  */
 export default function Modellguete({ ctx }) {
-  const { season, outlook, timeline, prematch, params, league, leagueLabel, leagueConfig, nameOf, isArchive, staleContent } = ctx;
+  const { season, outlook, timeline, prematch, params, league, leagueLabel, leagueConfig, nameOf, staleContent } = ctx;
   const [expert, setExpert] = useState(false);
+  const inSample = inSampleNote(params, season.season);
 
   const played = useMemo(() => playedFixtures(season.fixtures), [season]);
   const scored = useMemo(
@@ -73,7 +74,7 @@ export default function Modellguete({ ctx }) {
 
       {/* §V2b.1 §4.1: a backward look INSIDE the training window is not an
           independent test of the model. Shown wherever historical quality is. */}
-      {isArchive ? <p className="banner warn" role="note">{IN_SAMPLE_NOTE}</p> : null}
+      {inSample ? <p className="banner warn" role="note">{inSample}</p> : null}
       {completeness ? (
         <p className="banner warn" role="note">{staleRatingNote(completeness, staleContent.resultsFrom)}</p>
       ) : null}

@@ -64,7 +64,7 @@ const byTargetMap = (list) => {
   return m;
 };
 
-export default function DirekteDuelle({ pending = [], played = [], leagueConfig, nameOf, isArchive = false, bridged = false }) {
+export default function DirekteDuelle({ pending = [], played = [], leagueConfig, nameOf, isArchive = false, retrospective = isArchive, bridged = false }) {
   if (!pending.length && !played.length) return null; // §7: nothing to say → hide.
 
   const pendingBy = byTargetMap(pending);
@@ -108,7 +108,7 @@ export default function DirekteDuelle({ pending = [], played = [], leagueConfig,
   // games" line pre-nothing-remaining, no played-note when nothing is played.
   const hasPending = pending.length > 0;
   const hasPlayed = played.length > 0;
-  const caption = isArchive
+  const caption = retrospective
     ? DUEL_ARCHIVE_CAPTION
     : [
       hasPending ? "Verbleibende Spiele, in denen beide Klubs mindestens 10 % Chance auf dasselbe Ziel haben." : null,

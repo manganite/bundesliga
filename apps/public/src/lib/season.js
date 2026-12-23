@@ -12,6 +12,7 @@ import {
 } from "../../../../packages/engine/src/metrics.mjs";
 import { missingLeagueMatches } from "../../../../packages/engine/src/modelQuality.mjs";
 import { playedFixtures, remainingFixtures } from "./data.js";
+import { duelTimeline } from "./halbserie.js";
 
 export function rulesFrom(leagueConfig) {
   return {
@@ -182,7 +183,7 @@ export function historicalDuels(season, timeline, leagueConfig, theta = 0.1) {
 /** The season's duel list from the right source — live outlook or archive timeline. */
 export function seasonDuels(ctx, theta = 0.1) {
   return ctx.isArchive
-    ? historicalDuels(ctx.season, ctx.timeline, ctx.leagueConfig, theta)
+    ? historicalDuels(ctx.season, duelTimeline(ctx), ctx.leagueConfig, theta)
     : duels(ctx.season, ctx.outlook, ctx.leagueConfig, theta);
 }
 

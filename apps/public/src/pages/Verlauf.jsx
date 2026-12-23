@@ -7,7 +7,7 @@ import { HalfSeasonMarker, HitAreas, useActivePoint, YAxisTitle } from "../compo
 import { targetList, scoredMatches, matchdaySurprises, verlaufSeries, pausedTimelineMatchday } from "../lib/season.js";
 import { halfBoundary, bridgedFrom } from "../lib/halbserie.js";
 import DreiAnker from "../components/DreiAnker.jsx";
-import { retrospectiveLabel } from "../lib/archive.js";
+import { retrospectiveLabel, isRetrospective } from "../lib/archive.js";
 import { effectiveContenders } from "../../../../packages/engine/src/metrics.mjs";
 import { percent, number, pp, dateDay } from "../lib/format.js";
 
@@ -35,7 +35,7 @@ const CURVE_LABEL = {
 };
 
 export default function Verlauf({ ctx }) {
-  const { timeline, timelineLive, leagueConfig, nameOf, leagueLabel, isArchive, params, season, prematch, league } = ctx;
+  const { timeline, timelineLive, leagueConfig, nameOf, leagueLabel, params, season, prematch, league } = ctx;
   const targets = targetList(leagueConfig);
   const [targetId, setTargetId] = useState(targets[0]?.id);
 
@@ -100,9 +100,9 @@ export default function Verlauf({ ctx }) {
         bei unveränderter Saisonstart-Stärke.
       </p>
 
-      {/* §V2b.1 §3/§4.2: every historical timeline is labelled a retrospective
+      {/* §V2b.1 §3/§4.2: every RECONSTRUCTED timeline is labelled a retrospective
           replay with today's parameters, not the forecast made at the time. */}
-      {isArchive ? (
+      {isRetrospective(ctx) ? (
         <p className="banner" role="note">{retrospectiveLabel(params?.procedureVersion)}</p>
       ) : null}
 

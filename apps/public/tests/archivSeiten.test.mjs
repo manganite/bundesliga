@@ -5,6 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
+import { throughMatchday } from "./harness/seasonStates.mjs";
 
 // ============================================================================
 //  V2b.1 §3/§4 — archive page behaviour and the two anchored honesty sentences.
@@ -16,7 +17,7 @@ import { harness } from "./harness/build.mjs";
 const REPO = path.resolve(import.meta.dirname, "../../..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(REPO, p), "utf8"));
 const strip = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-const { Verlauf, Modellguete, Explainer, Uebersicht } = await harness();
+const { Verlauf, Modellguete, Explainer, Uebersicht, TabelleUndPrognose, Spieltage, Szenarien } = await harness();
 
 function ctxFor(year, league, isArchive) {
   const config = read(`data/seasons/${year}/config.json`);
@@ -53,11 +54,19 @@ test("§4.2: a missing parameter version drops the clause, never shows the word 
   assert.match(noVersion, /heutigen Parametern — nicht die damalige Vorhersage/);
 });
 
-test("§4.1: the in-sample note appears on an archive Modellgüte, not on the live one", () => {
+test("§4.1: the in-sample note follows the training window of the shipped parameters (#106)", async () => {
+  // A fact about the season, not about its being over — the live flag does not matter.
   const archive = strip(renderToStaticMarkup(React.createElement(Modellguete, { ctx: ctxFor(2015, "bl1", true) })));
   assert.match(archive, /Trainingsfenster der heutigen Parameter — Rückblicke in diesem Fenster sind keine unabhängige Prüfung des Modells/);
-  const live = strip(renderToStaticMarkup(React.createElement(Modellguete, { ctx: ctxFor(2015, "bl1", false) })));
-  assert.doesNotMatch(live, /Trainingsfenster der heutigen Parameter/);
+  const { fitWindow, inSampleNote } = await import("../src/lib/archive.js");
+  const params = read("data/season-params.json");
+  assert.ok(fitWindow(params), "the shipped window must be readable, or the note vanishes silently");
+  const withWindow = (fitSeasons) => ({ ...params, provenance: { ...params.provenance, fitSeasons } });
+  const w = withWindow("2011/12–2025/26");
+  assert.deepEqual([2010, 2011, 2025, 2026].map((y) => inSampleNote(w, y) !== null), [false, true, true, false]);
+  // After the refit of 2027 the season 2026/27 has become training data.
+  assert.match(inSampleNote(withWindow("2012/13–2026/27"), 2026), /^2012\/13–2026\/27 ist das Trainingsfenster/);
+  assert.equal(inSampleNote(withWindow("2012/13–2026/27"), 2011), null);
 });
 
 test("§3: the scenario ratings-do-not-rewind clause gains the archive half-sentence", () => {
@@ -98,4 +107,45 @@ test("the Saisonbilanz also renders for BL2 (Aufstieg as the title target)", () 
 test("the live Übersicht is NOT the Saisonbilanz", () => {
   const html = strip(renderToStaticMarkup(React.createElement(Uebersicht, { ctx: ctxFor(2015, "bl1", false) })));
   assert.doesNotMatch(html, /Saisonbilanz/);
+});
+
+// ---------------------------------------------------------------------------
+//  2026/27 once it is over and 2027/28 is the newest season (#106): an archive
+//  season whose forecasts were made before the matches.
+// ---------------------------------------------------------------------------
+
+/** 2026/27 as an archive season, with every match played — a constructed state. */
+function finished2026(league = "bl1") {
+  const base = ctxFor(2026, league, true);
+  return {
+    ...base,
+    season: throughMatchday(base.season, 34),
+    timelineLive: read(`data/seasons/2026/${league}/timeline-live.json`),
+  };
+}
+const page = (Component, ctx) => strip(renderToStaticMarkup(React.createElement(Component, { ctx })));
+
+test("an archive season with real forecasts is not called a retrospective model run", async () => {
+  const { isRetrospective, DUEL_ARCHIVE_CAPTION } = await import("../src/lib/archive.js");
+  const ctx = finished2026();
+  assert.equal(isRetrospective(ctx), false);
+  assert.equal(isRetrospective(ctxFor(2025, "bl1", true)), true);
+  assert.equal(isRetrospective({ isArchive: true, prematch: null }), true, "no evidence, no claim");
+  for (const Page of [Verlauf, TabelleUndPrognose, Spieltage, Szenarien]) {
+    const html = page(Page, ctx);
+    assert.doesNotMatch(html, /Retrospektive Modellrechnung|nicht nach damaliger Einschätzung/);
+    assert.match(page(Page, ctxFor(2025, "bl1", true)), /Retrospektive Modellrechnung|nicht nach damaliger Einschätzung/);
+  }
+  assert.match(page(Spieltage, ctx), /beide Klubs vor dem Spieltag ≥ 10 % auf dasselbe Ziel/);
+  assert.ok(DUEL_ARCHIVE_CAPTION.includes("nicht nach damaliger Einschätzung"));
+});
+
+test("its duels come from the curve shown during the season, not from the frozen one", async () => {
+  const { duelTimeline } = await import("../src/lib/halbserie.js");
+  const ctx = finished2026();
+  const md = ctx.timelineLive.points.at(-1).matchday;
+  assert.equal(duelTimeline(ctx).points.find((p) => p.matchday === md), ctx.timelineLive.points.at(-1));
+  assert.equal(duelTimeline(ctx).points[0].matchday, 0, "with its season start (#100)");
+  const past = ctxFor(2025, "bl1", true);
+  assert.equal(duelTimeline(past), past.timeline);
 });
