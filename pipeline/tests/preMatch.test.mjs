@@ -435,3 +435,80 @@ test("an entry whose snapshot is no longer in the index is left exactly as it wa
   });
   assert.deepEqual(dataset.entries[0], old, "no snapshot, no invented dates");
 });
+
+// ---------------------------------------------------------------------------
+//  ON THE ELO BRIDGE (epic #83, item 2.2). The cases, from the plan:
+//    * an open fixture takes the bridged value and says so,
+//    * a new result moves the entries of its clubs and no others,
+//    * a rerun without a new result moves nothing,
+//    * a kicked-off or played fixture is never (re)built from a bridged value,
+//    * the bridge going away turns open entries back to the archive, and
+//      leaves frozen bridged entries as they are.
+// ---------------------------------------------------------------------------
+
+const bIndex = { snapshots: [{ snapshotId: "anchor", effectiveAt: "2026-08-31", observedAt: "2026-08-31T01:42:00.000Z" }] };
+const bSnapshots = { anchor: { snapshotId: "anchor", ratings: { A: 1800, B: 1700, C: 1650, D: 1600 } } };
+const bFixtures = [
+  { id: "p1", kickoff: "2026-09-05T13:30:00Z", homeClubId: "A", awayClubId: "B", gh: 2, ga: 0 },
+  { id: "o1", kickoff: "2026-09-20T13:30:00Z", homeClubId: "A", awayClubId: "C" },
+  { id: "o2", kickoff: "2026-09-20T13:30:00Z", homeClubId: "B", awayClubId: "D" },
+];
+const bridgedState = (ratings, matchCount) => ({ anchorSnapshotId: "anchor", anchorContentHash: "h1", ratings, matchCount });
+const bBuild = (over = {}) => buildPreMatchDataset({
+  league: "bl1", season: 2026, fixtures: bFixtures, index: bIndex, loadSnapshot: async (id) => bSnapshots[id],
+  modelVersion: "track-c-part0-v1", createdAt: "2026-09-10T00:00:00.000Z", ...over,
+});
+const B1 = bridgedState({ A: 1810, B: 1690, C: 1650, D: 1600 }, { A: 1, B: 1, C: 0, D: 0 });
+
+test("bridge: an open fixture takes the bridged value and is marked bridged", async () => {
+  const { dataset } = await bBuild({ bridged: B1 });
+  const o1 = dataset.entries.find((e) => e.fixtureId === "o1");
+  assert.equal(o1.provenance, "bridged");
+  assert.equal(o1.eloHome, 1810);
+  assert.equal(o1.eloAway, 1650);
+  assert.equal(o1.bridgeAnchor, "h1");
+  assert.equal(o1.bridgeMatchCount, 1, "the larger of the two clubs' counts");
+  assert.equal(o1.ratingSnapshotId, "anchor");
+  assert.equal(split(dataset.entries).bridged.length, 2);
+  assert.equal(countByProvenance(dataset.entries).bridged, 2);
+});
+
+test("bridge: a played or kicked-off fixture is never built from a bridged value", async () => {
+  const { dataset } = await bBuild({ bridged: B1 });
+  const p1 = dataset.entries.find((e) => e.fixtureId === "p1");
+  assert.equal(p1.provenance, "contemporaneous", "the ordinary path: the archived snapshot, observed before its kickoff");
+  assert.equal(p1.eloHome, 1800, "the archive's value, not the bridge's");
+});
+
+test("bridge: a new result moves the entries of its clubs and leaves the others byte for byte", async () => {
+  const first = await bBuild({ bridged: B1 });
+  // C plays and wins somewhere: only C's rating moves.
+  const B2 = bridgedState({ ...B1.ratings, C: 1662 }, { ...B1.matchCount, C: 1 });
+  const second = await bBuild({ bridged: B2, existing: first.dataset, createdAt: "2026-09-12T00:00:00.000Z" });
+  assert.equal(second.updated, 1);
+  const before = Object.fromEntries(first.dataset.entries.map((e) => [e.fixtureId, e]));
+  const after = Object.fromEntries(second.dataset.entries.map((e) => [e.fixtureId, e]));
+  assert.equal(after.o1.eloAway, 1662);
+  assert.deepEqual(after.o2, before.o2, "B–D: neither club moved, the entry is untouched, createdAt included");
+});
+
+test("bridge: a rerun without a new result writes nothing new", async () => {
+  const first = await bBuild({ bridged: B1 });
+  const again = await bBuild({ bridged: B1, existing: first.dataset, createdAt: "2026-09-11T00:00:00.000Z" });
+  assert.equal(again.created, 0);
+  assert.equal(again.updated, 0);
+  assert.deepEqual(again.dataset, first.dataset);
+});
+
+test("bridge gone: open entries return to the archive, frozen bridged entries stay", async () => {
+  const first = await bBuild({ bridged: B1 });
+  // o1 has kicked off in the meantime (and is being played); o2 is still open.
+  const later = "2026-09-20T14:00:00.000Z";
+  const fixturesLater = bFixtures.map((f) => (f.id === "o2" ? { ...f, kickoff: "2026-09-27T13:30:00Z" } : f));
+  const { dataset } = await bBuild({ existing: first.dataset, createdAt: later, fixtures: fixturesLater, bridged: null });
+  const e = Object.fromEntries(dataset.entries.map((x) => [x.fixtureId, x]));
+  assert.equal(e.o1.provenance, "bridged", "kicked off on the bridge: the protocol of what the forecast used");
+  assert.equal(e.o2.provenance, "contemporaneous", "still open: back on the published snapshot");
+  assert.equal(e.o2.bridgeAnchor, undefined);
+  assert.equal(e.o2.eloHome, 1700);
+});

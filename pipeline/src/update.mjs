@@ -520,6 +520,7 @@ export async function runUpdate({
   // Computed values, never observations: they go into the forecast and are
   // marked `bridged`, and they never reach the archive (step 5 is skipped).
   let ratingsBridge = null;
+  const bridgedByLeague = {};
   if (bridge) {
     const perLeague = {};
     for (const league of LEAGUES) {
@@ -542,6 +543,7 @@ export async function runUpdate({
         };
       }
       perLeague[league] = { matches: r.matches, lastKickoff: r.lastKickoff };
+      bridgedByLeague[league] = { ratings: r.ratings, matchCount: r.matchCount };
       log(`elo bridge ${league}: ${r.matches} league match(es) booked since ${bridge.config.resultsFrom}`);
     }
     // What the app needs to say what the forecast rests on. A pure function of
@@ -638,6 +640,14 @@ export async function runUpdate({
       existing,
       modelVersion: shipped.procedureVersion,
       createdAt: observedAt,
+      // On the bridge, open fixtures take the bridged value (epic #83, 2.2).
+      bridged: bridge
+        ? {
+          anchorSnapshotId: bridge.anchor.snapshotId,
+          anchorContentHash: bridge.anchor.contentHash,
+          ...bridgedByLeague[league],
+        }
+        : null,
       // Same bounded rule as the current ratings, evaluated per fixture: the
       // snapshot's own date is what the age is measured from.
       carryForward: carryForwardUntil

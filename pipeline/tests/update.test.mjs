@@ -1207,3 +1207,28 @@ test("the switch on the ratings path is refused: the bridge belongs to the resul
     /needs --no-ratings-fetch/,
   );
 });
+
+test("bridge ON: open fixtures get bridged pre-match entries, and a rerun changes nothing at all (2.2)", async () => {
+  const { dataDir, anchor } = await seededForBridge();
+  await writeBridgeConfig(dataDir, anchor);
+  await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  const pm = JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), "bl1", "prematch.json"), "utf8"));
+  const outlook = JSON.parse(await fs.readFile(path.join(dataDir, "seasons", String(SEASON), "bl1", "outlook.json"), "utf8"));
+  const open = pm.entries.filter((e) => e.kickoff > LATER.toISOString());
+  const played = pm.entries.filter((e) => e.kickoff < LATER.toISOString());
+  // Matchday 4 (2026-09-18) has kicked off without a result by LATER: its
+  // entries stay as the seed run froze them (Grenze 19). Open are 5 and 6.
+  assert.equal(open.length, 4, "matchdays 5 and 6");
+  const md4 = pm.entries.filter((e) => e.kickoff.startsWith("2026-09-18"));
+  assert.equal(md4.length, 2);
+  assert.ok(md4.every((e) => e.provenance !== "bridged"), "kicked off before the bridge ran: never rebuilt from it");
+  for (const e of open) {
+    assert.equal(e.provenance, "bridged");
+    assert.equal(e.bridgeAnchor, anchor.contentHash);
+    assert.ok(Object.is(e.eloHome, outlook.ratings[e.homeClubId]), "the same value the forecast runs on");
+  }
+  assert.ok(played.every((e) => e.provenance !== "bridged"), "played matches keep the entry they were played under");
+
+  const again = await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30", now: new Date("2026-09-19T08:00:00.000Z") });
+  assert.equal(again.changed, false, "commit only on change: nothing moved, nothing is written");
+});

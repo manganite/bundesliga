@@ -9,7 +9,7 @@ import {
 import { accuracy } from "../src/metrics.mjs";
 
 // ============================================================================
-//  §5.3 + Addendum A: three provenances, never silently pooled.
+//  §5.3 + Addendum A + epic #83: four provenances, never silently pooled.
 // ============================================================================
 
 const scored = (provenance, n, { hit = true } = {}) =>
@@ -21,12 +21,12 @@ const scored = (provenance, n, { hit = true } = {}) =>
     actual: "homeWin",
   }));
 
-test("the three provenances are the three the data contract knows", () => {
-  assert.deepEqual(PROVENANCE_ORDER, ["contemporaneous", "backfilled", "carried-forward"]);
+test("the four provenances are the four the data contract knows", () => {
+  assert.deepEqual(PROVENANCE_ORDER, ["contemporaneous", "backfilled", "carried-forward", "bridged"]);
   for (const p of PROVENANCE_ORDER) assert.ok(PROVENANCE_LABEL[p]?.length > 0);
 });
 
-test("a fourth provenance fails loudly instead of vanishing from every figure", () => {
+test("an unknown provenance fails loudly instead of vanishing from every figure", () => {
   assert.throws(
     () => groupByProvenance([...scored("contemporaneous", 2), { provenance: "geraten", prediction: {}, actual: "homeWin" }]),
     /unknown provenance/,
@@ -237,4 +237,14 @@ test("the completed season is entirely backfilled — and a figure on it must sa
   assert.equal(q.note, null);
   assert.equal(q.mix.length, 1);
   assert.equal(q.mix[0].provenance, "backfilled");
+});
+
+test("bridged predictions are a group of their own, never pooled silently and never an error (epic #83)", () => {
+  const groups = groupByProvenance([
+    { provenance: "contemporaneous" }, { provenance: "bridged" }, { provenance: "bridged" },
+  ]);
+  assert.equal(groups.bridged.length, 2);
+  assert.equal(groups.contemporaneous.length, 1);
+  assert.equal(PROVENANCE_LABEL.bridged, "aus Ligaergebnissen fortgeschrieben");
+  assert.equal(PROVENANCE_ORDER.at(-1), "bridged");
 });
