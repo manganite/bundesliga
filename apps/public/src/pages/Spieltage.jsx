@@ -3,7 +3,6 @@ import { Card, Empty } from "../components/ui.jsx";
 import WichtigstesSpiel from "../components/WichtigstesSpiel.jsx";
 import { currentTable, predictFixture, scoredMatches, duelTargetsForCtx, targetList } from "../lib/season.js";
 import { duelHighlightCaption } from "../lib/archive.js";
-import { bridgedFrom } from "../lib/halbserie.js";
 import DuelChip, { duelStripeColor } from "../components/DuelChip.jsx";
 import LeagueTable from "../components/LeagueTable.jsx";
 import { outcomeColor } from "../lib/colors.js";
@@ -83,7 +82,7 @@ export default function Spieltage({ ctx }) {
 
         <Card
           title={`${selected}. Spieltag`}
-          caption={duelHighlightCaption(ctx, Boolean(bridgedFrom(ctx.timelineLive)))}
+          caption={duelHighlightCaption(ctx)}
         >
           <div className="table-scroll"><table className="data">
             <thead>

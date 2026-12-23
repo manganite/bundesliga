@@ -136,7 +136,13 @@ test("an archive season with real forecasts is not called a retrospective model 
     assert.doesNotMatch(html, /Retrospektive Modellrechnung|nicht nach damaliger Einschätzung/);
     assert.match(page(Page, ctxFor(2025, "bl1", true)), /Retrospektive Modellrechnung|nicht nach damaliger Einschätzung/);
   }
-  assert.match(page(Spieltage, ctx), /beide Klubs vor dem Spieltag ≥ 10 % auf dasselbe Ziel/);
+  for (const Page of [Spieltage, Szenarien]) {
+    const html = page(Page, ctx);
+    assert.match(html, /beide Klubs ≥ 10 % auf dasselbe Ziel, nach dem Rechnungsstand vor dem Spieltag\)/);
+    // Those are the duel card's words; these lists show other percentages, and
+    // on Szenarien the result may be the reader's own.
+    assert.doesNotMatch(html, /die Prozente sind|Das Ergebnis ist das echte/);
+  }
   assert.ok(DUEL_ARCHIVE_CAPTION.includes("nicht nach damaliger Einschätzung"));
 });
 
