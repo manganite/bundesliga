@@ -42,13 +42,18 @@ export async function anchorClubIds({ config, season, seasons, loadSeason }) {
  * @param {object} input.seasons    this run's fetched season, per league
  * @param {Record<string, number>} input.anchorRatings
  * @param {(season: number) => Promise<object>} input.loadSeason
+ * @param {(at: {seasons: object, base: object, before: string}) => Promise<object|null>} [input.returnedDuring]
+ *   the snapshot with which clubelo came back during a season already over, if it
+ *   did. Then nothing is carried: a bridge that has ended stays ended, over the
+ *   summer too, instead of starting again on an anchor that is a year older.
  * @returns {Promise<{ ratings: Record<string, number>, resultsFrom: string, bridgeYear: number,
  *   matchCount: Record<string, number>, asOf: string|null,
- *   carried: { through: number, newcomers: string[], startValue: number|null }|null }>}
+ *   carried: { through: number, newcomers: string[], startValue: number|null }|null,
+ *   returned?: object }>}
  *   resultsFrom: the first day whose results THIS season's bridge books;
  *   matchCount: results a club's start value already rests on beyond the anchor
  */
-export async function seasonBase({ config, season, seasons, anchorRatings, loadSeason }) {
+export async function seasonBase({ config, season, seasons, anchorRatings, loadSeason, returnedDuring = async () => null }) {
   const current = Number(season);
   if (current < config.season) {
     throw new EloBridgeError(`the bridge is anchored in season ${config.season}, this run is the earlier season ${current}`);
@@ -64,6 +69,10 @@ export async function seasonBase({ config, season, seasons, anchorRatings, loadS
   let played = current === config.season ? seasons : await loadSeason(config.season);
   for (let y = config.season; y < current; y++) {
     const next = y + 1 === current ? seasons : await loadSeason(y + 1);
+    // Asked before the season has to be complete: without a bridge there is
+    // nothing to carry, and nothing to complete it for.
+    const returned = await returnedDuring({ seasons: played, base, before: daysOf(next)[0] });
+    if (returned) return { ...base, returned };
     let end;
     try {
       end = endOfSeason({ seasons: played, anchorRatings: base.ratings, resultsFrom: base.resultsFrom });

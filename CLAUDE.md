@@ -702,12 +702,12 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     ihr, je Liga (Schwellen 12 und 7 Elo, gemessen an 14 Saisons,
     `elo-bruecke.md` §9; ein Test rechnet sie nach). „Hat sich seit August
     bewegt“ beweist nichts über Dezember. Der erste vollständige Tagesstand
-    beendet sie **endgültig**, sonst spränge die Prognose zwischen zwei
+    beendet sie **endgültig**, auch über den Sommer hinweg, sonst spränge die Prognose zwischen zwei
     Grundlagen; nachgeholte Tage zählen nicht, und am Tag nach einem Ligaspiel
     wird nicht gefragt. Rechnet clubelo nach der Rückkehr anders, bleibt sie an
     — dann entscheidet der Maintainer und nimmt den Schalter heraus.
-  - **Brückenwerte kommen nie ins Archiv**, und das Richtungs-Gate prüft weiter
-    clubelos Werte, nicht die fortgeschriebenen. Der Wächter zählt Dateien.
+  - **Brückenwerte kommen nie ins Archiv**, und das Richtungs-Gate prüft nur
+    archivierte Stände von clubelo, nie den Startwert der Brücke daneben. Der Wächter zählt Dateien.
   - **Eine Implementierung für Studie und Pipeline.** `eloBridgeStudy.mjs` bucht
     über `bridgeRatings`; ein Quellwächter verbietet eine zweite Kopie der Regel,
     und K, a und H je Liga werden aus den Trainingsdaten nachgerechnet.
