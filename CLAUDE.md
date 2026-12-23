@@ -603,6 +603,10 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   committen — wer das aufweicht, macht aus einem lauten Konflikt einen stillen.
   `pipeline/tests/workflowWettlauf.test.mjs` bewacht beide Hälften und testet
   sich gegen jede einzeln entfernte.
+- **`ratings.yml` läuft nur einmal am Tag, solange clubelo ausfällt
+  (2026-12-23, #95).** Jeder rote Lauf kommentiert das `betrieb`-Issue; der
+  stündliche Takt hat dem Maintainer so über 1000 Benachrichtigungen geschickt.
+  Zurück auf stündlich, sobald clubelo wieder neuen Inhalt liefert.
 - **Rot meldet sich als Issue, und das Issue ist der Zustandsmerker
   (2026-08-11).** Zweimal in einer Woche hing die Auslieferung, und beide Male
   fiel es einem Menschen auf, nicht der Kette — Fehlschlag-Mails
