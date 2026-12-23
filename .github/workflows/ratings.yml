@@ -13,12 +13,14 @@ name: Ratings aktualisieren
 # results job picks it up from the archive on its next run, minutes later.
 on:
   schedule:
-    # Hourly. clubelo publishes at most once a day, and the job skips the fetch
-    # entirely once today is archived — so this is at most one request per day
-    # while healthy, and one per hour while waiting for a day that has not been
-    # published yet. That is the courtesy rule unchanged; what the hourly rhythm
-    # buys is a shorter wait once clubelo comes back.
-    - cron: "23 * * * *"
+    # ONCE A DAY while clubelo is down (#95, set 2026-12-23). Every failed run
+    # comments on the `betrieb` issue, so the hourly rhythm sent the maintainer
+    # a notification an hour for months. 06:23 UTC is after the time clubelo's
+    # daily file used to be there. The price: one transient failure costs that
+    # day's snapshot. Back to hourly („23 * * * *“) once clubelo publishes new
+    # content again — the job skips the fetch once today is archived, so hourly
+    # is still one request a day while healthy.
+    - cron: "23 6 * * *"
   workflow_dispatch:
 
 permissions:
