@@ -108,9 +108,78 @@ export function provenanceNote(mix) {
   if (present.length <= 1) return null;
   const parts = present.map((m) => `${m.n} ${PROVENANCE_LABEL[m.provenance]}`);
   const last = parts.pop();
+  // Bridged values WERE shown before kickoff — they are no reconstruction —
+  // but they rest on an estimated rule (epic #83). Said only when present, so
+  // the sentence without them stays exactly what it was.
+  if (present.some((m) => m.provenance === "bridged")) {
+    return `Diese Zahl mischt ${parts.join(", ")} und ${last}. `
+      + "Vor Anstoß gezeigt wurden die vor Anstoß geholten und die fortgeschriebenen Ratings; "
+      + "die fortgeschriebenen beruhen auf einer geschätzten Rechenregel, die übrigen sind "
+      + "Rekonstruktionen und gelten nur rückblickend.";
+  }
   return `Diese Zahl mischt ${parts.join(", ")} und ${last}. `
     + "Nur die vor Anstoß geholten Ratings sind das, was die App damals gezeigt hätte; "
     + "die übrigen sind Rekonstruktionen und gelten nur rückblickend.";
+}
+
+// ---------------------------------------------------------------------------
+//  Ratings that lacked earlier league matches (epic #83, D3 as amended).
+//
+//  clubelo delivered newly dated snapshots with unchanged content from
+//  2026-08-09 on (#85). An entry on that content is `contemporaneous` by
+//  definition — the snapshot was observed before kickoff — and yet its rating
+//  contains none of the season's league matches. A calendar threshold cannot
+//  catch this: in normal operation the content stays unchanged for 11–18 days
+//  in every international and winter break, because nothing is played. What
+//  separates the two is whether earlier league matches were MISSING.
+//
+//  Known only where the evidence says so: the bridge configuration names the
+//  stale content and the day from which it lacks results, and
+//  pipeline/tests/eloBridgeConfig.test.mjs re-checks that against the archive.
+//  Every other entry counts 0: in normal operation clubelo booked a result by
+//  the next day's snapshot, and the pre-match rule takes the snapshot strictly
+//  before the kickoff day.
+// ---------------------------------------------------------------------------
+
+/** The content hash in a snapshot id `<source>-<YYYY-MM-DD>-<hash>` (snapshots.mjs), or null. */
+export function snapshotContentHash(snapshotId) {
+  const m = /^[a-z]+-\d{4}-\d{2}-\d{2}-([0-9a-f]+)$/.exec(String(snapshotId ?? ""));
+  return m ? m[1] : null;
+}
+
+/**
+ * How many earlier league matches the entry's rating lacked — the larger of the
+ * two clubs' counts.
+ *
+ * @param {object} entry          a pre-match entry (ratingSnapshotId, kickoff, clubs, provenance)
+ * @param {Array} fixtures        the season's fixtures (kickoff, homeClubId, awayClubId, gh, ga)
+ * @param {{anchorContentHash: string, resultsFrom: string}|null} staleContent
+ */
+export function missingLeagueMatches(entry, fixtures, staleContent) {
+  if (!staleContent || entry.provenance === "bridged") return 0;
+  if (snapshotContentHash(entry.ratingSnapshotId) !== staleContent.anchorContentHash) return 0;
+  const before = (club) => fixtures.filter((f) =>
+    (f.homeClubId === club || f.awayClubId === club)
+    && f.gh != null && f.ga != null
+    && String(f.kickoff).slice(0, 10) >= staleContent.resultsFrom
+    && f.kickoff < entry.kickoff).length;
+  return Math.max(before(entry.homeClubId), before(entry.awayClubId));
+}
+
+/**
+ * The quality figures of matches whose rating had every earlier league match
+ * and of those whose rating lacked some — apart, never pooled silently.
+ *
+ * @param {Array<{missingMatches: number}>} scored  scored matches carrying `missingMatches`
+ */
+export function qualityByCompleteness(scored) {
+  const complete = scored.filter((s) => !(s.missingMatches > 0));
+  const incomplete = scored.filter((s) => s.missingMatches > 0);
+  return {
+    complete: figuresFor(complete),
+    incomplete: figuresFor(incomplete),
+    maxMissing: incomplete.reduce((m, s) => Math.max(m, s.missingMatches), 0),
+  };
 }
 
 // ---------------------------------------------------------------------------

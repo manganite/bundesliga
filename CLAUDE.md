@@ -645,15 +645,23 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   sind **nicht** die Carry-forward-Regel bei der Arbeit, sondern das Protokoll
   der Pipeline, die ihren eigenen dünnen Snapshot kompensierte. Grenzen 7–9 in
   `grenzfaelle.md`, Regression in `pipeline/tests/duennerSnapshot.test.mjs`.
-- **clubelo schweigt wieder, seit dem 2026-08-31 (Stand 2026-10-30).** Der
-  letzte archivierte Snapshot ist vom 2026-08-31; `ratings.yml` ist seitdem rot
-  (Issue #60), `api.clubelo.com` antwortet mit 502, die Website zeigt eine
-  Cloudflare-Prüfseite, und auf Nachfragen auf X gibt es keine Antwort. Der
-  Ergebniskanal läuft dank Brief 34 grün weiter; die Prognose rechnet seitdem
-  auf dem Stand vom 31.08., und **108 gespielte Partien** stehen dadurch als
-  `contemporaneous` auf einem bis zu acht Wochen alten Snapshot
-  (`docs/verification/elo-bruecke.md` §6). Die Antwort darauf ist Brief 35
-  (Elo-Brücke), entschieden, noch nicht gebaut.
+- **clubelo schweigt seit dem 2026-08-31, inhaltlich schon seit Saisonbeginn
+  (Stand 2026-12-23).** `ratings.yml` ist seitdem rot (#60, #68); seit dem
+  2026-10-30 ist die API nicht erreichbar, der Betreiber antwortet nicht. Und
+  schon davor hat clubelo ab dem 09.08. täglich neu datierte Snapshots mit
+  **unverändertem Inhalt** geliefert (#85): keines der 36 Ligaspiele bis zum
+  31.08. ist im Archiv verbucht. Folgen, die man kennen muss:
+  - **Ein neues Datum ist kein neues Rating.** Wer ein Rating-Alter misst,
+    misst das Datum der Datei, nicht ihren Inhalt. Die Statuszeile hat im
+    August deshalb „frisch“ gemeldet (#85, offen).
+  - **252 von 270 gespielten Partien** der Saison (BL1 117/126, BL2 135/144)
+    rechneten auf einem Rating, dem frühere Ligaspiele fehlten, bis zu 15 je
+    Klub; vollständig waren nur die Auftaktspiele. Modellgüte nennt das seit
+    2.5.1 und trennt beide Gruppen (`missingLeagueMatches`, Epic #83 D3). Die
+    Einträge selbst bleiben `contemporaneous` und werden nicht umgeschrieben.
+  - **Die Antwort ist die Elo-Brücke, Epic #83** (aus Brief 35): Phase 1–2
+    gebaut, 3 in Arbeit; der Schalter in `data.yml` kommt erst mit Punkt 4.1.
+
 - **Die clubelo-Migrationslücke ist beendet (2026-08-20 bis 2026-08-26,
   `docs/verification/clubelo.md`).** Der Betreiber hatte die Website neu
   aufgesetzt und die API abgeschaltet, bevor sie auf dem neuen Server stand
@@ -784,14 +792,15 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Toggle, und `<details>` rendert ihn im DOM, sodass die Anker greifen. Neue
   Karten befolgen die Regel von Geburt an.
 - **Ein Versions-Bump ist Tag + Release im selben Arbeitsgang.** `apps/public/
-  package.json` wird je Release-Brief gebumpt (aktuell **2.5.0**, Release über
+  package.json` wird je Release-Brief gebumpt (aktuell **2.5.1**, Release über
   V2b.1 + die Nachfixe 20–22 + den Chart-Ausbau; 2.3.1 = Achsentitel-Fix +
   Verlauf-Auswahl invertiert; 2.3.2 = Codex-Review-Fixes; 2.3.3 =
   Pre-Match-Defektfix, Brief 29; 2.3.4 = Nachholspiel-Freeze + Lockfile-Wächter,
   Brief 30; 2.3.5 = Timeline-Vollständigkeit, Brief 31; 2.3.6 = Bildfamilie,
   Brief 32; 2.4.0 = Halbserien-Paket, Brief 33 — Minor, weil es Funktion
   hinzufügt und das Artefaktschema erweitert; 2.5.0 = Entkopplung von Ergebnissen
-  und Ratings, Brief 34), dann ein Git-Tag
+  und Ratings, Brief 34; 2.5.1 = Modellgüte trennt Spiele, deren Rating frühere
+  Ligaspiele fehlten, Epic #83 Punkt 3.3), dann ein Git-Tag
   `v<version>` und ein GitHub-Release mit 2–6 Zeilen deutschen Notes aus dem
   zugehörigen Brief bzw. Fix.
   **Jede deployte, nutzersichtbare Änderung erhöht mindestens die Patch-Version
@@ -839,7 +848,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   (`FixturePrediction`, `WichtigstesSpiel`) tragen die Farbregel an einer Stelle.
 - **Der Footer ist dreizeilig; die Parameter-Provenienz sitzt auf Methodik
   Schritt 4**, nicht im Footer (dort war sie Rauschen). Version aus `package.json`
-  (gepflegt je Release-Brief, aktuell 2.5.0) plus Build-Stempel via Vite-`define`.
+  (gepflegt je Release-Brief, aktuell 2.5.1) plus Build-Stempel via Vite-`define`.
 - **„Wahrscheinlichstes Ergebnis" heißt: innerhalb der wahrscheinlichsten Tendenz.**
   Das globale Modalergebnis ist fast immer ein Remis (Remis bündeln ihre Masse auf
   wenige Ergebnisse, Siege verteilen sie), was neben „Heimsieg 57 %" wie ein

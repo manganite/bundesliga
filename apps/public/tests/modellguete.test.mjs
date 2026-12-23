@@ -264,3 +264,31 @@ test("without a live timeline the comparison is absent, and the page says why", 
   assert.doesNotMatch(html, /eingefroren gegen aktuelle Ratings/);
   assert.match(html, /sobald archivierte Ratings für gespielte Spieltage vorliegen/);
 });
+
+// ---------------------------------------------------------------------------
+//  Epic #83, D3 as amended: matches whose rating lacked earlier league matches
+//  are named and kept apart. Constructed on the COMPLETED 2025 season, never on
+//  the running one: one mid-season content hash is declared „stale from the
+//  season start", so exactly the matches on that content lack the matches
+//  before them.
+// ---------------------------------------------------------------------------
+
+test("Modellgüte names the matches whose rating lacked earlier league matches — and only when there are any", () => {
+  const base = { ...ctxFor("2025", "bl1"), isArchive: true };
+  const entries = base.prematch.entries;
+  const mid = entries.filter((e) => e.kickoff >= "2025-11-01").sort((a, b) => a.kickoff.localeCompare(b.kickoff))[0];
+  const hash = mid.ratingSnapshotId.split("-").at(-1);
+  const onIt = entries.filter((e) => e.ratingSnapshotId.endsWith(hash));
+  // Mid-season, every club has played before: each match on this content lacks something.
+  const k = onIt.length;
+  assert.ok(k > 0);
+  const staleContent = { anchorContentHash: hash, resultsFrom: "2025-08-01" };
+
+  const text = strip(renderPage(Modellguete, { ...base, staleContent }));
+  assert.match(text, new RegExp(`${k} der ${base.season.fixtures.filter((f) => f.gh != null).length} bewerteten Spiele rechneten auf einem Rating, dem frühere Ligaspiele fehlten \\(bis zu \\d+ je Klub\\): clubelo hat ab dem 01\\.08\\.2025 keine Ligaergebnisse mehr verbucht\\.`));
+  assert.match(text, /Die Expertenansicht zeigt beide Gruppen getrennt\./);
+
+  for (const none of [null, { ...staleContent, anchorContentHash: "0000000000000000" }]) {
+    assert.doesNotMatch(strip(renderPage(Modellguete, { ...base, staleContent: none })), /frühere Ligaspiele fehlten/);
+  }
+});

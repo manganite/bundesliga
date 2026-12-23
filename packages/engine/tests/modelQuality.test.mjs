@@ -7,6 +7,7 @@ import {
   ratingAgeDays, ratingFreshness, expectedRank, placementVsExpectation,
 } from "../src/modelQuality.mjs";
 import { accuracy } from "../src/metrics.mjs";
+import { snapshotContentHash, missingLeagueMatches, qualityByCompleteness, provenanceNote as note2 } from "../src/modelQuality.mjs";
 
 // ============================================================================
 //  §5.3 + Addendum A + epic #83: four provenances, never silently pooled.
@@ -247,4 +248,68 @@ test("bridged predictions are a group of their own, never pooled silently and ne
   assert.equal(groups.contemporaneous.length, 1);
   assert.equal(PROVENANCE_LABEL.bridged, "aus Ligaergebnissen fortgeschrieben");
   assert.equal(PROVENANCE_ORDER.at(-1), "bridged");
+});
+
+// ---------------------------------------------------------------------------
+//  Ratings that lacked earlier league matches (epic #83, D3 as amended). The
+//  cases from the requirement: on the stale content each club's FIRST match
+//  lacks nothing, every later one lacks the matches since resultsFrom; any
+//  other content lacks nothing; bridged entries lack nothing; unplayed
+//  fixtures never count; without the configuration nothing is claimed.
+// ---------------------------------------------------------------------------
+
+const STALE = { anchorContentHash: "70469cbfef058681", resultsFrom: "2026-08-07" };
+const fixturesD3 = [
+  { id: "1", kickoff: "2026-08-07T18:30:00Z", homeClubId: "A", awayClubId: "B", gh: 1, ga: 0 },
+  { id: "2", kickoff: "2026-08-15T13:30:00Z", homeClubId: "C", awayClubId: "A", gh: 2, ga: 2 },
+  { id: "3", kickoff: "2026-08-22T13:30:00Z", homeClubId: "A", awayClubId: "D", gh: 0, ga: 1 },
+  { id: "4", kickoff: "2026-08-29T13:30:00Z", homeClubId: "B", awayClubId: "A" },
+];
+const entry = (fixtureId, kickoff, home, away, snapshotId, provenance = "contemporaneous") =>
+  ({ fixtureId, kickoff, homeClubId: home, awayClubId: away, ratingSnapshotId: snapshotId, provenance });
+
+test("the content hash is read from the snapshot id, and nothing is read from anything else", () => {
+  assert.equal(snapshotContentHash("clubelo-2026-08-31-70469cbfef058681"), "70469cbfef058681");
+  assert.equal(snapshotContentHash("anchor"), null);
+  assert.equal(snapshotContentHash(undefined), null);
+});
+
+test("on the stale content a club's first match lacks nothing and each later one lacks the matches before it", () => {
+  const snap = "clubelo-2026-08-14-70469cbfef058681";
+  assert.equal(missingLeagueMatches(entry("1", "2026-08-07T18:30:00Z", "A", "B", snap), fixturesD3, STALE), 0);
+  assert.equal(missingLeagueMatches(entry("2", "2026-08-15T13:30:00Z", "C", "A", snap), fixturesD3, STALE), 1, "A had played once");
+  assert.equal(missingLeagueMatches(entry("3", "2026-08-22T13:30:00Z", "A", "D", snap), fixturesD3, STALE), 2);
+  // The larger of the two clubs' counts; the unplayed fixture 4 never counts.
+  assert.equal(missingLeagueMatches(entry("5", "2026-09-05T13:30:00Z", "B", "A", snap), fixturesD3, STALE), 3);
+});
+
+test("other content, a bridged entry, or no configuration: nothing is claimed missing", () => {
+  const late = "2026-09-05T13:30:00Z";
+  assert.equal(missingLeagueMatches(entry("5", late, "B", "A", "clubelo-2026-08-14-aaaaaaaaaaaaaaaa"), fixturesD3, STALE), 0);
+  assert.equal(missingLeagueMatches(entry("5", late, "B", "A", "clubelo-2026-08-31-70469cbfef058681", "bridged"), fixturesD3, STALE), 0);
+  assert.equal(missingLeagueMatches(entry("5", late, "B", "A", "clubelo-2026-08-31-70469cbfef058681"), fixturesD3, null), 0);
+});
+
+test("resultsFrom bounds the count: a match on the day before is not missing", () => {
+  const snap = "clubelo-2026-08-14-70469cbfef058681";
+  const from = { ...STALE, resultsFrom: "2026-08-08" };
+  assert.equal(missingLeagueMatches(entry("2", "2026-08-15T13:30:00Z", "C", "A", snap), fixturesD3, from), 0);
+});
+
+test("the two groups' figures stand apart, and an empty group says n = 0", () => {
+  const s = (missingMatches, actual) => ({ provenance: "contemporaneous", missingMatches, actual, prediction: { homeWin: 0.5, draw: 0.3, awayWin: 0.2 } });
+  const q = qualityByCompleteness([s(0, "homeWin"), s(2, "awayWin"), s(5, "draw")]);
+  assert.equal(q.complete.n, 1);
+  assert.equal(q.incomplete.n, 2);
+  assert.equal(q.maxMissing, 5);
+  assert.equal(qualityByCompleteness([s(0, "homeWin")]).incomplete.n, 0);
+});
+
+test("the mix note tells bridged values apart from reconstructions, and is unchanged without them", () => {
+  const without = note2([{ provenance: "contemporaneous", n: 3 }, { provenance: "backfilled", n: 2 }]);
+  assert.match(without, /Nur die vor Anstoß geholten Ratings sind das, was die App damals gezeigt hätte; die übrigen sind Rekonstruktionen und gelten nur rückblickend\./);
+  const withBridge = note2([{ provenance: "contemporaneous", n: 3 }, { provenance: "bridged", n: 2 }]);
+  assert.match(withBridge, /2 aus Ligaergebnissen fortgeschrieben/);
+  assert.match(withBridge, /die fortgeschriebenen beruhen auf einer geschätzten Rechenregel/);
+  assert.doesNotMatch(withBridge, /Nur die vor Anstoß geholten Ratings sind das/);
 });

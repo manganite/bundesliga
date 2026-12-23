@@ -216,7 +216,13 @@ function LeagueSwitch({ league, available, onLeague }) {
 }
 
 export function Ready({ route, seasonId, league, data, isArchive = false, available, onLeague, seasons, season: seasonSel, newestSeason, onSeason }) {
-  const { meta, config, season, outlook, timeline, timelineLive, prematch, params, playoff, relegation } = data;
+  const { meta, config, season, outlook, timeline, timelineLive, prematch, params, playoff, relegation, eloBridge } = data;
+  // Which rating content lacked which league results (epic #83, D3) — only for
+  // the season the configuration was written for, in archive view too: it is a
+  // fact about how that season's forecasts were made.
+  const staleContent = eloBridge && Number(eloBridge.season) === Number(seasonId)
+    ? { anchorContentHash: eloBridge.anchorContentHash, resultsFrom: eloBridge.resultsFrom }
+    : null;
 
   const clubs = useMemo(() => clubIndex(season), [season]);
   const nameOf = useMemo(() => (id) => clubs.get(id)?.name ?? id, [clubs]);
@@ -258,7 +264,7 @@ export function Ready({ route, seasonId, league, data, isArchive = false, availa
   const ctx = {
     seasonId, league, leagueLabel: leagueLabel(league), leagueConfig, config, season,
     outlook, timeline, timelineLive, prematch, params, playoff, relegation,
-    clubs, nameOf, matchday, phase, carried, isArchive,
+    clubs, nameOf, matchday, phase, carried, isArchive, staleContent,
   };
 
   return (

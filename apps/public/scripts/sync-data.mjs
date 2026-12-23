@@ -38,6 +38,9 @@ if (await copy("season-params.json")) copied.push("season-params.json");
 // Relegation outcomes (§V2b.1 G1) — season-level, one file, read by the archive
 // season balance. Optional: absent in a slim data dir, the balance just omits it.
 if (await copy("relegation.json")) copied.push("relegation.json");
+// The Elo bridge's configuration (epic #83): which rating content lacked which
+// league results. Modellgüte reads it to keep those matches apart. Optional.
+if (await copy("elo-bridge.json")) copied.push("elo-bridge.json");
 
 // Which seasons exist is discovered, never hardcoded (§5.5).
 const seasonsDir = path.join(SRC, "seasons");

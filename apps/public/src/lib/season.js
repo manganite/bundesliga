@@ -10,6 +10,7 @@ import {
 import {
   effectiveContenders, remainingScheduleStrength, directDuels, surprisal,
 } from "../../../../packages/engine/src/metrics.mjs";
+import { missingLeagueMatches } from "../../../../packages/engine/src/modelQuality.mjs";
 import { playedFixtures, remainingFixtures } from "./data.js";
 
 export function rulesFrom(leagueConfig) {
@@ -305,7 +306,10 @@ export function clinched(season, table, leagueConfig) {
 }
 
 /** Pre-match predictions for played fixtures, from the committed dataset. */
-export function scoredMatches(season, prematch, params, league) {
+// `staleContent` (epic #83, D3): optional; with it each scored match also
+// carries how many earlier league matches its rating lacked. Without it the
+// field is 0 and every existing caller is unchanged.
+export function scoredMatches(season, prematch, params, league, staleContent = null) {
   if (!prematch || !params) return [];
   const p = effectiveParams(params.params, { league });
   const byFixture = new Map(prematch.entries.map((e) => [e.fixtureId, e]));
@@ -321,6 +325,7 @@ export function scoredMatches(season, prematch, params, league) {
       prediction,
       actual,
       surprisal: surprisal(prediction, actual),
+      missingMatches: missingLeagueMatches(e, season.fixtures, staleContent),
     });
   }
   return out;
