@@ -7,12 +7,12 @@ import Halbzeitbilanz from "../components/Halbzeitbilanz.jsx";
 import { HitAreas, useActivePoint, YAxisTitle } from "../components/ChartInteractive.jsx";
 import { currentTable, scoredMatches, scoredMatchesFrozen, ratingAgeEntries, rulesFrom, nonCarriedScored } from "../lib/season.js";
 import { IN_SAMPLE_NOTE } from "../lib/archive.js";
-import { percent, number, integer, signedInt, signed, pp, points } from "../lib/format.js";
+import { percent, number, integer, signedInt, signed, pp, points, dateDay } from "../lib/format.js";
 import { outcomeColor, perfColor } from "../lib/colors.js";
 import { tendencyOf } from "../../../../packages/engine/src/model.mjs";
 import { playedFixtures } from "../lib/data.js";
 import {
-  qualityByProvenance, ratingFreshness, placementVsExpectation,
+  qualityByProvenance, ratingFreshness, placementVsExpectation, qualityByCompleteness,
   PROVENANCE_ORDER, PROVENANCE_LABEL,
 } from "../../../../packages/engine/src/modelQuality.mjs";
 import {
@@ -35,15 +35,20 @@ import {
  * than one that says so. Cards hide (§7); the page keeps one honest sentence.
  */
 export default function Modellguete({ ctx }) {
-  const { season, outlook, timeline, prematch, params, league, leagueLabel, leagueConfig, nameOf, isArchive } = ctx;
+  const { season, outlook, timeline, prematch, params, league, leagueLabel, leagueConfig, nameOf, isArchive, staleContent } = ctx;
   const [expert, setExpert] = useState(false);
 
   const played = useMemo(() => playedFixtures(season.fixtures), [season]);
   const scored = useMemo(
-    () => scoredMatches(season, prematch, params, league),
-    [season, prematch, params, league],
+    () => scoredMatches(season, prematch, params, league, staleContent),
+    [season, prematch, params, league, staleContent],
   );
   const quality = useMemo(() => (scored.length ? qualityByProvenance(scored) : null), [scored]);
+  // Epic #83, D3: matches whose rating lacked earlier league matches, kept apart.
+  const completeness = useMemo(
+    () => (scored.some((s) => s.missingMatches > 0) ? qualityByCompleteness(scored) : null),
+    [scored],
+  );
 
   if (!played.length) {
     return (
@@ -69,6 +74,9 @@ export default function Modellguete({ ctx }) {
       {/* §V2b.1 §4.1: a backward look INSIDE the training window is not an
           independent test of the model. Shown wherever historical quality is. */}
       {isArchive ? <p className="banner warn" role="note">{IN_SAMPLE_NOTE}</p> : null}
+      {completeness ? (
+        <p className="banner warn" role="note">{staleRatingNote(completeness, staleContent.resultsFrom)}</p>
+      ) : null}
 
       <div className="stack">
         <Kalibrierung scored={scored} quality={quality} expert={expert} />
@@ -96,6 +104,7 @@ export default function Modellguete({ ctx }) {
         <ExpertToggle expert={expert} onChange={setExpert} />
       </div>
       {expert ? <ProvenanceDetail quality={quality} /> : null}
+      {expert ? <CompletenessDetail completeness={completeness} /> : null}
     </>
   );
 }
@@ -813,6 +822,72 @@ function ProvenanceDetail({ quality }) {
         Brier {number(RANDOM_BASELINE.brier, 3)}, Log-Loss {number(RANDOM_BASELINE.logLoss, 3)}.
       </p>
       {quality.note ? <p className="caption"><strong>{quality.note}</strong></p> : null}
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
+//  Ratings that lacked earlier league matches (epic #83, D3 as amended).
+// ---------------------------------------------------------------------------
+
+/**
+ * The page-level sentence, exported so a test anchors it. Two sentences: what
+ * happened to how many matches, and where the separate figures are.
+ */
+export function staleRatingNote(completeness, resultsFrom) {
+  const k = completeness.incomplete.n;
+  const n = k + completeness.complete.n;
+  return `${k} der ${n} bewerteten Spiele rechneten auf einem Rating, dem frühere Ligaspiele `
+    + `fehlten (bis zu ${completeness.maxMissing} je Klub): clubelo hat ab dem ${dateDay(resultsFrom)} `
+    + "keine Ligaergebnisse mehr verbucht. Die Expertenansicht zeigt beide Gruppen getrennt.";
+}
+
+function CompletenessDetail({ completeness }) {
+  if (!completeness) return null;
+  const rows = [
+    ["Rating enthielt alle früheren Ligaspiele", completeness.complete],
+    [`Rating ohne frühere Ligaspiele (bis zu ${completeness.maxMissing})`, completeness.incomplete],
+  ].filter(([, g]) => g.n > 0);
+  return (
+    <Card
+      title="Modellgüte nach Vollständigkeit des Ratings"
+      caption="Getrennt statt gepoolt: Spiele, deren Rating beim Anpfiff frühere Ligaspiele fehlten, stehen für sich."
+      method={
+        <p className="caption">
+          Seit Saisonbeginn hat clubelo kein Ligaspiel mehr verbucht, aber weiter neu datierte Ratings
+          geliefert. Wie viele Ligaspiele einem Rating fehlten, folgt aus diesem geprüften Befund; für jedes andere Spiel
+          gilt: clubelo hat ein Ergebnis bis zum nächsten Tag verbucht. Eine Grenze in Kalendertagen taugt
+          dafür nicht, weil clubelos Werte in jeder Länderspiel- und Winterpause wochenlang gleich bleiben,
+          ohne dass etwas fehlt.
+        </p>
+      }
+    >
+      <div className="table-scroll">
+        <table className="data">
+          <thead>
+            <tr>
+              <th scope="col" className="left">Rating</th>
+              <th scope="col">Spiele</th>
+              <th scope="col">Treffsicherheit</th>
+              <th scope="col">Brier</th>
+              <th scope="col">Log-Loss</th>
+              <th scope="col">ECE</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, g]) => (
+              <tr key={label}>
+                <th scope="row" className="left">{label}</th>
+                <td>{g.n}</td>
+                <td>{percent(g.accuracy.value, 1)}</td>
+                <td>{number(g.brier.value, 3)}</td>
+                <td>{number(g.logLoss.value, 3)}</td>
+                <td>{points(g.calibration.ece)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Card>
   );
 }

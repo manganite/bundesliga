@@ -61,7 +61,7 @@ export async function loadManifest() {
  * are in play — only which side of them is shown.
  */
 export async function loadLeagueSeason(season, league) {
-  const [meta, config, seasonData, outlook, timeline, timelineLive, prematch, params, playoff, relegation] = await Promise.all([
+  const [meta, config, seasonData, outlook, timeline, timelineLive, prematch, params, playoff, relegation, eloBridge] = await Promise.all([
     getOptionalJson("meta.json"),
     getJson(`seasons/${season}/config.json`),
     getJson(`seasons/${season}/${league}/season.json`),
@@ -73,8 +73,10 @@ export async function loadLeagueSeason(season, league) {
     getOptionalJson(`seasons/${season}/playoff.json`),
     // Season-level, one file for all seasons (§V2b.1 G1). Optional.
     getOptionalJson("relegation.json"),
+    // The Elo bridge's configuration (epic #83). Optional.
+    getOptionalJson("elo-bridge.json"),
   ]);
-  return { meta, config, season: seasonData, outlook, timeline, timelineLive, prematch, params, playoff, relegation };
+  return { meta, config, season: seasonData, outlook, timeline, timelineLive, prematch, params, playoff, relegation, eloBridge };
 }
 
 /** Clubs keyed by id, with their display name. */
