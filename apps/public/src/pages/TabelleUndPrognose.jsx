@@ -8,7 +8,7 @@ import { currentTable, orderWithinSharedRanks, scheduleStrength, pendingDuels, p
 import Relegation from "../components/Relegation.jsx";
 import { percent, integer, signedInt, rating } from "../lib/format.js";
 import { remainingFixtures } from "../lib/data.js";
-import { HALVES, halfBoundary, halfSeasonTable, bridgedFrom } from "../lib/halbserie.js";
+import { HALVES, halfBoundary, halfSeasonTable, bridgedFrom, withSeasonStart } from "../lib/halbserie.js";
 import { effectiveParams } from "../../../../packages/engine/src/model.mjs";
 
 const HEAT_STEPS = ["--heat-0", "--heat-1", "--heat-2", "--heat-3", "--heat-4", "--heat-5"];
@@ -81,7 +81,7 @@ export default function TabelleUndPrognose({ ctx }) {
   // frozen; live: the live one) with real results joined on.
   const pending = useMemo(() => pendingDuels(ctx), [ctx]);
   const played = useMemo(
-    () => playedDuels(season, ctx.isArchive ? ctx.timeline : ctx.timelineLive, leagueConfig),
+    () => playedDuels(season, ctx.isArchive ? ctx.timeline : withSeasonStart(ctx.timelineLive, ctx.timeline), leagueConfig),
     [season, ctx.isArchive, ctx.timeline, ctx.timelineLive, leagueConfig],
   );
 

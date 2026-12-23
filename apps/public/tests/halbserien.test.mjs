@@ -6,7 +6,8 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
 import { preSeason, throughMatchday, withPostponed } from "./harness/seasonStates.mjs";
-import { anchorSource, halfSeasonTable, herbstmeisterFact } from "../src/lib/halbserie.js";
+import { anchorSource, halfSeasonTable, herbstmeisterFact, withSeasonStart } from "../src/lib/halbserie.js";
+import { playedDuels } from "../src/lib/season.js";
 import { simulateSeason } from "../../../packages/engine/src/simulate.mjs";
 
 // ============================================================================
@@ -353,6 +354,55 @@ test("the anchor wording follows the CURVE — the frozen one never claims ratin
   assert.equal(frozen.live, false);
   assert.match(frozen.note, /eingefroren/);
   assert.equal(anchorSource(null, null), null);
+});
+
+// ---------------------------------------------------------------------------
+//  #100 — the live curve as the pipeline REALLY writes it: from matchday 1 on.
+//  The tests above handed it a point 0 it never has, and stayed green while the
+//  cards were missing. Here it is built from the season's own frozen points.
+// ---------------------------------------------------------------------------
+
+const liveShape = (timeline) => ({ gaps: [], points: timeline.points.filter((p) => p.matchday >= 1) });
+
+test("the running season compares with its start: the live curve has no point 0 of its own", () => {
+  const { season, timeline } = load(ARCHIVE, "bl1");
+  const half = { ...ctxFor(ARCHIVE, "bl1", { season: throughMatchday(season, 17) }), timelineLive: liveShape(timeline) };
+  assert.match(strip(renderPage(Modellguete, half)), /Prognose: Saisonstart gegen nach der Hinrunde/);
+
+  const finished = strip(renderPage(Verlauf, { ...ctxFor(ARCHIVE, "bl1", { season }), timelineLive: liveShape(timeline) }));
+  assert.match(finished, /Saisonstart, Halbzeit, Ausgang/);
+  assert.match(finished, /der nach der Hinrunde rechnet mit den Ratings nach diesem Spieltag/);
+  assert.doesNotMatch(finished, /Beide Prozentwerte stammen aus derselben Kurve/, "they do not");
+});
+
+test("the season start comes from the frozen curve, once, and never from a degraded one", () => {
+  const frozen = { label: { degraded: false }, points: [{ matchday: 0, from: "frozen" }, { matchday: 1 }] };
+  const live = { points: [{ matchday: 1, from: "live" }, { matchday: 2 }] };
+  assert.deepEqual(withSeasonStart(live, frozen).points.map((p) => [p.matchday, p.from]), [[0, "frozen"], [1, "live"], [2, undefined]]);
+  const own = { points: [{ matchday: 0, from: "live" }] };
+  assert.equal(withSeasonStart(own, frozen), own);
+  assert.equal(withSeasonStart(live, { ...frozen, label: { degraded: true } }), live);
+  assert.equal(withSeasonStart(null, frozen), null);
+  assert.deepEqual(live.points.map((p) => p.matchday), [1, 2], "the artefact itself is untouched");
+});
+
+test("played duels of matchday 1 are found on the live curve too", () => {
+  const { season, timeline, config } = load(ARCHIVE, "bl1");
+  const duels = (t) => playedDuels(season, t, config.leagues.bl1).filter((d) => d.matchday === 1).length;
+  const live = liveShape(timeline);
+  assert.equal(duels(live), 0, "without the start: silently none");
+  assert.ok(duels(timeline) > 0);
+  assert.equal(duels(withSeasonStart(live, timeline)), duels(timeline));
+  // And through the page: with or without a point 0 of its own, the same card.
+  const page = (timelineLive) => renderPage(TabelleUndPrognose, { ...ctxFor(ARCHIVE, "bl1", { season }), timelineLive });
+  assert.equal(page(live), page({ gaps: [], points: timeline.points }));
+});
+
+test("the archive's retrospective label names the parameters on the three-anchor card as well", () => {
+  const html = strip(renderPage(Verlauf, ctxFor(ARCHIVE, "bl1", { season: load(ARCHIVE, "bl1").season, isArchive: true })));
+  const labels = html.match(/Retrospektive Modellrechnung[^.]*\./g);
+  assert.equal(labels.length, 2, "banner and card");
+  assert.equal(labels[0], labels[1]);
 });
 
 // ---------------------------------------------------------------------------

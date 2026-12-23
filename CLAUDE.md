@@ -731,8 +731,13 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     ungebrückt auf veraltetem Inhalt → einmal ersetzt. Zurück geht es nie, auch
     nicht bei der Rückkehr von clubelo. Die Texte sagen dann nicht mehr „die
     Ratings, die damals galten“ — es ist eine Nachrechnung.
-  Offen dazu: #78 (Pokal), #77 (Saison 2027/28), #100 (der Live-Kurve fehlt
-  Spieltag 0, die Anker-Vergleiche erscheinen deshalb nicht).
+  Offen dazu: #78 (Pokal), #77 (Saison 2027/28).
+- **Die Live-Kurve im Artefakt beginnt bei Spieltag 1, nicht bei 0** (#100). Wer
+  den Stand vor dem 1. Spieltag braucht, nimmt `withSeasonStart` (`halbserie.js`),
+  das den Punkt 0 der eingefrorenen Kurve voranstellt. Ohne ihn fehlen
+  Anker-Vergleiche und die Duelle des 1. Spieltags **still**. Die Tests hatten
+  der Kurve einen Punkt 0 angedichtet und blieben grün: eine konstruierte
+  Eingabe muss die Gestalt haben, die die Pipeline wirklich schreibt.
 
 - **Die clubelo-Migrationslücke ist beendet (2026-08-20 bis 2026-08-26,
   `docs/verification/clubelo.md`).** Der Betreiber hatte die Website neu
@@ -864,7 +869,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   Toggle, und `<details>` rendert ihn im DOM, sodass die Anker greifen. Neue
   Karten befolgen die Regel von Geburt an.
 - **Ein Versions-Bump ist Tag + Release im selben Arbeitsgang.** `apps/public/
-  package.json` wird je Release-Brief gebumpt (aktuell **2.6.2**, Release über
+  package.json` wird je Release-Brief gebumpt (aktuell **2.6.3**, Release über
   V2b.1 + die Nachfixe 20–22 + den Chart-Ausbau; 2.3.1 = Achsentitel-Fix +
   Verlauf-Auswahl invertiert; 2.3.2 = Codex-Review-Fixes; 2.3.3 =
   Pre-Match-Defektfix, Brief 29; 2.3.4 = Nachholspiel-Freeze + Lockfile-Wächter,
@@ -874,7 +879,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   und Ratings, Brief 34; 2.5.1 = Modellgüte trennt Spiele, deren Rating frühere
   Ligaspiele fehlten, Epic #83 Punkt 3.3; 2.6.0 = Elo-Brücke im Betrieb, Epic #83;
   2.6.1 = die Brücke endet erst mit einem vollständigen clubelo-Stand, #97; 2.6.2 = die Live-Rating-Kurve ist
-  fortgeschrieben, #86), dann ein Git-Tag
+  fortgeschrieben, #86; 2.6.3 = die Live-Kurve hat einen Saisonstart, #100), dann ein Git-Tag
   `v<version>` und ein GitHub-Release mit 2–6 Zeilen deutschen Notes aus dem
   zugehörigen Brief bzw. Fix.
   **Jede deployte, nutzersichtbare Änderung erhöht mindestens die Patch-Version
@@ -922,7 +927,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   (`FixturePrediction`, `WichtigstesSpiel`) tragen die Farbregel an einer Stelle.
 - **Der Footer ist dreizeilig; die Parameter-Provenienz sitzt auf Methodik
   Schritt 4**, nicht im Footer (dort war sie Rauschen). Version aus `package.json`
-  (gepflegt je Release-Brief, aktuell 2.6.2) plus Build-Stempel via Vite-`define`.
+  (gepflegt je Release-Brief, aktuell 2.6.3) plus Build-Stempel via Vite-`define`.
 - **„Wahrscheinlichstes Ergebnis" heißt: innerhalb der wahrscheinlichsten Tendenz.**
   Das globale Modalergebnis ist fast immer ein Remis (Remis bündeln ihre Masse auf
   wenige Ergebnisse, Siege verteilen sie), was neben „Heimsieg 57 %" wie ein
