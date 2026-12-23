@@ -44,6 +44,9 @@ import { findPreMatchSnapshot, provenanceFor } from "./snapshots.mjs";
 import { CARRIED_PROVENANCE } from "./carryForward.mjs";
 
 export const PRE_MATCH_RULE = "latest snapshot whose effectiveAt is strictly before the kickoff date";
+// The rule of an entry computed on the Elo bridge (epic #83, item 2.2).
+export const BRIDGE_RULE = "anchor carried forward over the league results played before kickoff (Elo bridge)";
+export const BRIDGED = "bridged";
 
 export class PreMatchError extends Error {}
 
@@ -63,7 +66,13 @@ export class PreMatchError extends Error {}
 // when the ratings happen to be unchanged — otherwise the record would name a
 // date the match was not played on. It cannot churn: kickoffs move only when a
 // match is really rescheduled.
-const SUBSTANCE_KEYS = ["ratingSnapshotId", "eloHome", "eloAway", "provenance", "carriedFrom", "modelVersion", "kickoff"];
+// `bridgeAnchor` and `bridgeMatchCount` (epic #83): an entry on the bridge moves
+// when a result moves one of its two clubs, and only then. An entry without
+// them compares `undefined` with `undefined`, so they cost no churn elsewhere.
+const SUBSTANCE_KEYS = [
+  "ratingSnapshotId", "eloHome", "eloAway", "provenance", "carriedFrom", "modelVersion", "kickoff",
+  "bridgeAnchor", "bridgeMatchCount",
+];
 
 /** Order-insensitive comparison, so a re-serialised `carriedFrom` is not a change. */
 function canonical(value) {
@@ -91,10 +100,12 @@ function sameSubstance(a, b) {
  * @param {string} input.modelVersion
  * @param {string} input.createdAt      the RUN timestamp — also the kickoff boundary (never `Date.now()`,
  *                                      so an `--as-of` rebuild stays deterministic)
+ * @param {object} [input.bridged]      the Elo bridge of this run, or null: { anchorSnapshotId,
+ *                                      anchorContentHash, ratings, matchCount } (epic #83)
  */
 export async function buildPreMatchDataset({
   league, season, fixtures, index, loadSnapshot, existing = null, modelVersion, createdAt,
-  carryForward = null,
+  carryForward = null, bridged = null,
 }) {
   const entries = new Map();
   const metaById = new Map(index.snapshots.map((m) => [m.snapshotId, m]));
@@ -166,6 +177,45 @@ export async function buildPreMatchDataset({
     // keep tracking until its new kickoff, including when it is called off on
     // the day itself, after the entry had already frozen.
     if (prior && (isPlayed(fx) || kickedOff(fx.kickoff))) continue;
+
+    // ON THE BRIDGE (epic #83, item 2.2). A fixture that has not kicked off
+    // gets the bridged value: the anchor carried over every league result
+    // played so far — and every played match kicked off before this one, so
+    // that IS its pre-kickoff state of knowledge. Only before kickoff: an entry
+    // for a match already under way or played is never created from a value
+    // computed afterwards; it takes the ordinary path below.
+    if (bridged && !isPlayed(fx) && !kickedOff(fx.kickoff)) {
+      const anchorMeta = metaById.get(bridged.anchorSnapshotId);
+      const eloHome = bridged.ratings[fx.homeClubId];
+      const eloAway = bridged.ratings[fx.awayClubId];
+      if (!anchorMeta || !Number.isFinite(eloHome) || !Number.isFinite(eloAway)) {
+        throw new PreMatchError(`bridge has no anchor or no rating for fixture ${fx.id}`);
+      }
+      const candidate = {
+        fixtureId: fx.id,
+        kickoff: fx.kickoff,
+        homeClubId: fx.homeClubId,
+        awayClubId: fx.awayClubId,
+        ratingSnapshotId: bridged.anchorSnapshotId,
+        snapshotEffectiveAt: anchorMeta.effectiveAt,
+        snapshotProvenance: provenanceFor(anchorMeta, fx.kickoff),
+        rule: BRIDGE_RULE,
+        provenance: BRIDGED,
+        // The anchor by its CONTENT (D5, #85), and how many results the
+        // value rests on beyond it — the larger of the two clubs' counts.
+        bridgeAnchor: bridged.anchorContentHash,
+        bridgeMatchCount: Math.max(bridged.matchCount[fx.homeClubId] ?? 0, bridged.matchCount[fx.awayClubId] ?? 0),
+        createdAt,
+        modelVersion,
+        eloHome,
+        eloAway,
+      };
+      if (!prior) { entries.set(fx.id, candidate); created++; continue; }
+      if (sameSubstance(prior, candidate)) continue;
+      entries.set(fx.id, candidate);
+      updated++;
+      continue;
+    }
 
     const snapMeta = findPreMatchSnapshot(index, fx.kickoff);
     if (!snapMeta) {
@@ -285,6 +335,9 @@ export function split(entries) {
     // resting partly on a stale input is not the same figure as one that does
     // not, and pooling them silently would hide exactly that.
     [CARRIED_PROVENANCE]: entries.filter((e) => e.provenance === CARRIED_PROVENANCE),
+    // A fourth, for the same reason: computed from results, not published by
+    // clubelo (epic #83).
+    [BRIDGED]: entries.filter((e) => e.provenance === BRIDGED),
   };
 }
 

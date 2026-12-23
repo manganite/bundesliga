@@ -1,8 +1,9 @@
 // ============================================================================
 //  Model quality — the §8 rules that make a quality figure honest.
 //
-//  THE THREE PROVENANCES ARE NEVER SILENTLY POOLED. §5.3 made that rule for two
-//  values; Addendum A added a third, and the rule applies to it just as much:
+//  THE PROVENANCES ARE NEVER SILENTLY POOLED. §5.3 made that rule for two
+//  values; Addendum A added a third and epic #83 a fourth, and the rule applies
+//  to each just as much:
 //
 //    contemporaneous — the rating was actually fetched before kickoff. Only
 //                      these may be presented as „die damalige Prognose".
@@ -11,6 +12,9 @@
 //    carried-forward — the last archived rating stood in because clubelo did
 //                      not publish a current one. Not an observation of that
 //                      day at all.
+//    bridged         — the Elo bridge (epic #83): the archived anchor carried
+//                      forward over league results by an ESTIMATE of
+//                      clubelo's rule. Computed, never published.
 //
 //  „Never silently" is the operative word: pooling is allowed, saying so is
 //  mandatory. So every figure here carries the groups it rests on, and
@@ -22,12 +26,14 @@
 import { accuracy, brierScore, logLoss, calibration } from "./metrics.mjs";
 
 /** Display and reporting order. Fixed, so two views cannot disagree. */
-export const PROVENANCE_ORDER = ["contemporaneous", "backfilled", "carried-forward"];
+export const PROVENANCE_ORDER = ["contemporaneous", "backfilled", "carried-forward", "bridged"];
 
 export const PROVENANCE_LABEL = {
   contemporaneous: "vor Anstoß geholt",
   backfilled: "nachträglich rekonstruiert",
   "carried-forward": "übertragener älterer Wert",
+  // Epic #83: computed from league results while clubelo published nothing.
+  bridged: "aus Ligaergebnissen fortgeschrieben",
 };
 
 /**

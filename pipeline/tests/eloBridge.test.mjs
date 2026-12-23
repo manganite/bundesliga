@@ -132,3 +132,21 @@ test("resultsFrom: a match on that day is booked, one on the day before is not (
   assert.deepEqual(r.matchCount, { A: 0, B: 0, C: 1, D: 1 });
   assert.equal(r.lastKickoff, "2026-08-07T18:30:00Z");
 });
+
+test("a postponed match from an earlier matchday is booked when it was played, not where its matchday stands (Grenze 20)", async () => {
+  const { bridgeLeague } = await import("../src/eloBridgeRun.mjs");
+  const clubs = [{ clubId: "A" }, { clubId: "B" }, { clubId: "C" }];
+  const fx = (id, matchday, kickoff, homeClubId, awayClubId, gh, ga) => ({ id, matchday, kickoff, homeClubId, awayClubId, gh, ga });
+  const anchorRatings = { A: 1700, B: 1600, C: 1650 };
+  // Matchday 2's A–B was postponed and played after matchday 5's A–C.
+  const fixtures = [
+    fx("md2", 2, "2026-10-20T18:30:00Z", "A", "B", 0, 1),
+    fx("md5", 5, "2026-10-03T13:30:00Z", "A", "C", 3, 0),
+  ];
+  const r = bridgeLeague({ league: "bl1", clubs, fixtures, anchorRatings, resultsFrom: "2026-08-07" });
+  const P = paramsFor("bl1");
+  const want = bridgeRatings(bridgeRatings(anchorRatings, [{ id: "md5", kickoff: "2026-10-03T13:30:00Z", home: "A", away: "C", homeGoals: 3, awayGoals: 0 }], P).ratings,
+    [{ id: "md2", kickoff: "2026-10-20T18:30:00Z", home: "A", away: "B", homeGoals: 0, awayGoals: 1 }], P).ratings;
+  for (const c of ["A", "B", "C"]) assert.ok(Object.is(r.ratings[c], want[c]), c);
+  assert.equal(r.lastKickoff, "2026-10-20T18:30:00Z");
+});
