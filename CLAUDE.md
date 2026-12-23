@@ -718,7 +718,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     Brücke sich ab, statt den Lauf rot zu machen (sonst stünden die Ergebnisse
     wieder still, Brief 34). Sie überquert **nie** eine Saisongrenze: eine
     Konfiguration einer anderen Saison scheitert laut, und was im Sommer 2027
-    geschieht, ist #77. Ein Wächter prüft die Workflow-Zeile strukturell, nie
+    geschieht, ist #108. Ein Wächter prüft die Workflow-Zeile strukturell, nie
     gegen „heute“.
   - **`bridged` ist die vierte Provenienz.** `groupByProvenance` wirft bei einer
     unbekannten, absichtlich; ohne den Eintrag in `PROVENANCE_ORDER` wäre
