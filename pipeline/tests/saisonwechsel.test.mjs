@@ -1,0 +1,182 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+
+import { runUpdate } from "../src/update.mjs";
+import { appendSnapshot, readIndex, resolveArchiveBase, contentHash } from "../src/snapshots.mjs";
+import { seasonBase, readCommittedSeason } from "../src/eloBridgeSeason.mjs";
+import { bridgeLeague } from "../src/eloBridgeRun.mjs";
+
+// ============================================================================
+//  The bridge crosses a season boundary (epic #108, items 2.1 and 2.2), through
+//  the whole pipeline.
+//
+//  A small world: two leagues of four. After 2026 Leipzig goes down and Schalke
+//  up; Karlsruhe leaves the two leagues and Rostock arrives, a club neither the
+//  archive nor the bridge has ever rated.
+// ============================================================================
+
+const TEAMS = {
+  Bayern: 40, Dortmund: 7, Leverkusen: 6, Leipzig: 1635, Schalke: 9, Hertha: 54, Nürnberg: 18, Karlsruhe: 15, Rostock: 31,
+};
+const CLUBS = {
+  2026: { bl1: ["Bayern", "Dortmund", "Leverkusen", "Leipzig"], bl2: ["Schalke", "Hertha", "Nürnberg", "Karlsruhe"] },
+  2027: { bl1: ["Bayern", "Dortmund", "Leverkusen", "Schalke"], bl2: ["Leipzig", "Hertha", "Nürnberg", "Rostock"] },
+};
+const ANCHOR = { Bayern: 2000, Dortmund: 1830, Leverkusen: 1800, Leipzig: 1760, Schalke: 1520, Hertha: 1460, Nürnberg: 1458, Karlsruhe: 1436 };
+const ROUNDS = [[[0, 1], [2, 3]], [[0, 2], [3, 1]], [[0, 3], [1, 2]], [[1, 0], [3, 2]], [[2, 0], [1, 3]], [[3, 0], [2, 1]]];
+const DAYS = ["08-14", "08-21", "08-28", "09-18", "09-25", "10-02"];
+
+/** OpenLigaDB as it stands with `played` rounds of `season` finished. */
+function source(season, played) {
+  const raw = (league) => ROUNDS.flatMap((round, r) => round.map(([h, a], j) => {
+    const team = (i) => { const c = CLUBS[season][league][i]; return { teamId: TEAMS[c], teamName: c, shortName: c }; };
+    return {
+      matchID: Number(`${season}${league === "bl1" ? 1 : 2}${r}${j}`), leagueSeason: season, leagueName: `Test ${season}`,
+      group: { groupOrderID: r + 1 }, matchDateTimeUTC: `${season}-${DAYS[r]}T15:30:00Z`,
+      team1: team(h), team2: team(a), matchIsFinished: r < played,
+      matchResults: r < played ? [{ resultTypeID: 2, pointsTeam1: (r + j) % 3, pointsTeam2: r % 2 }] : [],
+    };
+  }));
+  return async (url) => {
+    if (/getmatchdata\/bl1$/.test(url)) return raw("bl1").slice(0, 2);
+    const [, league, s] = url.match(/getmatchdata\/(bl1|bl2)\/(\d+)/);
+    assert.equal(Number(s), season);
+    return raw(league);
+  };
+}
+
+async function makeWorld() {
+  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "bl-wechsel-"));
+  const league = {
+    clubCount: 4, matchdayCount: 6, pointsForWin: 3, pointsForDraw: 1,
+    tiebreakCriteria: ["goalDifference", "goalsFor", "h2hAggregate", "h2hAwayGoals", "awayGoals"],
+    targets: { meister: { places: 1, from: 1, to: 1, label: "Meister" }, abstieg: { places: 1, from: 4, to: 4, label: "Abstieg" } },
+    playoffPlaces: [],
+  };
+  for (const season of [2026, 2027]) {
+    await fs.mkdir(path.join(dataDir, "seasons", String(season)), { recursive: true });
+    await fs.writeFile(path.join(dataDir, "seasons", String(season), "config.json"),
+      JSON.stringify({ season, leagues: { bl1: league, bl2: league }, relegationPlayoff: { exists: false } }));
+  }
+  await fs.writeFile(path.join(dataDir, "season-params.json"), JSON.stringify({ procedureVersion: "test", params: {} }));
+  await fs.writeFile(path.join(dataDir, "elo-bridge.json"),
+    JSON.stringify({ schemaVersion: 1, season: 2026, anchorContentHash: contentHash(ANCHOR), resultsFrom: "2026-08-14" }));
+  await appendSnapshot(resolveArchiveBase(dataDir, {}), {
+    source: "clubelo", observedAt: "2026-08-10T04:00:00.000Z", effectiveAt: "2026-08-10", ratings: ANCHOR,
+  });
+  return dataDir;
+}
+
+const run = (dataDir, season, played, day, extra = {}) => runUpdate({
+  dataDir, fetchJson: source(season, played), now: new Date(`${day}T04:00:00.000Z`), fetchRatings: false,
+  fetchText: async (u) => { throw new Error(`clubelo must not be contacted: ${u}`); },
+  eloBridgeUntil: "2028-06-30", log: () => {}, ...extra,
+});
+const read = async (dataDir, rel) => JSON.parse(await fs.readFile(path.join(dataDir, rel), "utf8"));
+const season27 = (dataDir, league, file) => read(dataDir, `seasons/2027/${league}/${file}.json`);
+
+test("the change of season: every club has a forecast before the first match, and nothing is archived", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 6, "2026-10-10");
+  const end = { ...(await read(dataDir, "seasons/2026/bl1/outlook.json")).ratings, ...(await read(dataDir, "seasons/2026/bl2/outlook.json")).ratings };
+  assert.notEqual(end.Bayern, ANCHOR.Bayern, "2026 was played over the bridge");
+  const archived = JSON.stringify(await readIndex(resolveArchiveBase(dataDir, {})));
+
+  await run(dataDir, 2027, 0, "2027-07-20");
+  const o = { bl1: await season27(dataDir, "bl1", "outlook"), bl2: await season27(dataDir, "bl2", "outlook") };
+  const start = { ...o.bl1.ratings, ...o.bl2.ratings };
+  // The clubs keep their value, whichever league they are in now; Rostock starts
+  // on what Karlsruhe, the only club that left, had at the end.
+  for (const c of ["Bayern", "Dortmund", "Leverkusen", "Schalke", "Leipzig", "Hertha", "Nürnberg"]) assert.ok(Object.is(start[c], end[c]), c);
+  assert.ok(Object.is(start.Rostock, end.Karlsruhe));
+  assert.equal(start.Karlsruhe, undefined);
+  assert.deepEqual(o.bl2.ratingsBridge.carried, { through: 2026, newcomers: ["Rostock"], startValue: end.Karlsruhe });
+  assert.equal(o.bl2.ratingsBridge.resultsFrom, "2026-08-14", "carried forward since the ANCHOR, not since this summer");
+  assert.equal(o.bl2.ratingsBridge.matches, 0);
+  assert.equal(o.bl2.ratingProvenance.Rostock.provenance, "bridged");
+  assert.deepEqual([o.bl2.ratingProvenance.Hertha.bridgedMatches, o.bl2.ratingProvenance.Rostock.bridgedMatches], [6, 0]);
+
+  const pm = await season27(dataDir, "bl2", "prematch");
+  assert.equal(pm.entries.length, 12);
+  assert.deepEqual(pm.gaps, []);
+  assert.ok(pm.entries.every((e) => e.provenance === "bridged" && Number.isFinite(e.eloHome) && Number.isFinite(e.eloAway)));
+  assert.equal(JSON.stringify(await readIndex(resolveArchiveBase(dataDir, {}))), archived);
+
+  // The same day: on the next one `ageDays` ticks and rewrites the outlook (#112).
+  const again = await run(dataDir, 2027, 0, "2027-07-20");
+  assert.equal(again.changed, false, "commit only on change");
+
+  // The first matchday moves this season's bridge, on top of the carried state.
+  await run(dataDir, 2027, 1, "2027-08-15");
+  const played = await season27(dataDir, "bl2", "outlook");
+  const s = await season27(dataDir, "bl2", "season");
+  const want = bridgeLeague({ league: "bl2", clubs: s.clubs, fixtures: s.fixtures, anchorRatings: start, resultsFrom: "2027-08-14" });
+  assert.equal(played.ratingsBridge.matches, 2);
+  for (const c of CLUBS[2027].bl2) assert.ok(Object.is(played.ratings[c], want.ratings[c]), c);
+  const live = await season27(dataDir, "bl2", "timeline-live");
+  assert.deepEqual(live.points.map((p) => [p.matchday, p.bridgedFrom]), [[1, "2026-08-14"]]);
+});
+
+test("an old season that is not complete stops the change, says what to do, and writes nothing", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 5, "2026-09-30");
+  await assert.rejects(() => run(dataDir, 2027, 0, "2027-07-20"),
+    /season 2026 cannot be carried into 2027 — bl1: 10 of 12 matches played.*--season 2026 --no-ratings-fetch/s);
+  assert.deepEqual(await fs.readdir(path.join(dataDir, "seasons", "2027")), ["config.json"]);
+  // The remedy it names works, on the operator's own flag.
+  await run(dataDir, 2026, 6, "2027-07-20", { seasonOverride: 2026 });
+  await run(dataDir, 2027, 0, "2027-07-20");
+  assert.equal(Object.keys((await season27(dataDir, "bl1", "outlook")).ratings).length, 4);
+});
+
+test("clubelo's return in the new season is judged against the carried state, by the later limits", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 6, "2026-10-10");
+  await run(dataDir, 2027, 0, "2027-07-20");
+  const now = { ...(await season27(dataDir, "bl1", "outlook")).ratings, ...(await season27(dataDir, "bl2", "outlook")).ratings };
+  const publish = (day, ratings) => appendSnapshot(resolveArchiveBase(dataDir, {}), {
+    source: "clubelo", observedAt: `${day}T06:23:00.000Z`, effectiveAt: day, ratings,
+  });
+  // Off by 9 in bl2: beyond the first year's limit of 7, within the 11 of later years.
+  const off = (d) => ({ ...now, Hertha: now.Hertha + 2 * d, Leipzig: now.Leipzig - 2 * d });
+  assert.ok(!Object.hasOwn(now, "Karlsruhe"));
+  // A file of last season's clubs covers no newcomer and is no candidate at all.
+  await publish("2027-07-21", { ...ANCHOR, Bayern: 1990 });
+  await publish("2027-07-22", off(15));
+  await run(dataDir, 2027, 0, "2027-07-22");
+  const during = await season27(dataDir, "bl2", "outlook");
+  assert.equal(during.ratingProvenance.Rostock.provenance, "bridged");
+  assert.equal(during.ratingsBridge.newerSnapshotAt, "2027-07-22");
+  await publish("2027-07-23", off(9));
+  await run(dataDir, 2027, 0, "2027-07-23");
+  assert.equal((await season27(dataDir, "bl2", "outlook")).ratingsBridge, undefined, "the published rating wins");
+});
+
+test("the state is carried through several seasons, and a missing one in between fails", async () => {
+  const table = (y) => Object.fromEntries(["bl1", "bl2"].map((l) => [l, {
+    clubs: CLUBS[y % 2 ? 2027 : 2026][l].map((clubId) => ({ clubId })),
+    fixtures: ROUNDS.flatMap((round, r) => round.map(([h, a], j) => ({
+      id: `${y}${l}${r}${j}`, matchday: r + 1, kickoff: `${y}-${DAYS[r]}T15:30:00Z`,
+      homeClubId: CLUBS[y % 2 ? 2027 : 2026][l][h], awayClubId: CLUBS[y % 2 ? 2027 : 2026][l][a], gh: (r + j) % 3, ga: r % 2,
+    }))),
+  }]));
+  const loaded = [];
+  const input = { config: { season: 2026, resultsFrom: "2026-08-14" }, anchorRatings: ANCHOR, loadSeason: async (y) => { loaded.push(y); return table(y); } };
+  const b = await seasonBase({ ...input, season: 2029, seasons: table(2029) });
+  assert.deepEqual(loaded, [2026, 2027, 2028]);
+  assert.equal(b.bridgeYear, 4);
+  assert.equal(b.carried.through, 2028);
+  assert.equal(b.resultsFrom, "2029-08-14");
+  assert.equal(b.asOf, "2028-10-03");
+  assert.equal(b.matchCount.Bayern, 18);
+  assert.equal(b.matchCount.Rostock, 0, "back again, and new again: its old value is not remembered");
+  const first = await seasonBase({ ...input, season: 2026, seasons: table(2026) });
+  assert.equal(first.ratings, ANCHOR);
+  assert.deepEqual([first.bridgeYear, first.carried, first.resultsFrom], [1, null, "2026-08-14"]);
+  await assert.rejects(() => seasonBase({ ...input, season: 2025, seasons: table(2025) }), /earlier season 2025/);
+  const dir = await makeWorld();
+  await assert.rejects(() => readCommittedSeason(dir, 2026), /has to pass season 2026, but .*season\.json does not exist/);
+});
