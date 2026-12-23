@@ -6,7 +6,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { bridgeDelta, expected } from "./eloBridge.mjs";
+import { bridgeDelta, bridgeRatings, expected } from "./eloBridge.mjs";
+import { snapshotDistance } from "./eloBridgeRun.mjs";
 
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../data");
 export const LEAGUES = ["bl1", "bl2"];
@@ -105,4 +106,41 @@ export function loadAllTraining(dataDir = DATA) {
   const data = {};
   for (const l of LEAGUES) for (const s of SEASONS) data[`${l}${s}`] = loadTrainingSeason(l, s, dataDir);
   return data;
+}
+
+/**
+ * How far a clubelo state lies from the bridge, by what the state lacks (#97,
+ * elo-bruecke.md §9). Per season 2012–2025 and league, anchored before matchday
+ * 1, parameters fitted without that season: the distance after each matchday
+ * from 8 on, for the complete state, for states lacking the last k matchdays,
+ * and for a source that resumed without catching up (only the last 3).
+ *
+ * @returns {Record<string, Record<string, number[]>>}  league -> state -> distances
+ */
+export function returnBacktest(data = loadAllTraining()) {
+  const out = {};
+  for (const s of SEASONS.slice(1)) {
+    const p = fitRule(Object.entries(data).filter(([k]) => !k.endsWith(String(s))).flatMap(([, ms]) => ms.filter(isClean)));
+    for (const l of LEAGUES) {
+      const ms = data[`${l}${s}`];
+      const params = { K: p.K, a: p.a, H: fitHome(data[`${l}${s - 1}`].filter(isClean), p) };
+      // clubelo after matchday M = its pre-match value at matchday M + 1.
+      const after = Array.from({ length: 34 }, () => ({}));
+      for (const m of ms) {
+        after[m.matchday - 1][m.home] = m.eloHome;
+        after[m.matchday - 1][m.away] = m.eloAway;
+      }
+      const put = (state, v) => ((out[l] ??= {})[state] ??= []).push(v);
+      let bridge = after[0];
+      for (let M = 1; M <= 33; M++) {
+        bridge = bridgeRatings(bridge, ms.filter((m) => m.matchday === M), params).ratings;
+        if (M < 8) continue;
+        put("complete", snapshotDistance(after[M], bridge));
+        for (const k of [1, 2, 3, 5, 8]) if (M > k) put(`lacks ${k}`, snapshotDistance(after[M - k], bridge));
+        const resumed = Object.fromEntries(Object.keys(bridge).map((c) => [c, after[0][c] + after[M][c] - after[M - 3][c]]));
+        put("resumed", snapshotDistance(resumed, bridge));
+      }
+    }
+  }
+  return out;
 }

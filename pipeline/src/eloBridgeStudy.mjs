@@ -12,7 +12,8 @@
 //   node pipeline/src/eloBridgeStudy.mjs [--anchor-matchday 1]
 
 import { bridgeRatings } from "./eloBridge.mjs";
-import { loadAllTraining, isClean, fitRule, fitHome, SEASONS, LEAGUES } from "./eloBridgeFit.mjs";
+import { loadAllTraining, isClean, fitRule, fitHome, returnBacktest, SEASONS, LEAGUES } from "./eloBridgeFit.mjs";
+import { RETURN_DISTANCE } from "./eloBridgeRun.mjs";
 
 function main(argv) {
   const i = argv.indexOf("--anchor-matchday");
@@ -80,6 +81,19 @@ function main(argv) {
   console.log("| Saison | H (Vorsaison) | Brücke | eingefroren |");
   console.log("|---|---|---|---|");
   for (const f of finals) console.log(`| ${f.key} | ${f.H} | ${f.bridge.toFixed(1)} | ${f.frozen.toFixed(1)} |`);
+
+  // §9: does the distance to the bridge tell a complete clubelo state from one
+  // that lacks matchdays? The limits are RETURN_DISTANCE.
+  console.log("\n## Rückkehr von clubelo: Abstand zur Brücke je Stand (ab Spieltag 8)");
+  console.log("| Liga | Stand | n | min | max | unter der Schwelle |");
+  console.log("|---|---|---|---|---|---|");
+  const LABEL = (k) => (k === "complete" ? "vollständig" : k === "resumed" ? "nur die letzten 3" : `ohne die letzten ${k.slice(6)}`);
+  for (const [l, states] of Object.entries(returnBacktest(data))) {
+    for (const [k, v] of Object.entries(states)) {
+      const below = v.filter((x) => x < RETURN_DISTANCE[l]).length;
+      console.log(`| ${l} (${RETURN_DISTANCE[l]}) | ${LABEL(k)} | ${v.length} | ${Math.min(...v).toFixed(1)} | ${Math.max(...v).toFixed(1)} | ${(100 * below / v.length).toFixed(1)} % |`);
+    }
+  }
 }
 
 main(process.argv.slice(2));

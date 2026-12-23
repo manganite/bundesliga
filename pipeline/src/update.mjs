@@ -41,7 +41,7 @@ import {
   CARRIED_PROVENANCE, dayDiff,
 } from "./carryForward.mjs";
 import {
-  readBridgeConfig, bridgeDecision, bridgeLeague, EloBridgeError, BRIDGED_PROVENANCE,
+  readBridgeConfig, bridgeDecision, bridgeLeague, clubeloReturn, EloBridgeError, BRIDGED_PROVENANCE,
 } from "./eloBridgeRun.mjs";
 import { unbookedLeagueMatches, isStalled } from "./ratingStall.mjs";
 
@@ -344,19 +344,36 @@ export async function runUpdate({
   const archiveIndex = await readIndex(ratingsDir);
   const todayArchived = findSnapshotOn(archiveIndex, today, "clubelo");
 
-  // Decided BEFORE the ratings are chosen, because an active bridge anchors on
-  // the newest complete snapshot even when today's date is archived: clubelo
-  // has delivered newly dated snapshots with unchanged content (#85), and such
-  // a snapshot must not quietly switch the bridge off.
+  // Decided BEFORE the ratings are chosen. The bridge anchors on the newest
+  // snapshot with ITS content, whatever else has been archived since: neither
+  // an old content under a new date (#85) nor a new one that is still behind
+  // the results (#97) may switch it off.
   let bridge = null;
   if (eloBridgeUntil) {
     const config = await readBridgeConfig(dataDir);
-    const anchor = await newestCompleteSnapshot(
-      archiveIndex, [...allClubs.keys()], (id) => readSnapshot(ratingsDir, id),
+    const load = (id) => readSnapshot(ratingsDir, id);
+    const anchor = config && await newestCompleteSnapshot(
+      { snapshots: archiveIndex.snapshots.filter((m) => m.contentHash === config.anchorContentHash) },
+      [...allClubs.keys()], load,
     );
-    const decision = bridgeDecision({ until: eloBridgeUntil, today, config, season: detected.season, anchor });
+    let back = { returned: null, newer: null };
+    if (anchor && config.season === Number(detected.season)) {
+      const later = [];
+      for (const m of archiveIndex.snapshots) {
+        if (m.source !== "clubelo" || m.effectiveAt <= anchor.effectiveAt || m.effectiveAt > today) continue;
+        const snap = await load(m.snapshotId);
+        if ([...allClubs.keys()].every((c) => snap.ratings[c] !== undefined)) later.push(snap);
+      }
+      back = clubeloReturn({ snapshots: later, anchor, seasons, resultsFrom: config.resultsFrom });
+    }
+    const decision = bridgeDecision({
+      until: eloBridgeUntil, today, config, season: detected.season, anchor, returned: back.returned,
+    });
     log(`elo bridge: ${decision.active ? "ON" : "off"} — ${decision.reason}`);
-    if (decision.active) bridge = { anchor, config };
+    if (decision.active) {
+      bridge = { anchor, config, newer: back.newer };
+      if (back.newer) log(`clubelo publishes again (${back.newer.effectiveAt}) but is still behind the results — not used yet`);
+    }
   }
 
   let ratings;
@@ -565,6 +582,8 @@ export async function runUpdate({
       anchorEffectiveAt: bridge.anchor.effectiveAt,
       anchorContentHash: bridge.anchor.contentHash,
       resultsFrom: bridge.config.resultsFrom,
+      // clubelo publishes again, but not yet up to the results (#97).
+      ...(bridge.newer ? { newerSnapshotAt: bridge.newer.effectiveAt } : {}),
       leagues: perLeague,
     };
   }

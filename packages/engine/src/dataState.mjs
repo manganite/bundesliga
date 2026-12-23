@@ -191,7 +191,10 @@ export function ratingStatus(meta, now = new Date()) {
       fresh: false,
       bridged: true,
       label: last ? `Ratings: fortgeschrieben bis ${formatDay(last)}` : "Ratings: fortgeschrieben",
-      warning: "clubelo liefert derzeit keine neuen Ratings. Die Prognose schreibt sie seit dem "
+      warning: (bridge.newerSnapshotAt
+        ? "clubelo liefert wieder Ratings, sie sind aber noch nicht auf dem Stand der Ergebnisse. "
+        : "clubelo liefert derzeit keine neuen Ratings. ")
+        + "Die Prognose schreibt sie seit dem "
         + `${formatDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort`
         + (last ? ` (zuletzt ${formatDay(last)})` : "")
         + " — mit einer geschätzten Rechenregel und ohne Pokal- und Europapokalspiele. "

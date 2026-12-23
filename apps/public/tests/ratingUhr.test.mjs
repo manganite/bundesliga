@@ -181,7 +181,7 @@ test("Methodik step 1 explains the bridge while it runs — an estimate, league 
     /Es ist nicht clubelos veröffentlichte Formel\./,
     /nach zehn Spieltagen im Mittel 5 Elo-Punkte neben clubelos Wert, ohne Fortschreibung 30/,
     /Pokal- und Europapokalspiele fehlen/,
-    /Sobald clubelo wieder neue Ratings liefert, gelten wieder diese\./,
+    /Sobald clubelo wieder Ratings auf dem Stand der Ergebnisse liefert, gelten wieder diese\./,
   ]) assert.match(text, phrase);
 });
 
@@ -205,4 +205,14 @@ test("ratings that lack league matches are never shown as fresh, however recent 
   assert.match(html, /rating-age is-stale/);
   assert.match(strip(html), /Ratings: 31\.08\.2026, unvollständig/);
   assert.doesNotMatch(renderReady({ ...baseMeta(), ...meta }, { isArchive: true }), /rating-age/);
+});
+
+test("bridge while clubelo publishes again but is behind: neither page says it publishes nothing (#97)", () => {
+  const bridge = { ...BRIDGE, newerSnapshotAt: "2027-01-10" };
+  const { warning } = ratingStatus({ ratingsEffectiveAt: "2026-08-31", ratingsBridge: bridge }, new Date("2027-01-10T10:00:00Z"));
+  const text = renderMethodik({ ratingsBridge: { ...bridge, ...bridge.leagues.bl1, leagues: undefined } });
+  for (const t of [warning, text]) {
+    assert.match(t, /clubelo liefert wieder Ratings, sie sind aber noch nicht auf dem Stand der Ergebnisse\. Die Prognose schreibt sie/);
+    assert.doesNotMatch(t, /keine neuen Ratings/);
+  }
 });
