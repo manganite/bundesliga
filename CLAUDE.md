@@ -718,7 +718,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     Brücke sich ab, statt den Lauf rot zu machen (sonst stünden die Ergebnisse
     wieder still, Brief 34). Sie überquert **nie** eine Saisongrenze: eine
     Konfiguration einer anderen Saison scheitert laut, und was im Sommer 2027
-    geschieht, ist #77. Ein Wächter prüft die Workflow-Zeile strukturell, nie
+    geschieht, ist #108. Ein Wächter prüft die Workflow-Zeile strukturell, nie
     gegen „heute“.
   - **`bridged` ist die vierte Provenienz.** `groupByProvenance` wirft bei einer
     unbekannten, absichtlich; ohne den Eintrag in `PROVENANCE_ORDER` wäre
@@ -731,9 +731,14 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     ungebrückt auf veraltetem Inhalt → einmal ersetzt. Zurück geht es nie, auch
     nicht bei der Rückkehr von clubelo. Die Texte sagen dann nicht mehr „die
     Ratings, die damals galten“ — es ist eine Nachrechnung.
-  Offen dazu: #78 (Pokal) und #77 (Saison 2027/28). Zu #77 ist gemessen, dass
-  die Brücke über den Sommer tragen kann (`saisonstart-ohne-clubelo.md`);
-  gebaut ist es nicht, die Saisongrenze scheitert weiter laut.
+  Offen dazu: #78 (Pokal).
+- **Der Wechsel in die Saison 2027/28 ohne clubelo ist geplant: Epic #108.**
+  Entschieden ist, dass die Brücke über die Saisongrenze läuft und Aufsteiger aus
+  der 3. Liga mit dem Mittel der Absteiger starten (Messung:
+  `saisonstart-ohne-clubelo.md`). **Gebaut ist es nicht; bis dahin scheitert die
+  Saisongrenze weiter laut.** Feste Fristen: Saisonkonfiguration 2027 vor dem
+  Umschalten von OpenLigaDB (sonst alle 15 Minuten ein roter Lauf), der Schalter
+  vor dem 2027-06-30, der Refit vor dem 2027-07-15 (#107).
 - **Die Live-Kurve im Artefakt beginnt bei Spieltag 1, nicht bei 0** (#100). Wer
   den Stand vor dem 1. Spieltag braucht, nimmt `withSeasonStart` (`halbserie.js`),
   das den Punkt 0 der eingefrorenen Kurve voranstellt. Ohne ihn fehlen
