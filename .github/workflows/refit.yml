@@ -26,7 +26,7 @@ on:
         description: "NEU ANPASSEN auf diesem Fenster, z. B. 2012-2026 (leer: nur prüfen)"
         required: false
       monitor_season:
-        description: "Saison, an der geprüft wird, z. B. 2026 (leer: die neueste begonnene)"
+        description: "Saison, an der geprüft wird, z. B. 2026 (leer: die in diesem Jahr beendete)"
         required: false
       folds:
         description: "NEU ANPASSEN mit so vielen Rolling-Origin-Folds (nur Prozess B)"

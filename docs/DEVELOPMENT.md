@@ -323,8 +323,8 @@ Trainingsdaten. Entschieden am 2026-12-23 (#107): der geplante Lauf von
 node pipeline/src/refit/evaluateCli.mjs --season 2026 --out refit-output
 ```
 
-- Er nimmt die neueste **begonnene** Saison und bricht ab, wenn ihr ein Ergebnis
-  fehlt oder wenn die Parameter an ihr angepasst wurden.
+- Er nimmt die Saison, die im laufenden Jahr endete, und bricht ab, wenn ihre Daten
+  oder ein Ergebnis fehlen oder wenn die Parameter an ihr angepasst wurden.
 - Die Ratings sind fortgeschrieben (`data/elo-bridge.json`), für jedes Spiel auf dem
   Stand vor dem Anstoß. Der Bericht sagt das und stellt die Saisons des
   Trainingsfensters daneben, auf derselben Grundlage gerechnet.

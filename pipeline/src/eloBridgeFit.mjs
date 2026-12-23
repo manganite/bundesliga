@@ -9,6 +9,7 @@ import path from "node:path";
 import { bridgeDelta, bridgeRatings, expected } from "./eloBridge.mjs";
 import { snapshotDistance } from "./eloBridgeRun.mjs";
 import { carryIntoSeason } from "./seasonCarry.mjs";
+import { resolveArchiveBase } from "./snapshots.mjs";
 
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../data");
 export const LEAGUES = ["bl1", "bl2"];
@@ -30,7 +31,7 @@ const margin = (m) => Math.abs(m.homeGoals - m.awayGoals);
  */
 export function loadTrainingSeason(league, season, dataDir = DATA) {
   const res = JSON.parse(readFileSync(`${dataDir}/training/results/${league}-${season}.json`, "utf8"));
-  const elo = JSON.parse(readFileSync(`${dataDir}/ratings/training-elo/${league}-${season}.json`, "utf8"));
+  const elo = JSON.parse(readFileSync(path.join(resolveArchiveBase(dataDir), "training-elo", `${league}-${season}.json`), "utf8"));
   const matches = res.matches
     .filter((m) => m.homeGoals != null && elo.ratings[m.id])
     .map((m) => ({

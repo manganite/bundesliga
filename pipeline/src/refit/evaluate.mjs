@@ -37,21 +37,12 @@ export function fittedSeasons(params) {
   return { from: Number(m[1]), to: Number(m[2]) };
 }
 
-/** The newest committed season in which a match has been played. */
-export async function newestStartedSeason(dataDir) {
-  const years = (await fs.readdir(path.join(dataDir, "seasons"))).filter((d) => /^\d{4}$/.test(d)).map(Number);
-  for (const year of years.sort((a, b) => b - a)) {
-    let seasons;
-    try {
-      seasons = await readCommittedSeason(dataDir, year);
-    } catch (e) {
-      if (/does not exist/.test(e.message)) continue; // a configured season without data yet
-      throw e;
-    }
-    if (LEAGUES.some((l) => seasons[l].fixtures.some(isPlayed))) return year;
-  }
-  throw new EvaluationError("no committed season has a played match");
-}
+/**
+ * The season a check on this day is about: the one that ended this year. Taken
+ * from the calendar, not from what is committed — a season whose data never
+ * arrived must stop the check, not let it judge the year before once more.
+ */
+export const seasonToCheck = (day) => Number(String(day).slice(0, 4)) - 1;
 
 /**
  * One league's matches with the bridge's ratings before each of them, in the
@@ -109,12 +100,11 @@ function trainingSeason(season, params, dataDir) {
  * Judge the shipped parameters on a completed season after their fit window.
  *
  * @param {string} dataDir
- * @param {number|null} [season]  default: the newest season that has begun
+ * @param {number} season
  */
-export async function evaluateIncumbent({ dataDir, season = null }) {
+export async function evaluateIncumbent({ dataDir, season: year }) {
   const shipped = JSON.parse(await fs.readFile(path.join(dataDir, "season-params.json"), "utf8"));
   const window = fittedSeasons(shipped);
-  const year = season ?? await newestStartedSeason(dataDir);
   if (year <= window.to) {
     throw new EvaluationError(
       `season ${seasonLabel(year)} is not after the training window ${seasonLabel(window.from)}–${seasonLabel(window.to)} — `
@@ -176,6 +166,9 @@ export function evaluationReport(e, { commit = null } = {}) {
   const further = e.bridge.bridgeYear > 1
     ? ` Es ist Jahr ${e.bridge.bridgeYear} der Fortschreibung: Startwerte sind über den Sommer übertragen, Aufsteiger aus der 3. Liga beginnen mit einem geschätzten Wert.`
     : "";
+  const comparable = e.bridge.bridgeYear > 1
+    ? `Am ehesten vergleichbar ist die rechte Spalte, aber nicht ganz: die früheren Saisons beginnen jede mit clubelos Ratings, ${label} mit übertragenen.`
+    : "Vergleichbar ist die rechte Spalte.";
   return `Die ausgelieferten Modellparameter wurden an der Saison ${label} geprüft. **Sie bleiben unverändert**: dieser Lauf passt nichts neu an und schlägt nichts vor (#107).
 
 ## Ergebnis
@@ -200,12 +193,12 @@ ${row("2. Bundesliga", e.bl2)}
 
 Log-Loss beider Ligen in den Saisons, an denen die Parameter angepasst wurden:
 
-| Saison | mit clubelos Ratings | fortgeschrieben ab Saisonstart |
+| Saison | mit clubelos Ratings | mit fortgeschriebenen Ratings |
 |---|---|---|
 ${e.fitted.map((f) => `| ${seasonLabel(f.season)} | ${num(f.clubelo)} | ${num(f.bridged)} |`).join("\n")}
 | **${label}** | – | **${num(e.total.logLoss)}** |
 
-Vergleichbar ist die rechte Spalte. Dort waren ${worse} von ${e.fitted.length} Saisons schlechter vorhersagbar als ${label}. Der Vergleich bevorzugt die früheren Saisons, denn Modell und Rechenregel wurden an ihnen angepasst; ein etwas höherer Wert in ${label} ist darum zu erwarten.
+${comparable} Dort waren ${worse} von ${e.fitted.length} Saisons schlechter vorhersagbar als ${label}. Der Vergleich bevorzugt die früheren Saisons, denn Modell und Rechenregel wurden an ihnen angepasst; ein etwas höherer Wert in ${label} ist darum zu erwarten.
 
 Eine einzelne Saison schwankt stark, der ECE besonders. Ein Wert außerhalb der Spanne der früheren Saisons ist ein Anlass zum Nachsehen (Daten, Fortschreibung), kein Beleg gegen das Modell.
 

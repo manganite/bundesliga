@@ -2,13 +2,14 @@
 /**
  * The scheduled summer run (#107): check the shipped parameters, change nothing.
  *
- *   node pipeline/src/refit/evaluateCli.mjs [--season 2026] [--data-dir data] [--out refit-output]
+ *   node pipeline/src/refit/evaluateCli.mjs [--season 2026 | --as-of 2027-07-15] [--data-dir data] [--out refit-output]
  *
+ * Without --season: the season that ended in the year of the run (or of --as-of).
  * Writes evaluation.json and report.md to the output directory, never to data/.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
-import { evaluateIncumbent, evaluationReport, seasonLabel } from "./evaluate.mjs";
+import { evaluateIncumbent, evaluationReport, seasonLabel, seasonToCheck } from "./evaluate.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name, fallback = null) => {
@@ -24,7 +25,7 @@ try {
   if (seasonArg !== null && !/^\d{4}$/.test(seasonArg)) throw new Error(`--season must be a year like 2026, got ${JSON.stringify(seasonArg)}`);
   const evaluation = await evaluateIncumbent({
     dataDir: path.resolve(flag("data-dir", path.join(ROOT, "data"))),
-    season: seasonArg === null ? null : Number(seasonArg),
+    season: seasonArg === null ? seasonToCheck(flag("as-of", new Date().toISOString())) : Number(seasonArg),
   });
   await fs.mkdir(outDir, { recursive: true });
   await fs.writeFile(path.join(outDir, "evaluation.json"), `${JSON.stringify(evaluation, null, 2)}\n`);

@@ -4,8 +4,10 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { bridgedMatches, evaluateIncumbent, evaluationReport } from "../src/refit/evaluate.mjs";
+import { bridgedMatches, evaluateIncumbent, evaluationReport, seasonToCheck } from "../src/refit/evaluate.mjs";
 import { bridgeDelta, paramsFor } from "../src/eloBridge.mjs";
+import { carryIntoSeason } from "../src/seasonCarry.mjs";
+import { loadTrainingSeason } from "../src/eloBridgeFit.mjs";
 import { heldOutMetrics } from "../../packages/fit/src/procedure.mjs";
 import { loadTrainingData } from "../../packages/fit/src/data.mjs";
 
@@ -20,6 +22,7 @@ import { loadTrainingData } from "../../packages/fit/src/data.mjs";
 
 const REPO = path.resolve(import.meta.dirname, "../..");
 const DATA = path.join(REPO, "data");
+const ANCHOR_ID = "clubelo-2026-08-31-70469cbfef058681";
 const CLI = path.join(REPO, "pipeline/src/refit/evaluateCli.mjs");
 const json = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 
@@ -56,15 +59,29 @@ const run = (dataDir, ...args) => {
     { encoding: "utf8", env: { ...process.env, GITHUB_OUTPUT: "", GITHUB_SHA: "" } });
   return { ...r, files: fs.existsSync(out) ? fs.readdirSync(out).sort() : [], out };
 };
-const next = (seasons, played) => Object.fromEntries(Object.entries(seasons).map(([l, s]) => [l, {
-  ...s, season: 2027,
-  fixtures: s.fixtures.map((f, i) => (i < played ? { ...f } : { ...f, gh: undefined, ga: undefined })),
-}]));
+
+// The same figures by another road: one pass through the matches in order of
+// kickoff, each judged and then booked. Mutates `ratings` to the final state.
+function onePass(league, fixtures, ratings) {
+  const p = paramsFor(league);
+  return [...fixtures].sort((a, b) => (a.kickoff < b.kickoff ? -1 : a.kickoff > b.kickoff ? 1 : 0)).map((f) => {
+    const row = {
+      league, homeGoals: f.gh, awayGoals: f.ga, isGhost: f.isGhost ?? false,
+      eloHome: ratings[f.homeClubId], eloAway: ratings[f.awayClubId],
+    };
+    const d = bridgeDelta(p, row, row.eloHome, row.eloAway);
+    ratings[f.homeClubId] += d;
+    ratings[f.awayClubId] -= d;
+    return row;
+  });
+}
+const anchorRatings = () => ({ ...json(path.join(DATA, "ratings/snapshots", `${ANCHOR_ID}.json`)).ratings });
+const close = (a, b, what) => assert.ok(Math.abs(a - b) < 1e-9, `${what}: ${a} vs ${b}`);
 
 test("the scheduled call checks the finished season and proposes no parameters", () => {
   const dir = world();
   const before = fs.readFileSync(path.join(dir, "season-params.json"), "utf8");
-  const r = run(dir);
+  const r = run(dir, "--as-of", "2027-07-15");
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(r.files, ["evaluation.json", "report.md"], "no season-params.json, nothing to merge");
   assert.equal(fs.readFileSync(path.join(dir, "season-params.json"), "utf8"), before);
@@ -84,22 +101,65 @@ test("the scheduled call checks the finished season and proposes no parameters",
   assert.doesNotMatch(report, /NaN|undefined|null/);
 });
 
-test("which season: a next one that is only scheduled does not count, one that has begun does", () => {
-  const scheduled = run(world({ change: (s, save) => save(2027, next(s, 0)) }));
-  assert.equal(scheduled.status, 0, scheduled.stderr);
-  assert.match(scheduled.stdout, /^2026\/27/);
+test("the figures are those of the shipped parameters on ratings carried from the anchor over EVERY league match", async () => {
+  const dataDir = world();
+  const { params } = json(path.join(dataDir, "season-params.json"));
+  const e = await evaluateIncumbent({ dataDir, season: 2026 });
+  const ratings = anchorRatings();
+  const rows = Object.fromEntries(["bl1", "bl2"].map((l) =>
+    [l, onePass(l, json(path.join(dataDir, "seasons/2026", l, "season.json")).fixtures, ratings)]));
+  for (const [key, list] of [["bl1", rows.bl1], ["bl2", rows.bl2], ["total", [...rows.bl1, ...rows.bl2]]]) {
+    const expected = heldOutMetrics(list, params);
+    for (const k of ["logLoss", "brier", "rps", "ece"]) close(e[key][k], expected[k], `${key} ${k}`);
+  }
+});
 
-  // Never quietly last year's season again: it stops and names what is open.
-  const begun = world({ change: (s, save) => save(2027, next(s, 1)) });
-  const r = run(begun);
+test("in the bridge's second year the check starts on the state carried over the summer, and says so", async () => {
+  // Two clubs change places; that is enough of a summer.
+  let second = null;
+  const dataDir = world({ change: (s, save) => {
+    const [down, up] = [s.bl1.clubs[0], s.bl2.clubs[0]];
+    const swap = { [down.clubId]: up.clubId, [up.clubId]: down.clubId };
+    second = Object.fromEntries(["bl1", "bl2"].map((l) => [l, {
+      ...s[l], season: 2027,
+      clubs: s[l].clubs.map((c) => (c === down ? up : c === up ? down : c)),
+      fixtures: s[l].fixtures.map((f, i) => ({
+        ...f, kickoff: f.kickoff.replace(/^\d{4}/, (y) => Number(y) + 1), gh: (i + 1) % 4, ga: i % 3,
+        homeClubId: swap[f.homeClubId] ?? f.homeClubId, awayClubId: swap[f.awayClubId] ?? f.awayClubId,
+      })),
+    }]));
+    save(2027, second);
+  } });
+  const { params } = json(path.join(dataDir, "season-params.json"));
+  const e = await evaluateIncumbent({ dataDir, season: 2027 });
+  assert.equal(e.bridge.bridgeYear, 2);
+
+  const ratings = anchorRatings();
+  for (const l of ["bl1", "bl2"]) onePass(l, json(path.join(dataDir, "seasons/2026", l, "season.json")).fixtures, ratings);
+  const ids = Object.fromEntries(["bl1", "bl2"].map((l) => [l, second[l].clubs.map((c) => c.clubId)]));
+  const start = { ...carryIntoSeason({ ratings, next: ids }).ratings };
+  const rows = ["bl1", "bl2"].flatMap((l) => onePass(l, second[l].fixtures, start));
+  close(e.total.logLoss, heldOutMetrics(rows, params).logLoss, "second year");
+
+  const report = evaluationReport(e);
+  assert.match(report, /Jahr 2 der Fortschreibung/);
+  assert.match(report, /aber nicht ganz/);
+  assert.doesNotMatch(report, /Vergleichbar ist die rechte Spalte\./);
+});
+
+test("which season: the one that ended this year, never quietly the one before", () => {
+  assert.equal(seasonToCheck("2027-07-15"), 2026);
+  assert.equal(seasonToCheck("2028-07-15T06:00:00Z"), 2027);
+  const r = run(world(), "--as-of", "2028-07-15"); // the results of 2027/28 never arrived
   assert.equal(r.status, 1);
-  assert.match(r.stderr, /season 2027\/28 is not over: 305 of 306 bl1/);
-  assert.equal(run(begun, "--season", "2026").status, 0, "and can be told which one is meant");
+  assert.match(r.stderr, /seasons\/2027\/bl1\/season\.json does not exist/);
+  assert.deepEqual(r.files, []);
+  assert.equal(run(world(), "--season", "2026").status, 0, "and can be told which one is meant");
 });
 
 test("one missing result stops the check, nothing is written", () => {
   for (const goal of ["gh", "ga"]) {
-    const r = run(world({ change: (s) => { delete s.bl2.fixtures[305][goal]; } }));
+    const r = run(world({ change: (s) => { delete s.bl2.fixtures[305][goal]; } }), "--season", "2026");
     assert.equal(r.status, 1);
     assert.match(r.stderr, /1 of 306 bl2 matches have no result/);
     assert.deepEqual(r.files, []);
@@ -107,13 +167,13 @@ test("one missing result stops the check, nothing is written", () => {
 });
 
 test("a season inside the training window is refused, the first one after it is not", async () => {
-  await assert.rejects(evaluateIncumbent({ dataDir: world({ fitSeasons: "2012/13–2026/27" }) }), /would not be independent/);
-  await assert.rejects(evaluateIncumbent({ dataDir: world({ fitSeasons: "fifteen" }) }), /does not name its training window/);
-  assert.equal((await evaluateIncumbent({ dataDir: world() })).season, 2026);
+  await assert.rejects(evaluateIncumbent({ dataDir: world({ fitSeasons: "2012/13–2026/27" }), season: 2026 }), /would not be independent/);
+  await assert.rejects(evaluateIncumbent({ dataDir: world({ fitSeasons: "fifteen" }), season: 2026 }), /does not name its training window/);
+  assert.equal((await evaluateIncumbent({ dataDir: world(), season: 2026 })).season, 2026);
 });
 
 test("without the bridge's configuration there is no silent fallback to old ratings", async () => {
-  await assert.rejects(evaluateIncumbent({ dataDir: world({ bridge: false }) }), /no elo-bridge\.json/);
+  await assert.rejects(evaluateIncumbent({ dataDir: world({ bridge: false }), season: 2026 }), /no elo-bridge\.json/);
 });
 
 test("a match is judged on the ratings before it, in order of kickoff", () => {
@@ -138,15 +198,25 @@ test("a match is judged on the ratings before it, in order of kickoff", () => {
   assert.deepEqual([other.second.eloHome, other.second.eloAway], [m.second.eloHome, m.second.eloAway]);
 });
 
-test("the yardstick on clubelo's ratings is the fit's own figure, closed-door seasons included", async () => {
+test("the yardstick: clubelo's column is the fit's own figure, the other is carried; closed-door seasons included", async () => {
   const dataDir = world();
   const { params } = json(path.join(dataDir, "season-params.json"));
-  const e = await evaluateIncumbent({ dataDir });
+  const e = await evaluateIncumbent({ dataDir, season: 2026 });
   for (const season of [2011, 2019, 2020, 2025]) {
     const { matches } = await loadTrainingData({ dataDir: DATA, window: [season, season] });
     const row = e.fitted.find((f) => f.season === season);
     assert.equal(row.matches, matches.length);
-    assert.ok(Math.abs(row.clubelo - heldOutMetrics(matches, params).logLoss) < 1e-12, String(season));
+    close(row.clubelo, heldOutMetrics(matches, params).logLoss, `${season} on clubelo`);
+
+    // The like-for-like column: carried from each club's first value of the season.
+    const carried = ["bl1", "bl2"].flatMap((l) => {
+      const list = loadTrainingSeason(l, season, DATA);
+      const first = {};
+      for (const m of list) { first[m.home] ??= m.eloHome; first[m.away] ??= m.eloAway; }
+      return onePass(l, list.map((m) => ({ kickoff: m.kickoff, homeClubId: m.home, awayClubId: m.away, gh: m.homeGoals, ga: m.awayGoals, isGhost: m.isGhost })), first);
+    });
+    close(row.bridged, heldOutMetrics(carried, params).logLoss, `${season} carried`);
+    assert.notEqual(row.bridged, row.clubelo);
   }
 });
 
