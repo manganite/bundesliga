@@ -198,6 +198,23 @@ export function ratingStatus(meta, now = new Date()) {
         + "Die Ergebnisse und die Tabelle sind aktuell.",
     };
   }
+
+  // A NEW DATE IS NOT A NEW RATING (#85): the pipeline names league matches the
+  // ratings demonstrably lack. Then the date says nothing about how current
+  // they are, and the line is never green, however recent the date.
+  const unbooked = meta?.ratingsUnbooked;
+  if (unbooked?.matches > 0) {
+    return {
+      effectiveAt,
+      ageDays,
+      fresh: false,
+      label: `Ratings: ${formatDay(effectiveAt)}, unvollständig`,
+      warning: `Die Prognose rechnet mit Ratings vom ${formatDay(effectiveAt)}, in denen mindestens `
+        + `${unbooked.matches} Ligaspiele seit dem ${formatDay(unbooked.since)} fehlen — clubelo hat sie `
+        + "nicht verbucht. Die Ergebnisse und die Tabelle sind aktuell.",
+    };
+  }
+
   const fresh = ageDays <= 1;
   return {
     effectiveAt,

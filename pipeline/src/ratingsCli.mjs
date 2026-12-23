@@ -30,7 +30,8 @@ import path from "node:path";
 import { detectCurrentSeason, fetchSeason } from "./sources/openligadb.mjs";
 import { fetchDailySnapshot } from "./sources/clubelo.mjs";
 import { attachClubIds, backfillDates, backfillSnapshots, extractRatings, LEAGUES } from "./update.mjs";
-import { appendSnapshot, readIndex, findSnapshotOn, resolveArchiveBase } from "./snapshots.mjs";
+import { appendSnapshot, readIndex, readSnapshot, findSnapshotOn, resolveArchiveBase } from "./snapshots.mjs";
+import { standstillProblem } from "./ratingStall.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name, fallback = null) => {
@@ -75,6 +76,15 @@ try {
           + `missing: ${missing.map((m) => m.name).join(", ")}. Nothing archived.`,
       );
     }
+    // clubelo answering is not clubelo updating (#85). Red, and before the
+    // archive: otherwise this channel would report „wieder grün" on old values.
+    const problem = standstillProblem({
+      fixtures: LEAGUES.flatMap((l) => seasons[l].fixtures),
+      snapshots: await Promise.all(index.snapshots.map((m) => readSnapshot(ratingsDir, m.snapshotId))),
+      ratings,
+      effectiveAt: today,
+    });
+    if (problem) throw new Error(problem);
     const appended = await appendSnapshot(ratingsDir, {
       source: "clubelo", observedAt, effectiveAt: today, ratings,
     });
