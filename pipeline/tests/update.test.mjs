@@ -1232,3 +1232,31 @@ test("bridge ON: open fixtures get bridged pre-match entries, and a rerun change
   const again = await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30", now: new Date("2026-09-19T08:00:00.000Z") });
   assert.equal(again.changed, false, "commit only on change: nothing moved, nothing is written");
 });
+
+test("results path without the bridge: league matches the archive lacks are named in meta.json (#85)", async () => {
+  // The seed's daily file carries the same values on both days, matchday 3 in between.
+  const dataDir = await makeDataDir();
+  const seed = makeSources();
+  const day = (d) => runUpdate({ dataDir, fetchJson: seed.fetchJson, fetchText: seed.fetchText, now: new Date(`${d}T04:00:00.000Z`), log: silent });
+  await day("2026-08-27");
+  await day("2026-09-10");
+  // Only the two daily files: the synthetic club history the backfill read
+  // moves every day and would make the match look booked.
+  const dir = resolveArchiveBase(dataDir, {});
+  const idx = JSON.parse(await fs.readFile(path.join(dir, "index.json"), "utf8"));
+  const daily = idx.snapshots.filter((sn) => ["2026-08-27", "2026-09-10"].includes(sn.effectiveAt));
+  assert.equal(daily.length, 2);
+  await fs.writeFile(path.join(dir, "index.json"), JSON.stringify({ ...idx, snapshots: daily }, null, 2));
+  await resultsRun(dataDir);
+  const meta = JSON.parse(await fs.readFile(path.join(dataDir, "meta.json"), "utf8"));
+  assert.equal(meta.ratingsEffectiveAt, "2026-09-10");
+  assert.deepEqual(meta.ratingsUnbooked, { matches: 4, since: "2026-08-28" });
+
+  // The bridge books them itself, so there is nothing to name.
+  const { snapshots } = await readIndex(resolveArchiveBase(dataDir, {}));
+  await writeBridgeConfig(dataDir, snapshots.find((sn) => sn.effectiveAt === "2026-09-10"));
+  await resultsRun(dataDir, { eloBridgeUntil: "2027-06-30" });
+  const bridged = JSON.parse(await fs.readFile(path.join(dataDir, "meta.json"), "utf8"));
+  assert.ok(bridged.ratingsBridge);
+  assert.equal(bridged.ratingsUnbooked, undefined);
+});

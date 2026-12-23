@@ -417,3 +417,10 @@ konkrete Auskunft gebracht; ein Termin ist nicht bekannt.
 Der Ergebniskanal ist davon nicht betroffen (Brief 34). Wie die Prognose bis
 zur Rückkehr weiterrechnen kann, ist in [elo-bruecke.md](elo-bruecke.md)
 gemessen; der zugehörige Brief ist `ELO_BRUECKE_BRIEF.md` (Brief 35).
+
+**Nachtrag 2026-12-23 (#85):** Schon vor dem Ausfall war der Inhalt alt. Vom
+09.08. bis 31.08. lieferte clubelo täglich neu datierte Dateien mit
+unverändertem Inhalt; keines der Ligaspiele ist darin verbucht. Eine Rückkehr
+zählt deshalb erst, wenn sich Werte bewegen: Liefert clubelo weiter den alten
+Inhalt, bleibt `ratings.yml` rot (`pipeline/src/ratingStall.mjs`). Der Lauf
+startet bis dahin nur einmal am Tag (#95).

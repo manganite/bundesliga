@@ -668,7 +668,14 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   31.08. ist im Archiv verbucht. Folgen, die man kennen muss:
   - **Ein neues Datum ist kein neues Rating.** Wer ein Rating-Alter misst,
     misst das Datum der Datei, nicht ihren Inhalt. Die Statuszeile hat im
-    August deshalb „frisch“ gemeldet (#85, offen).
+    August deshalb „frisch“ gemeldet. Seit #85 zählt `ratingStall.mjs`, welche
+    gespielten Ligaspiele einem Rating **nachweislich fehlen** (eines der beiden
+    Klub-Ratings ist danach unverändert), ab zwei Spielen und mit einem Tag
+    Karenz. Zwei Verbraucher: `meta.ratingsUnbooked` macht die Statuszeile
+    orange, und der Ratings-Lauf wird **rot und archiviert nichts**, wenn sich
+    gar kein Wert bewegt hat. Bewusst keine Tagesschwelle: in Länderspiel- und
+    Winterpausen bewegt sich 11–18 Tage nichts, ohne dass etwas fehlt. Offen:
+    schon ein einziger bewegter Wert schaltet die Brücke ab (#97).
   - **252 von 270 gespielten Partien** der Saison (BL1 117/126, BL2 135/144)
     rechneten auf einem Rating, dem frühere Ligaspiele fehlten, bis zu 15 je
     Klub; vollständig waren nur die Auftaktspiele. Modellgüte nennt das seit

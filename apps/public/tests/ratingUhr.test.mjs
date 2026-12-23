@@ -22,12 +22,13 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(REPO, p), "utf8"));
 const strip = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const { Ready } = await harness();
 const LIVE = read("data/meta.json").season;
-// The committed meta.json WITHOUT the bridge. Whether the bridge runs is a
+// The committed meta.json WITHOUT the bridge, and without the note about missing
+// league matches (#85) that may follow it. Whether the bridge runs is a
 // passing state of the running season (epic #83); a test that means „no
 // bridge" must construct that, or it fails the day the cron commits one — the
 // probe of 2026-12-23 found exactly these tests doing so.
 const baseMeta = () => {
-  const { ratingsBridge, ...rest } = read("data/meta.json");
+  const { ratingsBridge, ratingsUnbooked, ...rest } = read("data/meta.json");
   return rest;
 };
 
@@ -187,4 +188,21 @@ test("Methodik step 1 explains the bridge while it runs — an estimate, league 
 test("Methodik step 1 says nothing about a bridge that does not run, nor in an archive season", () => {
   assert.doesNotMatch(renderMethodik({ ratingsBridge: null }), /fortgeschrieben|Ligaergebnissen fort/);
   assert.doesNotMatch(renderMethodik({ ratingsBridge: BRIDGE, isArchive: true }), /Ligaergebnissen fort/);
+});
+
+test("ratings that lack league matches are never shown as fresh, however recent their date (#85)", () => {
+  const now = new Date("2026-08-31T18:00:00Z");
+  const meta = { ratingsEffectiveAt: "2026-08-31", ratingsUnbooked: { matches: 34, since: "2026-08-07" } };
+  const s = ratingStatus(meta, now);
+  assert.equal(ratingStatus({ ratingsEffectiveAt: "2026-08-31" }, now).fresh, true, "the date alone said fresh");
+  assert.equal(s.fresh, false);
+  assert.equal(s.label, "Ratings: 31.08.2026, unvollständig");
+  assert.match(s.warning, /mindestens 34 Ligaspiele seit dem 07\.08\.2026 fehlen — clubelo hat sie nicht verbucht/);
+  assert.match(s.warning, /Ergebnisse und die Tabelle sind aktuell/);
+  // While the bridge runs, its line wins: it books those matches.
+  assert.equal(ratingStatus({ ...meta, ratingsBridge: BRIDGE }, now).bridged, true);
+  const html = renderReady({ ...baseMeta(), ...meta });
+  assert.match(html, /rating-age is-stale/);
+  assert.match(strip(html), /Ratings: 31\.08\.2026, unvollständig/);
+  assert.doesNotMatch(renderReady({ ...baseMeta(), ...meta }, { isArchive: true }), /rating-age/);
 });

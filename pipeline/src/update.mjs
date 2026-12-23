@@ -43,6 +43,7 @@ import {
 import {
   readBridgeConfig, bridgeDecision, bridgeLeague, EloBridgeError, BRIDGED_PROVENANCE,
 } from "./eloBridgeRun.mjs";
+import { unbookedLeagueMatches, isStalled } from "./ratingStall.mjs";
 
 export const LEAGUES = ["bl1", "bl2"];
 
@@ -516,6 +517,17 @@ export async function runUpdate({
     log("  note: the rating-direction gate had nothing to check — no snapshot pair brackets a decisive result yet");
   }
 
+  // Which played league matches the ratings demonstrably lack (#85). Their date
+  // alone cannot say it. Not asked while the bridge runs: it books them itself.
+  const unbooked = bridge ? { matches: 0, since: null } : unbookedLeagueMatches({
+    fixtures: LEAGUES.flatMap((l) => seasons[l].fixtures),
+    snapshots: archived,
+    ratings,
+    effectiveAt: ratingsEffectiveAt,
+  });
+  const ratingsUnbooked = isStalled(unbooked) ? unbooked : null;
+  if (ratingsUnbooked) log(`the ratings of ${ratingsEffectiveAt} lack at least ${unbooked.matches} league match(es) since ${unbooked.since}`);
+
   // --- 4b. the bridge replaces the anchor's values (epic #83) ---------------
   // Computed values, never observations: they go into the forecast and are
   // marked `bridged`, and they never reach the archive (step 5 is skipped).
@@ -873,6 +885,7 @@ export async function runUpdate({
     // hour here would suggest a precision the source does not have.
     ratingsEffectiveAt,
     ...(ratingsBridge ? { ratingsBridge } : {}),
+    ...(ratingsUnbooked ? { ratingsUnbooked } : {}),
     dataHash: sha(LEAGUES.map((l) => stable(seasons[l].fixtures)).join("")),
     lastChanges: changes,
   };
