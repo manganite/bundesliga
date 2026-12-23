@@ -97,3 +97,86 @@ test("an ARCHIVE season shows no rating clock — it has no „current“ to be"
   assert.doesNotMatch(html, /rating-age/);
   assert.doesNotMatch(strip(html), /Ratings: 02\.01\.2026/);
 });
+
+// ---------------------------------------------------------------------------
+//  THE ELO BRIDGE (epic #83, items 3.1 and 3.2). Constructed meta/outlook, never
+//  the running season: whether the bridge runs is a passing state.
+// ---------------------------------------------------------------------------
+
+const BRIDGE = {
+  anchorSnapshotId: "clubelo-2026-08-31-70469cbfef058681",
+  anchorEffectiveAt: "2026-08-31",
+  anchorContentHash: "70469cbfef058681",
+  resultsFrom: "2026-08-07",
+  leagues: {
+    bl1: { matches: 126, lastKickoff: "2026-12-20T16:30:00Z" },
+    bl2: { matches: 144, lastKickoff: "2026-12-21T12:30:00Z" },
+  },
+};
+
+test("bridge: the line names what the forecast rests on, stays orange, and keeps the half about the results", () => {
+  const s = ratingStatus({ ratingsEffectiveAt: "2026-08-31", ratingsBridge: BRIDGE }, new Date("2026-12-23T10:00:00Z"));
+  assert.equal(s.fresh, false, "an estimate is never shown as fresh (Brief 35 §7)");
+  assert.equal(s.bridged, true);
+  assert.equal(s.label, "Ratings: fortgeschrieben bis 21.12.2026", "the later of the two leagues' last booked results");
+  assert.match(s.warning, /seit dem 07\.08\.2026 selbst aus den Ligaergebnissen fort/);
+  assert.match(s.warning, /zuletzt 21\.12\.2026/);
+  assert.match(s.warning, /geschätzten Rechenregel/);
+  assert.match(s.warning, /ohne Pokal- und Europapokalspiele/);
+  assert.match(s.warning, /Ergebnisse und die Tabelle sind aktuell/);
+  assert.doesNotMatch(s.warning, /Pipeline|Workflow|Fehler/);
+});
+
+test("bridge without a booked match yet: no invented date", () => {
+  const s = ratingStatus({ ratingsEffectiveAt: "2026-08-31", ratingsBridge: { ...BRIDGE, leagues: { bl1: { matches: 0, lastKickoff: null } } } }, new Date("2026-12-23T10:00:00Z"));
+  assert.equal(s.label, "Ratings: fortgeschrieben");
+  assert.doesNotMatch(s.warning, /zuletzt/);
+});
+
+test("bridge: the header carries the line, and an archive season still shows none", () => {
+  const base = read("data/meta.json");
+  const html = renderReady({ ...base, ratingsEffectiveAt: "2026-08-31", ratingsBridge: BRIDGE });
+  assert.match(strip(html), /Ratings: fortgeschrieben bis 21\.12\.2026/);
+  assert.match(html, /rating-age is-stale/);
+  assert.doesNotMatch(renderReady({ ...base, ratingsBridge: BRIDGE }, { isArchive: true }), /rating-age/);
+});
+
+function renderMethodik({ ratingsBridge, isArchive = false }) {
+  const league = "bl1";
+  const outlook = { ...read(`data/seasons/${LIVE}/${league}/outlook.json`) };
+  delete outlook.ratingsBridge;
+  if (ratingsBridge) outlook.ratingsBridge = ratingsBridge;
+  return strip(renderToStaticMarkup(React.createElement(Ready, {
+    route: "methodik", seasonId: LIVE, league, isArchive,
+    data: {
+      meta: read("data/meta.json"),
+      config: read(`data/seasons/${LIVE}/config.json`),
+      season: read(`data/seasons/${LIVE}/${league}/season.json`),
+      outlook,
+      timeline: null, timelineLive: null,
+      prematch: read(`data/seasons/${LIVE}/${league}/prematch.json`),
+      params: read("data/season-params.json"),
+      playoff: null,
+    },
+    available: ["bl1", "bl2"], onLeague: () => {},
+    seasons: [2015, LIVE], season: LIVE, newestSeason: LIVE, onSeason: () => {},
+  })));
+}
+
+test("Methodik step 1 explains the bridge while it runs — an estimate, league only, with the measured error", () => {
+  const text = renderMethodik({ ratingsBridge: { ...BRIDGE, ...BRIDGE.leagues.bl1, leagues: undefined } });
+  assert.match(text, /Zurzeit liefert clubelo keine neuen Ratings\. Die Prognose schreibt sie deshalb seit dem 07\.08\.2026 selbst aus den Ligaergebnissen fort\./);
+  // The anchored wording behind „Wie gerechnet?" (rendered in the DOM by <details>).
+  for (const phrase of [
+    /aus clubelos früheren Daten geschätzt/,
+    /Es ist nicht clubelos veröffentlichte Formel\./,
+    /nach zehn Spieltagen im Mittel 5 Elo-Punkte neben clubelos Wert, ohne Fortschreibung 30/,
+    /Pokal- und Europapokalspiele fehlen/,
+    /Sobald clubelo wieder neue Ratings liefert, gelten wieder diese\./,
+  ]) assert.match(text, phrase);
+});
+
+test("Methodik step 1 says nothing about a bridge that does not run, nor in an archive season", () => {
+  assert.doesNotMatch(renderMethodik({ ratingsBridge: null }), /fortgeschrieben|Ligaergebnissen fort/);
+  assert.doesNotMatch(renderMethodik({ ratingsBridge: BRIDGE, isArchive: true }), /Ligaergebnissen fort/);
+});

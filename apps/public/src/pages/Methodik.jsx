@@ -4,7 +4,7 @@ import FixturePrediction from "../components/FixturePrediction.jsx";
 import { useScenario } from "../hooks/useScenario.js";
 import { predictFixture } from "../lib/season.js";
 import { remainingFixtures, toEngineFixtures } from "../lib/data.js";
-import { number, signedInt } from "../lib/format.js";
+import { number, signedInt, dateDay } from "../lib/format.js";
 
 // ============================================================================
 //  Methodik — „So entsteht die Prognose" (SZENARIEN_UX §2).
@@ -47,9 +47,26 @@ export default function Methodik({ ctx }) {
 //  1 · Stärke
 // ---------------------------------------------------------------------------
 
-function StepStaerke() {
+// The text of the bridge paragraph, exported so a test anchors the wording
+// (epic #83, item 3.2): an estimate, league matches only, the measured error.
+export const BRIDGE_METHOD_TEXT =
+  "Fortgeschrieben wird mit einer Rechenregel, die aus clubelos früheren Daten geschätzt ist "
+  + "(4142 Ligaspiele 2011–2025): Ein Sieg, ein Remis oder eine Niederlage verschiebt die Ratings "
+  + "beider Klubs um gleich viel, je nachdem, wie überraschend das Ergebnis war und wie hoch. Es ist "
+  + "nicht clubelos veröffentlichte Formel. Im Rückblick auf 2012–2025 lag der Abstand zweier Klubs "
+  + "damit nach zehn Spieltagen im Mittel 5 Elo-Punkte neben clubelos Wert, ohne Fortschreibung 30. "
+  + "Pokal- und Europapokalspiele fehlen: Für ihre Gegner liegen keine Ratings vor. Sobald clubelo "
+  + "wieder neue Ratings liefert, gelten wieder diese.";
+
+function StepStaerke({ ctx }) {
+  // Only while the bridge runs, and never in an archive season.
+  const bridge = ctx?.isArchive ? null : ctx?.outlook?.ratingsBridge;
   return (
-    <Card title="1 · Stärke" textOnly>
+    <Card
+      title="1 · Stärke"
+      textOnly
+      method={bridge ? <p className="caption">{BRIDGE_METHOD_TEXT}</p> : null}
+    >
       <p className="methodik-step">
         Als Eingabe dienen die Elo-Ratings von <a href="http://clubelo.com/" rel="noreferrer">clubelo.com</a> —
         eine Zahl je Klub für die aktuelle Spielstärke. Wir kennen die wahre Stärke aber nicht exakt:
@@ -61,6 +78,12 @@ function StepStaerke() {
         Wie aktuell die verwendeten Ratings je Spiel waren, steht auf der{" "}
         <a href="#/modellguete">Modellgüte-Seite</a> unter „Rating-Aktualität“.
       </p>
+      {bridge ? (
+        <p className="caption">
+          Zurzeit liefert clubelo keine neuen Ratings. Die Prognose schreibt sie deshalb seit dem{" "}
+          {dateDay(bridge.resultsFrom)} selbst aus den Ligaergebnissen fort.
+        </p>
+      ) : null}
     </Card>
   );
 }
@@ -270,3 +293,4 @@ function StepVieleSaisons({ runs, params }) {
     </Card>
   );
 }
+
