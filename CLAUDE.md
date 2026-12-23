@@ -406,7 +406,8 @@ gescheitertes Gate das Repository unberührt lässt.
   beiden Dateien begründet.
 - **„Commit only on change"**: `dataUpdatedAt` bewegt sich nur bei substantieller
   Änderung. Persistierte Dateien müssen reine Funktionen ihrer Eingaben sein — eine
-  Laufstatistik darin erzwingt alle zwei Stunden einen Commit und ein Deployment.
+  Laufstatistik darin erzwingt bei jedem Lauf (alle 15 Minuten) einen Commit und
+  ein Deployment.
 - **Datenalter ≠ Workflow-Gesundheit.** Die App leitet aus `dataUpdatedAt` keine
   Aussage über den Workflow ab; die einzige ehrliche Veraltungswarnung ist
   spielplanbasiert.
@@ -496,17 +497,16 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
 
 **Wer den Projektzustand ändert, aktualisiert diese Sektion im selben Commit.**
 
-- **Saison 2026/27 ist live**, Vorsaison-Zustand, noch kein Spiel gespielt. Die
-  abgeschlossene Saison 2025/26 liegt weiterhin committet daneben.
-- **Die Carry-forward-Episode ist beendet (2026-08-11).** clubelo führt alle
-  Reihen wieder: der Tagessnapshot vom 2026-08-11 hat 36 Klubs, darunter die
-  vier zuvor eingefrorenen (Wolfsburg und Kaiserslautern ab 2026-08-05, Bayern
-  und Stuttgart danach). Beide Ligen rechnen mit `provenance: "live"` für alle
-  18 Klubs; **kein Klub läuft mehr auf einem übertragenen Rating**, die
-  ⚑-Markierung und die Kopfzeilen-Nennung sind gegenstandslos. Die Eskalation
-  ist damit nicht mehr fällig, und die harte 42-Tage-Decke am 2026-08-14 läuft
-  ins Leere. Die Flag `--carry-forward-until` ist aus `data.yml` **entfernt**;
-  der Cron läuft wieder fail-closed wie jeder andere Einstiegspunkt. Historische
+- **Saison 2026/27 läuft seit dem 2026-08-07.** Wie viel gespielt ist, steht in
+  den Daten (`data/seasons/2026/`), nicht hier: ein Spielstand in dieser Datei
+  veraltet jede Woche. Daneben liegen die abgeschlossenen Saisons ab 2011/12.
+- **Die Carry-forward-Episode ist beendet (2026-08-11).** Damals fehlten vier
+  Klubs in clubelos Tagesdatei; seit dem Tagessnapshot vom 2026-08-09 führt das
+  Archiv wieder alle 36 (Wolfsburg und Kaiserslautern ab 2026-08-05, Bayern und
+  Stuttgart ab 2026-08-09). **Kein Klub läuft mehr auf einem übertragenen Rating**; die
+  Flag `--carry-forward-until` ist aus `data.yml` **entfernt**. Der
+  Ausfall seit dem 2026-08-31 ist ein anderer Fall und hat ein anderes
+  Instrument, die Elo-Brücke (unten). Historische
   `carried-forward`-Einträge in `bl2/prematch.json` (4 Stück) bleiben stehen:
   sie sind eingefrorenes Protokoll dessen, womit damals gerechnet wurde, kein
   aktueller Zustand.
@@ -522,7 +522,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   - **Die Substanz-Regel ist der Churn-Schutz.** Ein neu berechneter Eintrag wird
     nur geschrieben, wenn Snapshot-ID, Elo, Provenienz, `carriedFrom` oder
     `modelVersion` sich ändern — `createdAt` allein tickt nie. Ohne sie committet
-    und deployt der Zwei-Stunden-Cron eine inhaltsgleiche Datei.
+    und deployt der Cron bei jedem Lauf eine inhaltsgleiche Datei.
   - **Die Anstoßgrenze ist der Laufzeitpunkt** (`createdAt`/`observedAt`), nie
     `Date.now()`; ein unlesbarer Wert scheitert laut. Sonst wird ein
     `--as-of`-Neuaufbau nichtdeterministisch.
@@ -554,8 +554,8 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   `.github/workflows/expected-skips.json` steht auf 0 und wird geprüft.
   Die Höflichkeitsregel bleibt und ist jetzt Code: **der Tagesabruf entfällt, wenn
   der heutige Stand schon im Archiv liegt** — eine clubelo-Anfrage pro Tag statt
-  zwölf. Der Betreiber startet die Website vor der Saison neu; das Diagnose-Playbook
-  für den ersten roten Lauf steht in `docs/verification/clubelo.md`.
+  zwölf. Das Diagnose-Playbook für einen roten Ratings-Lauf steht in
+  `docs/verification/clubelo.md`.
 - **Die Summationsreihenfolge der Likelihood ist Teil der Prozedur.** Nelder-Mead ist
   ableitungsfrei und verstärkt eine Differenz von 1e-14 bis in die zweite Stelle: die
   Trainingsdaten anders zu sortieren verschob `HOME_ADV_GHOST` um 2,2. Die Reihenfolge
@@ -649,8 +649,8 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     Treppenfunktion. Die Abdeckung geht über **alle** Klubs, nicht nur die des
     Spieltags: `findPreMatchSnapshot` wählt nach Datum und schlägt erst danach
     Klubs nach, ein Loch trifft also später irgendein Fixture. Preis: ein
-    offener Termin lässt den nächsten Lauf erneut versuchen — alle zwei
-    Stunden, bis clubelo antwortet.
+    offener Termin lässt jeden weiteren Ratings-Lauf erneut versuchen, bis
+    clubelo antwortet.
   - **`supersedes` ist die eine Verdrängungsregel** für alle drei Lookups
     (`findPreMatchSnapshot`, `findSnapshotOn`, `findSnapshotAsOf`). Späteres
     `observedAt`, dann mehr Klubs, dann höhere `snapshotId`. Eine Auswahlregel,
@@ -743,9 +743,10 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
   `docs/verification/clubelo.md`).** Der Betreiber hatte die Website neu
   aufgesetzt und die API abgeschaltet, bevor sie auf dem neuen Server stand
   (belegt über seine Postings auf X, ohne Terminzusage); der Socket nahm die
-  Verbindung an und schwieg — kein 502, sondern gar keine Antwort. Seit dem
-  2026-08-26 antwortet clubelo wieder mit allen 36 Klubs, der Cron hat es von
-  selbst aufgefangen, und die Flag ist wieder aus `data.yml` **entfernt**. Der
+  Verbindung an und schwieg — kein 502, sondern gar keine Antwort. Vom
+  2026-08-26 bis zum 2026-08-31 antwortete clubelo wieder mit allen 36 Klubs, der
+  Cron hat es von selbst aufgefangen, und die Flag ist wieder aus `data.yml`
+  **entfernt**. Danach begann der nächste Ausfall (oben). Der
   Rückgriff bleibt als Instrument bestehen; drei Stellen, an denen er leicht
   kaputtgeht:
   - **Erreichbarkeit ≠ Integrität.** Nur `RatingUnavailableError`
@@ -776,9 +777,10 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
 - **CI: `test.yml` ist das Tor.** Läuft auf jedem Push und jedem Pull Request ohne
   Pfadfilter; der Deploy ruft dieselbe Datei per `workflow_call` als Vorbedingung
   auf, statt `npm test` erneut zu buchstabieren — eine Definition von „grün", die
-  nicht auseinanderlaufen kann. Ein zweiter Schritt prüft, dass es **genau sechs**
-  Skips sind. Ändern sich die Trainingsdaten-Lizenzlage oder die Testzahl, gehört
-  diese Zahl zusammen mit `docs/DEVELOPMENT.md` angepasst.
+  nicht auseinanderlaufen kann. Ein zweiter Schritt prüft die Zahl der
+  übersprungenen Tests gegen `.github/workflows/expected-skips.json`; sie steht
+  auf **0**, seit die Trainingsdaten committet sind. Muss sie sich ändern, dann
+  dort, mit einer Zeile in `_history`, und in `docs/DEVELOPMENT.md`.
 - **Codex-Review-Fixes stehen (2.3.2).** Vier Stellen, an denen es leicht wieder
   kaputtgeht:
   - **Zwei Testharnesses, klare Rollen.** Die SSR-Harness
@@ -1046,12 +1048,12 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     füllt UND startet den Lauf (`onApply` setzt `committed`); eine manuelle
     Änderung danach berührt nur `overrides`, dimmt und wartet auf „Szenario
     rechnen" — die No-Autorun-Regel aus dem UX-Brief bleibt.
-- **V2b.1 (Historie ab 2011/12) ist in Arbeit — ohne clubelo.** Brief 19 baut die
+- **V2b.1 (Historie ab 2011/12) steht seit 2.3.0 — ohne clubelo.** Brief 19 baut die
   Saisons 2011/12–2025/26 **allein aus den committeten Fit-Trainingsdaten**
   (`data/training/results/` + `data/ratings/training-elo/`, Pre-Match-Elo je Spiel)
   plus den G1-Relegationsdaten. Der clubelo-Trigger bleibt **unangetastet** und gilt
   weiter für **V2b.2 (vor 2011)**: clubelo-Relaunch live; Namensform-Wiederverifikation
-  aller 36 Klubs bestanden; eigener V2b.2-Brief. Keine clubelo-Historienabrufe.
+  aller 36 Klubs bestanden; eigener Plan (#80). Keine clubelo-Historienabrufe.
   - **Phase 1 (Gates) gelandet:** Klub-Register `data/clubs.json` (51 Klubs, fail-closed
     via `pipeline/src/clubRegister.mjs`); Relegationsrecord `data/relegation.json`
     (15 Saisons ×2 Grenzen, streng validiert via `pipeline/src/relegation.mjs`,
@@ -1062,7 +1064,7 @@ als eigener Brief KICKTIPP_MD1_QUOTENFIX gelandet) steht oben beim Parser.
     (Treppenfunktion, Matchday-Label statt Kalender), `pipeline/src/buildHistorical.mjs`
     (+ CLI) erzeugt den vollen Dateisatz je Saison aus Training + Rekonstruktion,
     deterministisch, `buildCurrentOutlook`/`buildFrozenTimeline` wiederverwendet.
-    **Historien-Artefakte 2011/12–2023/24 committet** (`data/seasons/2011..2024`);
+    **Historien-Artefakte 2011/12–2024/25 committet** (`data/seasons/2011..2024`);
     2025/26 bleibt der Live-Pipeline-Stand (bessere Provenienz). Champions-Guard-Test
     prüft jede committete Saison gegen den echten Meister. Regeneration ist bitgleich
     (2015 zeigte beim Voll-Batch keinen Diff). **Nur committen, nie im Cron.**
