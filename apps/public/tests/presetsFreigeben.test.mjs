@@ -5,7 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
-import { preSeason, withPlayed } from "./harness/seasonStates.mjs";
+import { preSeason, withPlayed, outlookFor } from "./harness/seasonStates.mjs";
 import {
   recipeScoreline,
   scenarioFixtures,
@@ -37,16 +37,19 @@ const strip = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 const PARAMS = read("data/season-params.json");
 const CONFIG = read("data/seasons/2026/config.json");
-const SEASON = read("data/seasons/2026/bl1/season.json");
+// Cleared of its results: the presets act on OPEN matches, and the committed
+// season has none left once it is over (harness/seasonStates.mjs).
+const SEASON = preSeason(read("data/seasons/2026/bl1/season.json"));
 
 // Two fixtures with DISTINCT ids and a state we own: one open, one played. Taken
 // from the committed season for their shape (real clubs, real ids) and stripped
 // of whatever the calendar has since done to them — the rule from
 // harness/seasonStates.mjs, applied to a single fixture.
-const OPEN_SEASON = preSeason(SEASON);
-const OPEN_FIXTURE = OPEN_SEASON.fixtures[0];
-const PLAYED_FIXTURE = { ...OPEN_SEASON.fixtures[1], gh: 2, ga: 1 };
-const OUTLOOK = read("data/seasons/2026/bl1/outlook.json");
+const OPEN_FIXTURE = SEASON.fixtures[0];
+const PLAYED_FIXTURE = { ...SEASON.fixtures[1], gh: 2, ga: 1 };
+const OUTLOOK = outlookFor(SEASON, {
+  league: "bl1", ratings: read("data/seasons/2026/bl1/outlook.json").ratings, config: CONFIG, params: PARAMS,
+});
 const PREMATCH = read("data/seasons/2026/bl1/prematch.json");
 const nameOf = (() => { const m = new Map(SEASON.clubs.map((c) => [c.clubId, c.name])); return (id) => m.get(id) ?? id; })();
 

@@ -84,7 +84,44 @@ der Aufschlag ist derselbe.
 - Je Spiel mit Aufsteigern ist die Unsicherheit viermal so groß; ein kleiner
   Nachteil dort bliebe unentdeckt.
 
-## 5 · Empfehlung
+## 5 · Generalprobe am Wechsel 2025/26 → 2026/27
+
+Der Wechsel im letzten Sommer, durch die echte Pipeline, als wäre clubelo seit
+August 2025 stumm. Der Zielpunkt, der Start von 2026/27, kommt in den Messungen
+oben nicht vor. Die Brückenregel selbst ist aber auch auf 2025/26 geschätzt, die
+Probe also teils in-sample; ohne 2025/26 geschätzt ändert sich der Fehler nur in
+der BL2, von 12,3 auf 12,4. Und es ist nur **ein** Wechsel.
+
+```bash
+node pipeline/src/rehearseSeasonChange.mjs --from 2025 --out <verzeichnis>
+```
+
+Er lief ohne Handgriff durch, ein zweiter Lauf änderte nichts, clubelo wurde nie
+angefragt. Der übertragene Stand vor dem 1. Spieltag gegen clubelos Werte zum
+Saisonstart (Inhalt `70469cbf…`, ohne ein Ligaspiel der neuen Saison):
+
+| | BL1 | BL2 |
+|---|---|---|
+| Fehler der Elo-Differenz, 1. Spieltag | 18,3 | 12,3 |
+| Abstand nach `snapshotDistance` | 10,3 | 8,0 |
+| Schwelle für „vollständig“ (`elo-bruecke.md` §10) | 14 | 11 |
+
+- Größer als das Saisonmittel aus §3 (12,8 / 8,0). Jenes mittelt über die ganze
+  Saison, dieses sieht nur den Start und nur einen Spieltag.
+- Die größten Abweichungen vom Ligamittel: Freiburg −44, Osnabrück und Cottbus
+  je +36, Dortmund +26. Die beiden Aufsteiger starteten also zu hoch.
+- Beendet hätte dieser Stand die Brücke nicht, und das zu Recht: er liegt am
+  Start unter den Schwellen, aber clubelo hat danach kein Ligaspiel verbucht
+  (#85). Nach dem 1. Spieltag der BL2 ist der Abstand dort 13,5.
+
+Mit `--from 2026` erzeugt dasselbe Werkzeug eine **erfundene** Saison 2027/28.
+Ihre Zahlen bedeuten nichts; sie ist dazu da, die Testsuite im Zustand vom Juli
+2027 laufen zu lassen. Mit `--before-switch` hält es davor an: 2026/27 zu Ende,
+von 2027 erst die Konfiguration da (Juni 2027). Genau ein Test ist nach dem
+Umschalten zu Recht rot: die drei erfundenen Aufsteiger haben keine geprüfte
+Kicktipp-Schreibweise (Epic #108, 4.1).
+
+## 6 · Empfehlung
 
 Die Brücke über die Saisongrenze führen, Startwert der Aufsteiger = **Mittel
 der Absteiger**: ohne eigenen Parameter, im Mittel deckungsgleich mit clubelo,

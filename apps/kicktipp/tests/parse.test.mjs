@@ -210,10 +210,11 @@ test("BL2 Kicktipp forms resolve to their clubs — incl. the ones canonical alo
 });
 
 test("the mapping carries a verified Kicktipp form for every club of the newest season (BL1 + BL2)", () => {
-  // The current season is discovered, never hardcoded (§5.5) — the newest
-  // committed season directory.
+  // The current season is discovered, never hardcoded (§5.5) — the newest one
+  // that has fixtures. Its configuration is committed weeks earlier (epic #108,
+  // 4.2), and a directory with nothing but that names no club yet.
   const newest = fs.readdirSync(path.join(REPO, "data/seasons"))
-    .filter((n) => /^\d+$/.test(n)).map(Number).sort((a, b) => b - a)[0];
+    .filter((n) => /^\d+$/.test(n) && fs.existsSync(path.join(REPO, `data/seasons/${n}/bl1/season.json`))).map(Number).sort((a, b) => b - a)[0];
   const ids = new Set(Object.keys(MAPPING));
   const missing = [];
   for (const lg of ["bl1", "bl2"]) {

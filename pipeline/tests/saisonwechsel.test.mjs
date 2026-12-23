@@ -314,3 +314,22 @@ test("the direction gate never compares a clubelo file with where the bridge sta
     }
   }
 });
+
+test("the switch expires in the new season: no fallback exists, so the run stops loudly and writes nothing (2.5)", async () => {
+  // In the anchor's own season an expired switch falls back to the archive
+  // (update.test.mjs). Here the archive has never rated Rostock: there is
+  // nothing to fall back TO, and a forecast without it would be a guess.
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 6, "2026-10-10");
+  await run(dataDir, 2027, 0, "2027-07-20", { eloBridgeUntil: "2027-07-20" }); // on the date: still on
+  const before = await read(dataDir, "seasons/2027/bl2/outlook.json");
+  assert.equal(before.ratingProvenance.Rostock.provenance, "bridged");
+  const lines = [];
+  await assert.rejects(
+    () => run(dataDir, 2027, 1, "2027-08-15", { eloBridgeUntil: "2027-08-14", log: (m) => lines.push(m) }),
+    /no archived snapshot covers every club/,
+  );
+  assert.ok(lines.some((m) => /elo bridge: off — expired/.test(m)), "the log names the cause");
+  assert.deepEqual(await read(dataDir, "seasons/2027/bl2/outlook.json"), before);
+  assert.ok((await season27(dataDir, "bl2", "season")).fixtures.every((f) => f.gh === undefined), "not even the results: this is why the switch must be renewed in time");
+});

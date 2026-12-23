@@ -17,9 +17,16 @@
 //                  caption correctly disappeared — three deploys died.
 //  Both tests looked like coverage checks and were weather reports.
 //
+//  The longest-lived such assumption is „2026/27 is the running season": 14 tests
+//  held it until the dress rehearsal of the season change (epic #108, 2.4) ran
+//  the suite in the state of July 2027. They would have stopped the deployment on
+//  the last matchday in May.
+//
 //  So: take the SHAPE of the committed season — real clubs, real fixture list,
 //  real ids — and set the STATE here, where it is ours.
 // ============================================================================
+
+import { buildCurrentOutlook, targetsFromConfig, herbstmeisterAnchor } from "../../../../pipeline/src/artefacts.mjs";
 
 /**
  * Every fixture unplayed, whatever the calendar says.
@@ -106,4 +113,33 @@ export function withPostponed(season, m, hole) {
       return { ...rest, finished: false };
     }),
   };
+}
+
+/**
+ * The forecast that belongs to a constructed state.
+ *
+ * The committed outlook describes the committed results: next to a cleared
+ * season it contradicts itself, and once the season is over it has no duels and
+ * no upcoming match at all. So it is computed here, by the pipeline's own
+ * function, on the committed ratings. Few runs: the tests ask what is on the
+ * page, not what the fourth digit is.
+ */
+export function outlookFor(season, { league, ratings, config, params, runs = 2000 }) {
+  const leagueConfig = config.leagues[league];
+  return buildCurrentOutlook({
+    seasonId: `${season.season}-${league}`,
+    league,
+    clubs: season.clubs.map((c) => ({ clubId: c.clubId, rating: ratings[c.clubId] })),
+    fixtures: season.fixtures,
+    params: params.params,
+    targets: targetsFromConfig(leagueConfig),
+    runs,
+    rules: {
+      pointsForWin: leagueConfig.pointsForWin,
+      pointsForDraw: leagueConfig.pointsForDraw,
+      criteria: leagueConfig.tiebreakCriteria,
+    },
+    impactTargets: leagueConfig.impactTargets ?? [],
+    herbstmeisterUntilMatchday: herbstmeisterAnchor(leagueConfig),
+  });
 }

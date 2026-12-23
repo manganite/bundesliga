@@ -5,7 +5,7 @@ import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { harness } from "./harness/build.mjs";
-import { preSeason } from "./harness/seasonStates.mjs";
+import { preSeason, outlookFor } from "./harness/seasonStates.mjs";
 import { drawSeasonRun } from "../../../packages/engine/src/simulate.mjs";
 import { predictFixture } from "../src/lib/season.js";
 import { predictMatch, effectiveParams } from "../../../packages/engine/src/model.mjs";
@@ -22,10 +22,14 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(REPO, p), "utf8"));
 const strip = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 const PARAMS = read("data/season-params.json");
-const SEASON = read("data/seasons/2026/bl1/season.json");
-const OUTLOOK = read("data/seasons/2026/bl1/outlook.json");
+// Cleared: these tests need open matches, and a season that is running today is
+// a finished one in May (harness/seasonStates.mjs).
+const SEASON = preSeason(read("data/seasons/2026/bl1/season.json"));
 const PREMATCH = read("data/seasons/2026/bl1/prematch.json");
 const CONFIG = read("data/seasons/2026/config.json");
+const OUTLOOK = outlookFor(SEASON, {
+  league: "bl1", ratings: read("data/seasons/2026/bl1/outlook.json").ratings, config: CONFIG, params: PARAMS,
+});
 const nameOf = (() => { const m = new Map(SEASON.clubs.map((c) => [c.clubId, c.name])); return (id) => m.get(id) ?? id; })();
 
 const EP = effectiveParams(PARAMS.params, { league: "bl1" });
@@ -71,8 +75,7 @@ test("a fixed fixture shows „Festgesetzt: g:g“ and a reset, no prediction", 
 
 test("an override appears in the summary even when its matchday is not selected", () => {
   // Two fixtures on different matchdays, one fixed one released; both listed.
-  // No played/unplayed condition: OverrideSummary only ever sees the ids, and
-  // requiring an OPEN matchday-1 fixture would find none once the season starts.
+  // No played/unplayed condition: OverrideSummary only ever sees the ids.
   const f1 = SEASON.fixtures.find((f) => f.matchday === 1);
   const f2 = SEASON.fixtures.find((f) => f.matchday === 3);
   const html = strip(renderToStaticMarkup(React.createElement(OverrideSummary, {
@@ -147,8 +150,7 @@ test("real results are visually distinguished from drawn ones in the Beispielsai
   // season this held only until the first matchday was complete: the sample
   // renders one matchday, so once that matchday is fully played there is no
   // drawn scoreline left to distinguish.
-  const blank = preSeason(SEASON);
-  const withResults = { ...blank, fixtures: blank.fixtures.map((f, i) => (i < 5 ? { ...f, gh: 1, ga: 0 } : f)) };
+  const withResults = { ...SEASON, fixtures: SEASON.fixtures.map((f, i) => (i < 5 ? { ...f, gh: 1, ga: 0 } : f)) };
   const sample = drawSeasonRun({
     seasonId: "2026-bl1", league: "bl1",
     clubs: withResults.clubs.map((c) => ({ clubId: c.clubId, rating: OUTLOOK.ratings[c.clubId] })),
