@@ -180,3 +180,79 @@ test("the state is carried through several seasons, and a missing one in between
   const dir = await makeWorld();
   await assert.rejects(() => readCommittedSeason(dir, 2026), /has to pass season 2026, but .*season\.json does not exist/);
 });
+
+test("the frozen curve starts on the carried state, and keeps that start when clubelo returns (2.3)", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 6, "2026-10-10");
+  const old = await read(dataDir, "seasons/2026/bl2/timeline-frozen.json");
+  assert.equal(old.frozenBridgedFrom, undefined, "the anchor's own season starts on the archive, as before");
+  assert.equal(old.frozenRatings.Hertha, ANCHOR.Hertha);
+
+  await run(dataDir, 2027, 0, "2027-07-20");
+  const outlook = await season27(dataDir, "bl2", "outlook");
+  const f0 = await season27(dataDir, "bl2", "timeline-frozen");
+  assert.deepEqual(f0.points.map((p) => p.matchday), [0], "the season start is there before the first match (#100)");
+  assert.deepEqual(f0.frozenRatings, outlook.ratings);
+  assert.equal(f0.frozenBridgedFrom, "2026-08-14");
+  assert.equal(f0.frozenEffectiveAt, "2026-10-03", "the state after the old season's last match");
+  assert.equal(f0.label.degraded, false);
+
+  await run(dataDir, 2027, 1, "2027-08-15");
+  const f1 = await season27(dataDir, "bl2", "timeline-frozen");
+  assert.deepEqual(f1.points.map((p) => p.matchday), [0, 1]);
+  assert.deepEqual(f1.points[0], f0.points[0]);
+  assert.deepEqual(f1.frozenRatings, f0.frozenRatings, "frozen: the matchday does not reach it");
+
+  const now = { ...(await season27(dataDir, "bl1", "outlook")).ratings, ...(await season27(dataDir, "bl2", "outlook")).ratings };
+  await appendSnapshot(resolveArchiveBase(dataDir, {}), { source: "clubelo", observedAt: "2027-08-17T06:23:00.000Z", effectiveAt: "2027-08-17", ratings: now });
+  await run(dataDir, 2027, 2, "2027-08-22");
+  assert.equal((await season27(dataDir, "bl2", "outlook")).ratingsBridge, undefined, "clubelo is back");
+  const f2 = await season27(dataDir, "bl2", "timeline-frozen");
+  assert.deepEqual(f2.points.map((p) => p.matchday), [0, 1, 2]);
+  assert.deepEqual([f2.frozenRatings, f2.frozenBridgedFrom, f2.frozenEffectiveAt], [f0.frozenRatings, f0.frozenBridgedFrom, f0.frozenEffectiveAt]);
+});
+
+/** Marks the stored points, so that a reused one can be told from a rebuilt one. */
+async function markPoints(dataDir) {
+  const file = path.join(dataDir, "seasons/2027/bl1/timeline-frozen.json");
+  const t = JSON.parse(await fs.readFile(file, "utf8"));
+  for (const p of t.points) p.stored = true;
+  await fs.writeFile(file, JSON.stringify(t));
+}
+const stored = (t) => t.points.map((p) => [p.matchday, p.stored === true]);
+
+test("a result of the old season corrected over the summer moves the start, and drops the points on the old one", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 6, "2026-10-10");
+  await run(dataDir, 2027, 0, "2027-07-20");
+  await markPoints(dataDir);
+  await run(dataDir, 2027, 0, "2027-07-20");
+  const before = await season27(dataDir, "bl1", "timeline-frozen");
+  assert.deepEqual(stored(before), [[0, true]], "an unchanged start keeps its points");
+  const file = path.join(dataDir, "seasons/2026/bl1/season.json");
+  const season = JSON.parse(await fs.readFile(file, "utf8"));
+  season.fixtures[0].gh += 3;
+  await fs.writeFile(file, JSON.stringify(season));
+  await run(dataDir, 2027, 0, "2027-07-21");
+  const after = await season27(dataDir, "bl1", "timeline-frozen");
+  assert.notDeepEqual(after.frozenRatings, before.frozenRatings);
+  assert.deepEqual(after.frozenRatings, (await season27(dataDir, "bl1", "outlook")).ratings);
+  // The point itself, not only the start written next to it.
+  assert.deepEqual(stored(after), [[0, false]]);
+});
+
+test("a curve that began on the archive is rebuilt when the bridge gives it another start", async () => {
+  const dataDir = await makeWorld();
+  await run(dataDir, 2026, 6, "2026-10-10");
+  // A first run of the new season WITHOUT the switch, on a file that covers everyone…
+  const file = Object.fromEntries([...CLUBS[2027].bl1, ...CLUBS[2027].bl2].map((c, i) => [c, 1500 + (i % 2 ? 150 : -150)]));
+  await appendSnapshot(resolveArchiveBase(dataDir, {}), { source: "clubelo", observedAt: "2027-07-19T06:23:00.000Z", effectiveAt: "2027-07-19", ratings: file });
+  await run(dataDir, 2027, 0, "2027-07-20", { eloBridgeUntil: null });
+  assert.equal((await season27(dataDir, "bl1", "timeline-frozen")).frozenBridgedFrom, undefined);
+  await markPoints(dataDir);
+  // …then with it: the file is far behind the results, so the bridge runs.
+  await run(dataDir, 2027, 0, "2027-07-20");
+  const carried = await season27(dataDir, "bl1", "timeline-frozen");
+  assert.equal(carried.frozenBridgedFrom, "2026-08-14");
+  assert.deepEqual(stored(carried), [[0, false]], "no point keeps a start it was not computed on");
+});

@@ -774,21 +774,40 @@ export async function runUpdate({
     // missing the feature does not fail — but it must not claim what it does
     // not have, so the artefact records the start it actually has (§5.3).
     const firstKickoff = s.fixtures.reduce((min, f) => (f.kickoff < min ? f.kickoff : min), s.fixtures[0].kickoff);
-    const frozenMeta = findPreMatchSnapshot(index, firstKickoff);
+    let existingTimeline = null;
+    try {
+      existingTimeline = JSON.parse(await fs.readFile(path.join(dir, "timeline-frozen.json"), "utf8"));
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+    }
+    // FROM THE BRIDGE'S SECOND SEASON ON (epic #108, item 2.3) the archive has no
+    // pre-season rating for the clubs that came up. The curve then starts on
+    // the state carried over the summer. Decided by the curve itself once it
+    // exists: clubelo's return in the middle of a season must not put a
+    // different start under points already computed.
+    let carriedStart = null;
+    if (existingTimeline?.frozenBridgedFrom) {
+      const { frozenRatings, frozenSnapshotId, frozenEffectiveAt, frozenBridgedFrom } = existingTimeline;
+      carriedStart = { ratings: frozenRatings, snapshotId: frozenSnapshotId, effectiveAt: frozenEffectiveAt, bridgedFrom: frozenBridgedFrom };
+    }
+    if (bridge?.base.carried) {
+      const fresh = Object.fromEntries(s.clubs.map((c) => [c.clubId, bridge.base.ratings[c.clubId]]));
+      // A result of the old season corrected over the summer moves the start;
+      // the points computed on the former one then go. Asked of EVERY existing
+      // curve, marked or not: one started on the archive must not have its start
+      // replaced under points that were computed on the archive.
+      if (s.clubs.some((c) => existingTimeline?.frozenRatings?.[c.clubId] !== fresh[c.clubId])) existingTimeline = null;
+      carriedStart = { ratings: fresh, snapshotId: bridge.anchor.snapshotId, effectiveAt: bridge.base.asOf, bridgedFrom: bridge.config.resultsFrom };
+    }
+    const frozenMeta = carriedStart ?? findPreMatchSnapshot(index, firstKickoff);
     if (!frozenMeta) {
       log(`${league}: no pre-season snapshot — frozen timeline skipped, app enters its degraded state`);
     } else {
-      const frozenSnap = await readSnapshot(ratingsDir, frozenMeta.snapshotId);
+      const frozenSnap = carriedStart ?? await readSnapshot(ratingsDir, frozenMeta.snapshotId);
       const missingFrozen = s.clubs.filter((c) => frozenSnap.ratings[c.clubId] === undefined);
       if (missingFrozen.length) {
         log(`${league}: ${missingFrozen.length} club(s) lack a pre-season rating — frozen timeline skipped`);
       } else {
-        let existingTimeline = null;
-        try {
-          existingTimeline = JSON.parse(await fs.readFile(path.join(dir, "timeline-frozen.json"), "utf8"));
-        } catch (e) {
-          if (e.code !== "ENOENT") throw e;
-        }
         const timeline = buildFrozenTimeline({
           seasonId: `${detected.season}-${league}`,
           league,
@@ -805,6 +824,8 @@ export async function runUpdate({
           ...timeline,
           frozenSnapshotId: frozenMeta.snapshotId,
           frozenEffectiveAt: frozenMeta.effectiveAt,
+          // Carried forward since that day, not published by clubelo.
+          ...(carriedStart ? { frozenBridgedFrom: carriedStart.bridgedFrom } : {}),
           // The ratings the curve was computed from. The Modellgüte page needs
           // them for „Trefferquote live vs eingefroren" and must not invent a
           // second frozen rating source of its own (§10).
